@@ -80,7 +80,7 @@ Each Configuration Item (CI) follows the MAJOR.MINOR versioning format.
 | KH-SRC-004 | Order Tracking, Cancellation and Feedback | public/tracking.php, public/tracking_cancel.php, public/tracking_star.php | Naufal | FR-006, FR-007, FR-018, FR-020 (Conditional), NFR-002 | PROD | - | - | Draft | - |
 | KH-SRC-005 | Menu, Category and Store Profile Management | public/admin/profile_menu.php, public/admin/categories.php, public/admin/category-foods.php, public/admin/profile.php, public/admin/profile_about_update_act.php and related files | Naufal | FR-008, FR-009, FR-017 | PROD | - | - | Draft | - |
 | KH-SRC-006 | System Administration | public/dev/ and related application files | Naufal | FR-010, FR-012, FR-019, NFR-001, NFR-008 | PROD | - | - | Draft | - |
-| KH-DB-001 | Database Schema | database/schema.sql | Naufal | DR-001 to DR-005, NFR-005, NFR-006 | PROD | - | - | Draft | - |
+| KH-DB-001 | Database Schema and Demo Data | database/schema.sql, database/seed.sql | Naufal | DR-001 to DR-005, NFR-005, NFR-006 | PROD | - | - | Draft | f5de791 |
 | KH-CFG-001 | Database and Environment Configuration | config/database.php, .env.example | Naufal | NFR-005, NFR-008 | PROD | - | - | Draft | - |
 | KH-CFG-002 | GitHub Actions Workflow | .github/workflows/ci.yml | Aliff | Supporting verification | PROD | - | - | Draft | - |
 | KH-DOC-001 | SCM Documents and Templates | docs/policies/change-control-policy.md, .github/ISSUE_TEMPLATE/change_request.yml, .github/pull_request_template.md | Izatul | SCM Change Control | REQ | - | - | Draft | See Section 6 |
