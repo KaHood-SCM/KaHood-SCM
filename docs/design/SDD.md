@@ -15,7 +15,7 @@
 | CI ID                      | KH-DES-004 (Software Design Description)         |
 | Version                    | 0.1 (becomes 1.0 only after review and approval) |
 | Date                       | 17 December 2026                                 |
-| Prepared by                | Lead Developer and System / Security Architect                    |
+| Prepared by                | System / Security Architect                      |
 | CI owner (per CI Register) | Project Manager                                  |
 | Reviewers                  | Configuration Manager, Lead Developer, QA Lead   |
 | Target baseline            | `v1.0.0-des`                                     |
