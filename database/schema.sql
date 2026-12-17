@@ -61,7 +61,7 @@ CREATE TABLE `kahoodtracker_store` (
   `time_open` varchar(255) NOT NULL,
   `time_close` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `storeID` (`storeID`)
+  UNIQUE KEY `storeID` (`storeID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 ALTER TABLE `kahoodtracker_cashier`
