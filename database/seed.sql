@@ -1,19 +1,21 @@
--- Demo data for local development and tests. Load after database/schema.sql.
--- All accounts and orders are fictional; the demo passwords are not secrets.
+-- KaHood Tracker - Initial Dataset (KH-DB-001)
+-- Historical development and testing data from the original application.
+-- KaHood Tracker was never used in production. Logins are demo-only replacements.
+-- Import after database/schema.sql.
 -- The payment QR row (kahoodtracker_qr) is omitted because qr.webp is not versioned.
 
 START TRANSACTION;
 
 INSERT INTO `kahoodtracker_admin` (`id`, `admin`, `password`) VALUES
-(1, 'admin', '123');
+(1, 'demo_admin', 'demo-admin-only');
 
 -- Cashiers and stores reference each other. Only the first insert needs the bypass.
 SET @previous_fk_checks = @@SESSION.foreign_key_checks;
 SET SESSION FOREIGN_KEY_CHECKS = 0;
 INSERT INTO `kahoodtracker_cashier` (`storeID`, `userID`, `userName`, `password`) VALUES
-(1, 1, 'cashier1@gmail.com', '123'),
-(5, 5, 'cashier2@gmail.com', '123'),
-(6, 6, 'cashier3@gmail.com', '123');
+(1, 1, 'cashier1@example.com', 'demo-cashier-only'),
+(5, 5, 'cashier2@example.com', 'demo-cashier-only'),
+(6, 6, 'cashier3@example.com', 'demo-cashier-only');
 SET SESSION FOREIGN_KEY_CHECKS = @previous_fk_checks;
 
 INSERT INTO `kahoodtracker_store` (`id`, `storeName`, `storeID`, `aboutStore`, `image_name`, `open_close`, `time_open`, `time_close`) VALUES

@@ -27,8 +27,11 @@
 Requires PHP 8 or newer with `mysqli`, and a MySQL-compatible server.
 
 1. Create an empty `kahoodtracker` database, import `database/schema.sql`, then
-   optionally `database/seed.sql` for demo stores, menu items, orders and logins
-   (admin `admin` / `123`, cashiers `cashier1@gmail.com` / `123`; all fictional).
+   optionally `database/seed.sql` for stores, menu items and orders from the
+   original development and testing period. KaHood Tracker was never used in
+   production. The seed replaces the original logins with local demo accounts:
+   - System administrator (`/dev/login.php`): `demo_admin` / `demo-admin-only`
+   - Cashier (`/admin/login.php`): `cashier1@example.com` / `demo-cashier-only`
 2. Copy `database/connect.example.php` to `database/connect.php` and adjust
    the credentials. `connect.php` is git-ignored and must never be committed.
 3. Start the server from the project root:
