@@ -1,0 +1,345 @@
+# Software Design Description (SDD)
+
+## KaHood Tracker System
+
+> **Document status: Draft. Not yet reviewed or baselined.**
+>
+> This SDD describes the design of the existing KaHood Tracker application as found in this repository (the code under `public/` and `app/`, and `database/schema.sql`). It was written from a reading of the source, not from a full functional audit. Statements about _current_ behaviour are labelled as such. Items labelled _target_ or _recommended_ are design proposals and are not implemented unless stated.
+
+## Document Control
+
+| Attribute                  | Details                                          |
+| -------------------------- | ------------------------------------------------ |
+| Project                    | KaHood-SCM                                       |
+| System                     | KaHood Tracker                                   |
+| CI ID                      | KH-DES-004 (Software Design Description)         |
+| Version                    | 0.1 (becomes 1.0 only after review and approval) |
+| Date                       | 17 December 2026                                 |
+| Prepared by                | Lead Developer and System / Security Architect                    |
+| CI owner (per CI Register) | Project Manager                                  |
+| Reviewers                  | Configuration Manager, Lead Developer, QA Lead   |
+| Target baseline            | `v1.0.0-des`                                     |
+| Related requirements       | SRS (`docs/requirements/srs.md`, draft 0.1)      |
+
+### Revision History
+
+| Version | Date             | Description                                                                              | Status |
+| ------- | ---------------- | ---------------------------------------------------------------------------------------- | ------ |
+| 0.1     | 17 December 2026 | First draft of the SDD, with architecture, module, data, security and performance design | Draft  |
+
+### Design Configuration Items Covered
+
+| CI ID      | Item                        | File                              | Where it is used in this SDD |
+| ---------- | --------------------------- | --------------------------------- | ---------------------------- |
+| KH-DES-001 | System Architecture Diagram | see 3.1                           | Section 3                    |
+| KH-DES-002 | Entity Relationship Diagram | `docs/design/ERD.png`, `ERD.svg`  | Section 5                    |
+| KH-DES-003 | Use Case Diagram            | `docs/design/uml/01-use-case.png` | Section 2.3                  |
+| KH-DES-004 | Software Design Description | `docs/design/SDD.md`              | This document                |
+
+The UML class, sequence and activity diagrams are supporting design material. They are not separate CIs in the CI Register at the time of writing (see section 9).
+
+---
+
+## 1. Purpose and Scope
+
+### 1.1 Purpose
+
+This document describes how KaHood Tracker is structured and how its parts work together, so that the team can:
+
+- review the design against the SRS,
+- assess the impact of change requests on the right files and tables, and
+- agree on the security and performance design that the later change requests must respect.
+
+### 1.2 Scope
+
+KaHood Tracker is a PHP and MySQL web application for tracking food orders at campus or cafe stores. This SDD covers the existing application that will be frozen as product baseline `v1.0.0`. It does not design new features.
+
+### 1.3 Intended audience
+
+Project Manager, Configuration Manager, Lead Developer, QA Lead, and the course lecturer.
+
+### 1.4 References
+
+| Ref | Document                                                                |
+| --- | ----------------------------------------------------------------------- |
+| [1] | SRS, `docs/requirements/srs.md` (draft 0.1)                             |
+| [2] | CI Register, `docs/ci-register.md` (draft 0.1, Configuration Manager)   |
+| [3] | Change Control Policy, `docs/policies/change-control-policy.md`         |
+| [4] | Security Impact Analysis, `docs/scm/impact/security-impact-analysis.md` |
+| [5] | `database/schema.sql` (KH-DB-001)                                       |
+
+---
+
+## 2. Design Overview
+
+### 2.1 Design approach
+
+The application is a conventional server-rendered PHP site. There are no classes, no framework and no separate API layer. Each page is a PHP script that reads the request, runs SQL through `mysqli`, and prints HTML. A few scripts return JSON for AJAX calls (cart add and order status update). Shared page parts (head, navbar, footer, login check) are PHP includes under `app/`.
+
+Three areas are kept apart by folder:
+
+| Area            | Folder          | Users                            | Session key used for the login check |
+| --------------- | --------------- | -------------------------------- | ------------------------------------ |
+| Customer pages  | `public/`       | Customer (no login)              | none                                 |
+| Store dashboard | `public/admin/` | Store cashier / administrator    | `$_SESSION['userName']`              |
+| Developer area  | `public/dev/`   | System (developer) administrator | `$_SESSION['admin']`                 |
+
+### 2.2 Design constraints
+
+- The existing PHP architecture is retained (SRS 2.5). No framework migration is proposed.
+- Database credentials must not be committed. `database/connect.php` is git-ignored and `database/connect.example.php` is the committed template.
+- Any change to this design after the `v1.0.0-des` baseline goes through the Change Control Policy.
+
+### 2.3 Actors and use cases (KH-DES-003)
+
+The use case diagram covers three actors: Customer, Store Cashier and Developer Admin. The Developer Admin is a later addition; the team's original diagram (`docs/design/uml/archive/use-case-v0-original.jpg`) had only a User and an Owner.
+
+![Use case diagram](use-case/01-use-case.png)
+
+Source: `docs/design/use-case/01-use-case.mmd`. Original v0 diagram: `docs/design/use-case/archive/use-case-v0-original.jpg`.
+
+---
+
+## 3. Architecture Design
+
+### 3.1 System Architecture Diagram (KH-DES-001)
+
+The CI Register lists KH-DES-001 as a single image, `docs/design/architecture.png`. **The component diagram and the deployment diagram below together serve as KH-DES-001.** The component diagram shows the logical structure. The deployment diagram shows where the parts run. Neither is a separate configuration item.
+
+| Part of KH-DES-001 | Source                                      | Rendered                                   |
+| ------------------ | ------------------------------------------- | ------------------------------------------ |
+| Component view     | `docs/design/component/05a-component.mmd`   | `05a-component.png`, `05a-component.svg`   |
+| Deployment view    | `docs/design/deployment/05b-deployment.mmd` | `05b-deployment.png`, `05b-deployment.svg` |
+
+The register path for KH-DES-001 should be updated to name these two files (see section 9).
+
+### 3.2 Component view
+
+![Component diagram](component/05a-component.png)
+
+| Component                                    | Responsibility                                                                                       |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `public/` customer pages                     | Store search, order lookup, tracking, cancellation, rating, menus                                    |
+| `public/admin/`                              | Cashier login, dashboard, order creation, order tracker, menu and store-profile management           |
+| `public/dev/`                                | Developer login, store registration, edit and delete                                                 |
+| `app/core`, `app/admin_core`, `app/dev_core` | Shared head, navbar, footer, and the login-check includes (`validation.php`, `dev_validation.php`)   |
+| `database/connect.php`                       | Opens the `mysqli` connection and calls `session_start()`                                            |
+| `public/assets/`                             | CSS, JavaScript, images and audio                                                                    |
+| MySQL `kahoodtracker`                        | Persistent store, six tables                                                                         |
+| Third-party services                         | Tailwind, Font Awesome, Google Fonts and jQuery from CDNs; `quickchart.io` for the tracking QR image |
+
+### 3.3 Deployment view
+
+![Deployment diagram](deployment/05b-deployment.png)
+
+The browser talks HTTP to a PHP web server (Apache or the PHP built-in server) with the document root set to `public/`. The web server and MySQL run on the same host in the documented setup (XAMPP, MAMP or `php -S`). Uploaded images are written to `public/admin/images/` on the host's file system.
+
+The browser also loads CSS, fonts and jQuery from CDNs and the tracking QR image from `quickchart.io`. The application therefore needs internet access to render correctly. The tracking URL is sent to `quickchart.io` to produce the QR image.
+
+### 3.4 Technology
+
+| Layer                | Technology                                                                 |
+| -------------------- | -------------------------------------------------------------------------- |
+| Client               | HTML, Tailwind CSS (CDN), JavaScript, jQuery 2.1.1 (autocomplete and AJAX) |
+| Server               | PHP 8 or newer with the `mysqli` extension                                 |
+| Database             | MySQL or MariaDB, InnoDB                                                   |
+| Hosting (documented) | XAMPP, MAMP or `php -S localhost:8000 -t public`                           |
+
+---
+
+## 4. Module Design
+
+This section maps each PHP area to the SRS requirements it supports. Requirement IDs are from SRS draft 0.1. The "Gap / note" column records mismatches between the SRS and the code that the team should resolve before approving either document.
+
+### 4.1 Module to requirement mapping
+
+| Module                        | Files                                                                                                                         | Requirements                     | Design notes                                                                                                                                                                                                                                                  | Gap / note                                                                                                           |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Store login                   | `public/admin/login.php`, `login_act.php`, `logout.php`                                                                       | FR-001, FR-002, FR-011, NFR-001  | `login_act.php` matches `userName` and `password` against `kahoodtracker_cashier`. On a match it sets `$_SESSION['loggedin']` and `['userName']`.                                                                                                             | Plaintext password compare and string-built SQL (SA-01, SA-02)                                                       |
+| Store access check            | `app/admin_core/validation.php`, `admin_log.php`                                                                              | FR-001, FR-016, NFR-001          | `validation.php` redirects to login when `$_SESSION['userName']` is not set. `admin_log.php` resolves the store from the cashier's `userName`.                                                                                                                | Not included by every admin endpoint (SA-04)                                                                         |
+| Customer menu                 | `public/menu.php`, `store_menu.php`                                                                                           | FR-003                           | Reads `kahoodtracker_food` joined to `kahoodtracker_store`.                                                                                                                                                                                                   | None                                                                                                                 |
+| Store search and order lookup | `public/index.php`, `insert.php`, `insert_autofill.php`                                                                       | FR-006, FR-018, OI-002           | Autocomplete on store name (`insert_autofill.php`, prepared statement), then GET to `tracking.php` with `storeID` and `orderID`.                                                                                                                              | `insert.php` is a search form. It does not create orders, which answers part of OI-002                               |
+| Order tracking                | `public/tracking.php`                                                                                                         | FR-006, FR-018, NFR-006          | Groups rows by `storeID` and `orderID`. The overall status is Preparing if any item is Preparing, else Ordered if any is Ordered, else Done if all are Done, else Cancelled if all are Cancelled. Page refreshes every 10 s only while the status is Ordered. | An unknown order shows "Data not found"                                                                              |
+| Order cancellation            | `public/tracking_cancel.php`                                                                                                  | FR-007                           | Allowed only when the item status is Ordered. Updates one row by `id`.                                                                                                                                                                                        | Updates one item row, not the whole order. Needs QA confirmation. No ownership check                                 |
+| Order rating                  | `public/tracking_star.php`                                                                                                    | FR-020, OI-004                   | The form is shown when the order is Done and not yet rated. Rejects a rating of 0. Updates `giveStar`.                                                                                                                                                        | Confirms `tracking_star.php` is the rating function (OI-004)                                                         |
+| Cart                          | `public/admin/order_cart_add.php`, `order_cart.php`, `order_cart_update.php`, `order_cart_remove.php`, `order_cart_clear.php` | FR-013, FR-014                   | The cart is held in `$_SESSION['cart']` and never stored in the database until checkout.                                                                                                                                                                      | Cart scripts rely on the session only                                                                                |
+| Order creation                | `public/admin/order_new.php`, `order_checkout.php`, `order_checkout_act.php`, `order_success.php`, `order_success_qr.php`     | FR-004, FR-015, NFR-006, NFR-007 | `order_checkout_act.php` sets `orderID = MAX(orderID) + 1` for the store and inserts one row per cart item with status `Ordered`. The ETA is `ceil(foodDesc * (1 + ln(qty)))`.                                                                                | No transaction around the inserts. `orderID` is not atomic (SA-09)                                                   |
+| Order tracker                 | `public/admin/order_tracker.php`, `order_update.php`, `order_update_act.php`, `order_update_status_ajax.php`                  | FR-005, FR-016                   | Lists the store's orders grouped by `orderID`. The status dropdown posts to the AJAX endpoint, which accepts Ordered, Preparing, Done and Cancelled only.                                                                                                     | The AJAX endpoint and `order_update_act.php` have no login check (SA-04)                                             |
+| Menu management               | `public/admin/profile_menu.php`, `profile_menu_add*.php`, `profile_menu_update*.php`, `profile_menu_delete.php`               | FR-008                           | CRUD on `kahoodtracker_food`.                                                                                                                                                                                                                                 | Record ids come from the URL without a store ownership check (SA-05)                                                 |
+| Category management           | none found                                                                                                                    | FR-009                           | The schema has no category table and the code has no category page.                                                                                                                                                                                           | **SRS FR-009 and the SRS traceability row (`admin/categories.php`) have no matching code.** Remove or confirm FR-009 |
+| Store profile                 | `public/admin/profile.php`, `profile_about_update*.php`, `profile_qr_update.php`, `upload.php`, `profile_zelete_*.php`        | FR-017                           | Updates `kahoodtracker_store` and handles image upload to `public/admin/images/`.                                                                                                                                                                             | Upload checks extension only (SA-07)                                                                                 |
+| Store dashboard               | `public/admin/dashboard.php`, `dashboard2.php`                                                                                | FR-016, UR-005                   | Order, menu and rating summaries for the logged-in store (`dashboard2.php` holds the totals queries).                                                                                                                                                         | None                                                                                                                 |
+| Developer login               | `public/dev/login.php`, `login_act.php`, `logout.php`, `app/dev_core/dev_validation.php`                                      | FR-012, FR-019, NFR-001          | Checks `kahoodtracker_admin`. Sets `$_SESSION['admin']`.                                                                                                                                                                                                      | Same weaknesses as store login (SA-01, SA-02)                                                                        |
+| Store administration          | `public/dev/dev_new*.php`, `dev_store*.php`, `dev_store_delete.php`                                                           | FR-010                           | Creates a store and its cashier, edits a store, deletes a store.                                                                                                                                                                                              | Delete turns off `FOREIGN_KEY_CHECKS` and removes the cashier by hand (SA-08)                                        |
+| Database access               | `database/connect.php` (from `connect.example.php`), `database/schema.sql`                                                    | DR-001 to DR-005, NFR-005        | One shared `mysqli` connection.                                                                                                                                                                                                                               | Hardcoded credentials (SA-03)                                                                                        |
+
+### 4.2 Class view
+
+The code has no classes. The class diagram models the domain entities from the schema and the session cart, so it is a conceptual model, not a map of PHP classes.
+
+![Class diagram](class-diagram/02-class.png)
+
+### 4.3 Key behaviours
+
+Sequence diagrams in `docs/design/sequence/`:
+
+| Scenario                                    | Diagram                          |
+| ------------------------------------------- | -------------------------------- |
+| Cashier places an order                     | `03a-sequence-place-order.png`   |
+| Customer tracks, cancels and rates an order | `03b-sequence-track-order.png`   |
+| Cashier updates an order status             | `03c-sequence-update-status.png` |
+
+Order lifecycle (activity diagram), `docs/design/activity/04-activity-order-lifecycle.png`:
+
+![Order lifecycle](activity/04-activity-order-lifecycle.png)
+
+**Valid order statuses (answers part of OI-003):** `Ordered`, `Preparing`, `Done`, `Cancelled`. The cashier may set any of the four on an item that is not yet Done or Cancelled, so `Preparing` can be skipped. Done and Cancelled are final in the cashier's dropdown. The customer may cancel only while the item is Ordered.
+
+---
+
+## 5. Data Design
+
+### 5.1 Entity relationship diagram (KH-DES-002)
+
+![ERD](ERD.png)
+
+Source: `database/schema.sql` (KH-DB-001). Rendered files: `docs/design/ERD.png` and `ERD.svg`.
+
+### 5.2 Tables
+
+| Table                   | Purpose                  | Key                         | Notes                                                             |
+| ----------------------- | ------------------------ | --------------------------- | ----------------------------------------------------------------- |
+| `kahoodtracker_store`   | Store profile            | `id`; `storeID` indexed     | `storeID` is the business key used everywhere                     |
+| `kahoodtracker_cashier` | Store login              | `userID`; `storeID` indexed | Password column is `varchar(25)`, plaintext                       |
+| `kahoodtracker_food`    | Menu item                | `id`; `storeID` indexed     | `foodDesc` is an integer used as base ETA in minutes              |
+| `kahoodtracker_order`   | One row per ordered item | `id`; `storeID` indexed     | Rows with the same `storeID` and `orderID` are one customer order |
+| `kahoodtracker_qr`      | Store QR image record    | `id`                        | No foreign key to `store`                                         |
+| `kahoodtracker_admin`   | Developer login          | `id`                        | Not related to any other table                                    |
+
+### 5.3 Relationships and integrity
+
+- `cashier.storeID`, `food.storeID` and `order.storeID` reference `store.storeID`. Food and order cascade on delete and update.
+- `store.storeID` also references `cashier.userID`. This is circular with the first rule and is kept as in the schema. It is the likely reason the delete script turns foreign key checks off.
+- `kahoodtracker_qr.storeID` is a logical link only.
+- The cart lives in the PHP session and is not in the schema.
+
+### 5.4 Data design notes
+
+- There is no separate `order` header table, so order level facts (date, total, rating) repeat on every item row. The rating is set per row, and the tracking page reads the last row's `giveStar`.
+- There are no category tables. See the FR-009 gap in section 4.1.
+- `foodDesc` is an `int` although it reads like a description. Treat it as ETA minutes.
+
+---
+
+## 6. Security Design
+
+The detailed analysis is in the Security Impact Analysis [4]. This section states the design position.
+
+### 6.1 Current security design
+
+| Area                  | Current design                                                                                                                                                                      |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authentication        | Username and password compared directly in a SQL query. Session flag set on success.                                                                                                |
+| Authorization         | Two session keys (`userName`, `admin`) checked by include files. The store is derived from the cashier's `userName`.                                                                |
+| Session handling      | PHP default session started in `connect.php`. No ID regeneration on login.                                                                                                          |
+| Database access       | One shared connection. Credentials in `connect.php` (git-ignored). The example file uses `root` with an empty password.                                                             |
+| Input handling        | Most scripts put request values straight into SQL strings. Three scripts use prepared statements: `insert_autofill.php`, `dev_new_autofill.php` and `order_update_status_ajax.php`. |
+| File upload           | Extension whitelist only.                                                                                                                                                           |
+| Secrets in repository | `connect.php` and `.env` are ignored. `.env.example` and `connect.example.php` contain placeholders.                                                                                |
+
+### 6.2 Known weaknesses
+
+| ID    | Weakness                                                                                                             | Where                                                                                       | Severity |
+| ----- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------- |
+| SA-01 | SQL injection in login (authentication bypass)                                                                       | `public/admin/login_act.php:11`, `public/dev/login_act.php:11`                              | Critical |
+| SA-02 | Passwords stored and compared in plaintext                                                                           | `schema.sql` (cashier `varchar(25)`, admin `varchar(64)`), login scripts, `dev_new_act.php` | Critical |
+| SA-03 | Hardcoded database credentials (root, empty password) in the connection file; `.env.example` is not read by any code | `database/connect.example.php:4-6`                                                          | High     |
+| SA-04 | Missing authentication on state-changing endpoints                                                                   | `public/admin/order_update_status_ajax.php`, `order_update_act.php`                         | High     |
+| SA-05 | No store ownership check on record ids (cross-store access)                                                          | `profile_menu_delete.php`, `profile_menu_update*.php`, `order_update_act.php`               | High     |
+| SA-06 | SQL injection in most other queries (about 30 files build SQL from variables)                                        | `public/` and `app/`                                                                        | High     |
+| SA-07 | Upload validates the extension only; the file name comes from the user                                               | `public/admin/upload.php`                                                                   | Medium   |
+| SA-08 | Foreign key checks disabled during store delete                                                                      | `public/dev/dev_store_delete.php:11`                                                        | Medium   |
+| SA-09 | Order ID race and no transaction at checkout                                                                         | `order_checkout_act.php`                                                                    | Medium   |
+| SA-10 | Cancel and rate endpoints have no ownership check; order ids are guessable                                           | `tracking_cancel.php`, `tracking_star.php`                                                  | Medium   |
+| SA-11 | No CSRF tokens; state-changing GET requests (cancel, delete, cart remove)                                            | many                                                                                        | Medium   |
+| SA-12 | External services receive the tracking URL (`quickchart.io`); CDN scripts are loaded without integrity hashes        | `order_success.php`, `app/*/head.php`                                                       | Low      |
+
+These are findings from reading the code. They have not been exploited or confirmed in a running system.
+
+### 6.3 Target security design
+
+These are the design rules the change requests should follow. They are recommendations, not current behaviour.
+
+1. **Parameterised queries everywhere.** All SQL uses `mysqli` prepared statements. This also removes SA-01 and SA-06.
+2. **Hashed passwords.** Store `password_hash()` output and check with `password_verify()`. The columns must be widened (at least 255 characters). Existing accounts need a one-off migration.
+3. **Configuration outside code.** Read the host, database, user and password from the environment (the existing `.env.example` names the variables), use a dedicated MySQL user with only the needed privileges, and never use `root`.
+4. **One access check per request.** Every file under `public/admin/` and `public/dev/` includes the matching validation file first, including AJAX endpoints. Endpoints return 401 or 403 instead of redirecting.
+5. **Store scoping.** Every query on food or orders adds `AND storeID = <session store>`.
+6. **Session hardening.** Call `session_regenerate_id(true)` on login, set the `HttpOnly` and `SameSite` cookie flags, and destroy the session on logout.
+7. **State changes by POST with a CSRF token.**
+8. **Safer uploads.** Generate the stored name, check the MIME type, and keep PDF out of the image folder.
+9. **Output escaping.** Use `htmlspecialchars()` when printing database or request values.
+10. **No relaxing of foreign keys at runtime.** Fix the circular key instead.
+
+---
+
+## 7. Performance Design
+
+NFR-002 asks that 95% of sampled menu and tracking requests finish within three seconds. No measurement has been made, so none of the figures below are results.
+
+### 7.1 Current design
+
+- Each request opens one MySQL connection and runs a small number of queries. `tracking.php` runs about four queries; `menu.php` runs one join.
+- Tracking refresh is a full page reload every 10 seconds, only while the order status is Ordered. Each refresh repeats all the queries.
+- The order lookup filters on `storeID` and `orderID`. The only index is on `storeID`.
+- Styles, fonts and jQuery come from public CDNs and `quickchart.io` supplies the QR image, so first-load time depends on the internet.
+- The checkout inserts one row per item in a loop, with no transaction.
+
+### 7.2 Design measures (recommended)
+
+| Measure                                                                                                   | Reason                                                                                                |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Composite index on `kahoodtracker_order (storeID, orderID)`                                               | Matches the tracking and tracker queries                                                              |
+| Keep the 10 s refresh, but limit it to Ordered and Preparing, or replace it with a light AJAX status call | Fewer full page loads                                                                                 |
+| Wrap checkout in a transaction and take `orderID` inside it                                               | Consistency (SA-09) and one commit                                                                    |
+| Serve CSS and JS locally or pin versions with integrity hashes                                            | Fewer third-party round trips                                                                         |
+| Measure first                                                                                             | Use at least 30 requests on a documented dataset, as NFR-002 requires, before changing code for speed |
+
+---
+
+## 8. Traceability Summary
+
+| SRS requirement                 | Design section                               |
+| ------------------------------- | -------------------------------------------- |
+| FR-001, FR-002, FR-011, NFR-001 | 4.1 store login and access check, 6          |
+| FR-003                          | 4.1 customer menu                            |
+| FR-004, FR-013 to FR-016        | 4.1 cart, order creation, order tracker, 4.3 |
+| FR-005                          | 4.1 order tracker, 4.3                       |
+| FR-006, FR-018                  | 4.1 lookup and tracking, 4.3                 |
+| FR-007, FR-020                  | 4.1 cancellation and rating                  |
+| FR-008, FR-017                  | 4.1 menu management and store profile        |
+| FR-009                          | 4.1 (no matching code)                       |
+| FR-010, FR-012, FR-019          | 4.1 developer login and store administration |
+| NFR-002                         | 7                                            |
+| NFR-005                         | 3, 4, 5                                      |
+| NFR-006, NFR-007                | 4.1 order creation, 5.3, 6.3                 |
+| NFR-008                         | 6                                            |
+| DR-001 to DR-005                | 5                                            |
+
+---
+
+## 9. Open Items for the Team
+
+| ID    | Item                                                                                                                                                                                         | Suggested owner                  |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| DI-01 | CI Register still lists `architecture.png` and `use_case.png`. Update KH-DES-001 to the component and deployment files (3.1) and KH-DES-003 to `docs/design/uml/01-use-case.png`.            | Configuration Manager            |
+| DI-02 | KH-DES-003 is owned by QA in the register. Agree the owner with the QA Lead, since the Architect produced it.                                                                                | PM / QA Lead                     |
+| DI-03 | Decide whether the UML class, sequence and activity diagrams need their own CI IDs.                                                                                                          | Configuration Manager            |
+| DI-04 | SRS FR-009 (categories) has no code or table. Confirm or remove it.                                                                                                                          | Project Manager / Lead Developer |
+| DI-05 | The SRS names the document KH-SRS-001 while the register names it KH-REQ-001, and the register path is `SRS.md` while the file is `srs.md`.                                                  | Configuration Manager            |
+| DI-06 | Confirm whether cancelling should cancel the whole order or one item (4.1).                                                                                                                  | Lead Developer / QA Lead         |
+| DI-07 | The original "notification when order is ready" use case has no working implementation. `tracking.php` has an audio element that nothing plays. Confirm whether it is in scope (SRS OI-006). | PM                               |
+
+---
+
+**End of document. Draft v0.1.**
