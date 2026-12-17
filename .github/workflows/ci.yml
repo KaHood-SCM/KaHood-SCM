@@ -27,8 +27,8 @@ jobs:
           MYSQL_DATABASE: kahoodtracker
         ports: ["3306:3306"]
         options: >-
-          --health-cmd="mysqladmin ping" --health-interval=5s
-          --health-timeout=5s --health-retries=10
+          --health-cmd="mysql -h 127.0.0.1 -u root -pci_only_password kahoodtracker -e 'SELECT 1'"
+          --health-interval=5s --health-timeout=5s --health-retries=10
     steps:
       - uses: actions/checkout@v4
       - name: Load database schema
