@@ -15,7 +15,7 @@
 | CI ID | Not in the CI Register yet. The Configuration Manager should assign one (suggested type `DOC`). |
 | Version | 0.1 |
 | Date | 17 December 2026 |
-| Prepared by | System / Security Architect |
+| Prepared by | Lead Developer and System / Security Architect |
 | Reviewers | Configuration Manager, Lead Developer, QA Lead |
 | Related documents | SDD (KH-DES-004) section 6, SRS NFR-001, NFR-007, NFR-008 |
 
