@@ -1,4 +1,3 @@
-
 # Configuration Item (CI) Register
 
 ## KaHood Tracker System
@@ -7,17 +6,17 @@
 |---|---|
 | Project | KaHood-SCM |
 | Document | Configuration Item Register |
-| Version | 0.2 |
-| Prepared By | Nur Izatul Wadiah (CM) |
+| Version | 0.3 |
+| Prepared By | Nur Izatul Wadiah Binti Tamin |
+| Role | Configuration Manager (CM) |
 | Last Updated | 17 December 2026 |
 | Status | Draft |
 
 ## 1. Purpose
 
-This CI Register is to identifies and tracks thee configuration items of the KaHood Tracker System throughout the software development and change control process.
+This CI Register is to identifies and tracks the configuration items of the KaHood Tracker System throughout the software development and change control process.
 
-It supports version control, requirement traceability,
-baseline management and Configuration Status Accounting (CSA).
+It supports version control, requirement traceability, baseline management and Configuration Status Accounting (CSA).
 
 ## 2. CI Identification and Naming Convention
 
@@ -43,8 +42,7 @@ Example: KH-REQ-001
 
 ## 3. Versioning Convention
 
-Each Configuration Item (CI) follows the MAJOR.MINOR
-versioning format.
+Each Configuration Item (CI) follows the MAJOR.MINOR versioning format.
 
 - MAJOR: Significant approved changes.
 - MINOR: Minor approved changes or draft revisions.
@@ -53,6 +51,7 @@ versioning format.
 |---|---|
 | 0.1 | Initial draft |
 | 0.2 | Updated draft |
+| 0.3 | Revised and consolidated draft |
 | 1.0 | First approved baseline version |
 | 1.1 | Minor approved change |
 | 2.0 | Major approved change |
@@ -64,6 +63,7 @@ versioning format.
 | Requirement Baseline | v1.0.0-req | Planned |
 | Design Baseline | v1.0.0-des | Planned |
 | Product Baseline | v1.0.0-prod | Planned |
+| Updated Product Release | v1.1.0 | Planned |
 
 ## 5. Configuration Item Register
 
@@ -85,18 +85,21 @@ versioning format.
 | KH-CFG-002 | GitHub Actions Workflow | .github/workflows/ci.yml | Aliff | Supporting verification | PROD | - | - | Draft | - |
 | KH-DOC-001 | SCM Documents and Templates | docs/policies/change-control-policy.md, .github/ISSUE_TEMPLATE/change_request.yml, .github/pull_request_template.md | Izatul | SCM Change Control | REQ | - | - | Draft | See Section 6 |
 | KH-TST-001 | Test Plan and Test Cases | docs/qa/test-plan.md, docs/qa/test-cases.md | Aliff | All approved FR, NFR and DR | PROD | - | - | Draft | - |
-| KH-TST-002 | Test Results | docs/qa/test-results.md | Aliff | All applicable test cases | PROD | - | - | Draft | - |
+| KH-TST-002 | Test Results | docs/qa/test-results.md | Allif | All applicable test cases | PROD | - | - | Draft | - |
 
 ## 6. SCM Documents and Templates Commit Records
 
 KH-DOC-001 contains multiple related SCM files.
+
 Individual commit hashes are recorded below for traceability.
 
-| File | Last Commit |
+| File | Previously Verified Commit |
 |---|---|
 | docs/policies/change-control-policy.md | cad5db4 |
 | .github/ISSUE_TEMPLATE/change_request.yml | 759d2f2 |
 | .github/pull_request_template.md | 759d2f2 |
+
+Commit hashes shall be verified and updated before formal baseline approval.
 
 ## 7. Configuration Item Status
 
@@ -113,34 +116,35 @@ The Configuration Manager is responsible for:
 
 - Assigning unique CI identifiers.
 - Maintaining CI names, ownership and file paths.
-- Recording the latest commit hashes.
+- Recording the latest verified commit hashes.
 - Maintaining requirement traceability.
 - Updating CI versions and baseline information.
 - Recording approved changes to configuration items.
 - Maintaining consistency with Configuration Status Accounting reports.
 
-All changes to baselined configuration items must follow
-the approved Change Control Policy.
+All changes to baselined configuration items must follow the approved Change Control Policy.
 
 ## 9. Notes
 
-- This register contains 17 proposed configuration items.
+- This register contains 17 configuration items.
 - Related source files are grouped into functional modules.
-- Requirement references are based on SRS v0.1.
-- File paths and ownership are subject to team verification.
+- Requirement references are currently based on SRS v0.1 and must be verified against the approved SRS.
+- File paths and ownership must be verified before the relevant baseline is established.
 - A dash (-) indicates unavailable information or an unestablished baseline.
-- Last Commit records the latest verified short Git commit hash.
-- FR-020 and OI-002 require further verification.
-- Test data and QA configuration must satisfy DR-006.
-- PDF export and online payment are excluded from the initial baseline.
+- Previously recorded commit hashes must be checked against the latest approved versions.
+- FR-020 and OI-002 require verification against the approved SRS.
+- Test data and QA configuration must satisfy DR-006, subject to the approved SRS.
+- PDF export and online payment are excluded from the initial baseline scope, subject to the approved SRS.
 - Baseline versions shall only be recorded after formal approval.
+- The CI Register shall be updated throughout the project lifecycle.
 
 ## 10. Revision History
 
 | Version | Date | Author | Description |
 |---|---|---|---|
 | 0.1 | 17 December 2026 | CM | Initial CI Register |
-| 0.2 | 17 December 2026 | CM | Consolidated 17 proposed CIs, aligned requirement references with SRS and recorded verified commit hashes |
+| 0.2 | 17 December 2026 | CM | Consolidated 17 CIs, aligned requirement references with SRS and recorded verified commit hashes |
+| 0.3 | 17 December 2026 | CM | Removed duplicate content, corrected document structure and clarified baseline maintenance rules |
 
 ## 11. References
 
