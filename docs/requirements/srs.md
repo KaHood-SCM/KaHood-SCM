@@ -1,9 +1,8 @@
 # Software Requirements Specification (SRS)
 ## KaHood Tracker System
 
-> **Document status: Draft — not yet approved or baselined.**
 >
-> This specification describes the intended requirements of the existing KaHood Tracker system for the SCM assignment. The draft is based on an inspection of the original repository structure and database connection file, not a complete execution or functional audit. All requirements, user permissions, acceptance criteria and source mappings must be confirmed by the project team before approval.
+> Version 0.3 describes the application at [develop commit b305e23](https://github.com/KaHood-SCM/KaHood-SCM/commit/b305e238124cbcf3b4e3aee7b863bcccb835a840). Functional descriptions reflect source inspection and technical decisions. Acceptance criteria are QA targets, not test results. Sections 5 and 6 identify known gaps.
 
 ## Document Control
 
@@ -11,34 +10,37 @@
 | --- | --- |
 | Project | KaHood-SCM |
 | System | KaHood Tracker |
-| Document ID | KH-REQ-001 (as in the CI Register; v0.1 used KH-SRS-001) |
-| Configuration Item ID | KH-REQ-001 (CI Register draft 0.1). The register lists the path as `SRS.md`; this file is `srs.md`. The Configuration Manager should align them. |
-| Version | 0.2 (draft) |
+| Document ID | KH-REQ-001 (formerly KH-SRS-001) |
+| Configuration Item ID | KH-REQ-001 · `docs/requirements/srs.md` · [CI Register v0.2](../ci-register.md) |
+| Version | 0.3 |
 | Date | 17 December 2026 |
-| Prepared by | Project Manager (v0.1). v0.2 corrections proposed by the Lead Developer and System / Security Architect for the Project Manager's review. |
+| Prepared by | Naufal — Lead Developer and System / Security Architect (v0.3) |
 | Document custodian | Configuration Manager |
 | Approval authority | Project Manager, following team review |
-| Status | Draft |
-| Target product baseline | v1.0.0 |
+| Status | Pending baseline approval |
+| Target product baseline | v1.0.0 (planned tag `v1.0.0-prod`) |
 | Planned requirement baseline tag | v1.0.0-req |
 
 ### Revision History
 
 | Version | Date | Author / role | Description | Status |
 | --- | --- | --- | --- | --- |
-| 0.1 | 17 December 2026 | Project Manager (draft for review) | Initial SRS draft based on the existing KaHood Tracker project | Merged to `develop` in PR #5 |
-| 0.2 | 17 December 2026 | Lead Developer and System / Security Architect (proposed, for Project Manager review) | Corrections after checking v0.1 against the repository code: category requirement withdrawn, traceability paths corrected, document ID aligned with the CI Register, open items updated, supporting behaviours and two security requirements proposed. See Appendix A. | Draft |
+| 0.1 | 17 December 2026 | Project Manager | Initial SRS based on the existing KaHood Tracker project | Merged to `develop` in PR #5 |
+| 0.2 | 17 December 2026 | Lead Developer and System / Security Architect | Corrected scope, identifiers and traceability. Proposed supporting behaviours and security requirements. See Appendix A. | Merged to `develop` in [PR #8](https://github.com/KaHood-SCM/KaHood-SCM/pull/8) |
+| 0.3 | 17 December 2026 | Naufal — Lead Developer and System / Security Architect | Clarified item-level behaviour, included FR-021–026, deferred NFR-009–010, specified QA targets and recorded technical decisions and future changes. | Pending baseline approval |
 
 ### Review and Approval
 
+`ikanemas` [approved PR #8](https://github.com/KaHood-SCM/KaHood-SCM/pull/8#pullrequestreview-6390344448) on 17 December 2026. PRs #5 and #8 cover v0.1 and v0.2 respectively. Neither establishes approval of v0.3 or the requirement baseline.
+
+**v0.3 review record:** Enter names and dates against actual review evidence. Authorship does not count as approval.
+
 | Role | Review responsibility | Name | Decision | Date |
 | --- | --- | --- | --- | --- |
-| Project Manager | Scope, completeness and approval | TBD | Pending | TBD |
-| Configuration Manager | Identification, versioning and baseline consistency | TBD | Pending | TBD |
-| Lead Developer / System-Security Architect | Technical accuracy and feasibility | TBD | Pending | TBD |
-| QA Lead | Verifiability, completeness and testability | TBD | Pending | TBD |
-
-The approvals on PR #5 apply to v0.1 only. Version 0.2 needs a new review. Record actual review decisions, names, dates and the approval evidence in GitHub before updating the document to version 1.0. The role combination shown is a suggestion for a four-member team and should match the final approved role assignment.
+| Project Manager | Scope, completeness and approval | — | Pending | — |
+| Configuration Manager | Identification, versioning and baseline consistency | — | Pending | — |
+| Lead Developer and System / Security Architect | Technical accuracy and feasibility | — | Pending | — |
+| QA Lead | Verifiability, completeness and testability | — | Pending | — |
 
 ---
 
@@ -55,6 +57,8 @@ The approvals on PR #5 apply to v0.1 only. Version 0.2 needs a new review. Recor
 9. [Acceptance and Baseline Management](#9-acceptance-and-baseline-management)
 10. [Open Items for Review](#10-open-items-for-review)
 11. [References](#11-references)
+12. [Appendix A: Changes from v0.1 to v0.2](#appendix-a-changes-from-v01-to-v02)
+13. [Appendix B: Future change candidates](#appendix-b-future-change-candidates)
 
 ---
 
@@ -75,7 +79,7 @@ The scope of this specification is the initial existing application to be review
 **Within scope (subject to team verification):**
 
 - Customer access to menus and order tracking.
-- Customer cancellation of eligible orders and order-related feedback, where supported.
+- Customer cancellation of a referenced item and rating through the tracking page.
 - Store administrator authentication and logout.
 - Order creation, cart management, checkout and order status updates.
 - Food menu and store profile management.
@@ -84,13 +88,14 @@ The scope of this specification is the initial existing application to be review
 
 **Outside the initial baseline scope:**
 
-- New PDF order report export capability (a possible CR-002 enhancement).
+- Deferred NFR-009 and NFR-010 and the changes in Appendix B.
+- New PDF order report export capability.
 - Complete online payment gateway integration.
 - Native mobile application development.
 - Migration to a different software framework or a Node.js backend.
 - Any new feature or material alteration not approved through the Change Control Policy.
 
-The application has two QR features: a tracking QR image shown after checkout (generated by the external service `quickchart.io`) and a store-uploaded QR image. They are described in section 5.1 as supporting behaviours. Only genuinely new functionality may be proposed through a change request.
+The tracking QR generated by `quickchart.io` after checkout (FR-024) is separate from the store-uploaded QR image (FR-026).
 
 ### 1.3 Intended Audience
 
@@ -120,7 +125,8 @@ The application has two QR features: a tracking QR image shown after checkout (g
 | PHP | Server-side programming language used by KaHood Tracker |
 | MySQL | Database technology compatible with the observed mysqli connection |
 | Requirement Baseline | Formally reviewed and approved set of requirements used as the controlled reference for subsequent changes |
-| TBD | To be determined and confirmed by the project team |
+| Order | Items grouped by store ID and order number. Each cart line becomes one item row with its own ID, quantity and status. |
+| Item reference | Row ID passed as `ref` for tracking, cancellation or rating. It differs from the store's order number. |
 
 ## 2. Overall Description
 
@@ -152,17 +158,17 @@ Git and GitHub are used by the project team for configuration management, versio
 | Store Administrator | A person responsible for operating a food store within the application. The code and database call this role `cashier`. | Authenticated access to the store's order, menu and profile functions |
 | System Administrator | A person responsible for the system-level store management functions | Authenticated access to authorized system administration functions |
 
-The name System Administrator is used provisionally for the role suggested by the original `dev/` module. This role has no screen for managing administrator accounts; those accounts exist only in the database. Confirm role names, access boundaries, account types and login mechanisms with the original developer.
+Customers can look up orders but cannot create them. Store administrators use `public/admin/` (session key `userName`); system administrators use `public/dev/` (session key `admin`). There is no system administrator account-management screen. These are intended access boundaries; see section 6 for enforcement gaps.
 
 ### 2.4 Operating Environment
 
 | Component | Requirement / assumption |
 | --- | --- |
-| Client | Supported web browser on a desktop or mobile-capable device, subject to validation |
-| Server | PHP-compatible web server |
-| Server runtime | PHP with the mysqli extension enabled; compatible version to be confirmed |
-| Database | MySQL or compatible MariaDB version; exact version and compatibility to be confirmed |
-| Local development | XAMPP or Laragon, or another agreed PHP/MySQL environment |
+| Client | Desktop Chrome and Edge; mobile Chrome and Safari for customers (NFR-004) |
+| Server | Web server with `public/` as document root |
+| Server runtime | PHP 8.2 with `mysqli` |
+| Database | MySQL 8 with `database/schema.sql` |
+| Local testing | Load `database/seed.sql` into an isolated test database. Create local `database/connect.php` from `database/connect.example.php` per the README. |
 | Version control | Git and GitHub for project members |
 
 ### 2.5 Design and Implementation Constraints
@@ -218,11 +224,11 @@ The precise layout and visual design belong to the approved design documentation
 - The client-facing application shall communicate with the server through HTTP requests (HTTPS in an appropriately configured deployed environment).
 - The software shall handle responses from any supported asynchronous order status updates without compromising the consistency of order information.
 
-No external payment or reporting-service integration is assumed as part of the initial baseline.
+For FR-024, the browser requests a QR image from `https://quickchart.io/qr`. The request shares the tracking URL, including the host, `storeID` and `orderID`, with QuickChart. If offline or the service fails, the image may not load. Customers can still use manual lookup if the application is reachable. No external payment or reporting service is required.
 
 ### 4.3 Hardware and Communication Interfaces
 
-The initial application does not require dedicated hardware beyond its hosting environment and a user device capable of running a supported web browser. Confirm any QR display, scanning or audio-related requirements against the existing application before baselining them.
+QR testing needs a scanner or camera and a tracking URL reachable from the scanning device. A phone cannot reach the test server through the server's `localhost` address. Audio alerts are outside scope.
 
 ## 5. Functional Requirements
 
@@ -236,12 +242,12 @@ Priorities: **High** = essential core behavior; **Medium** = supporting behavior
 | FR-002 | Authentication | The system shall allow an authenticated store administrator to log out. | High | Logout terminates the authenticated session and protected pages require authentication again. |
 | FR-003 | Customer menu | The system shall allow customers to view available food menu information. | High | A stored test menu item is displayed in the relevant customer menu. |
 | FR-004 | Order management | The system shall allow authorized store administrators to create new orders. | High | A valid new order is submitted and assigned an identifiable order record. |
-| FR-005 | Order management | The system shall allow an authorized store administrator to update the status of an order belonging to the administrator's permitted store. | High | An allowed status change is saved and displayed in the relevant order views. |
-| FR-006 | Order tracking | The system shall allow customers to retrieve and view the current status of an order through the supported tracking mechanism. | High | With a valid test order reference, the displayed status matches the stored order status. |
-| FR-007 | Order tracking | The system shall allow a customer to cancel an eligible order, subject to the approved cancellation and authorization rules. In the baseline, an item is eligible only while its status is Ordered. | Medium | An eligible order is cancelled; an ineligible or unauthorized cancellation is refused. |
+| FR-005 | Order management | Store administrators shall be able to change their store's Ordered or Preparing items to any of Ordered, Preparing, Done or Cancelled. The interface locks Done and Cancelled items. | High | Verify Preparing → Ordered and Ordered → Done, then check that Done and Cancelled controls are disabled. Test server authorization separately under NFR-001. |
+| FR-006 | Order tracking | Customers shall be able to view item statuses and an overall status using a valid item reference or a store ID and order number. | High | Both lookup methods show the same items and overall status under the rules in section 5.2. |
+| FR-007 | Order tracking | The Cancel Order action shall cancel only the referenced item row while it is Ordered. | Medium | With two Ordered items, cancel one and verify the other stays Ordered. A referenced item in any other status stays unchanged. |
 | FR-008 | Menu management | The system shall allow authorized store administrators to add, update and remove permitted food menu items. | High | Menu changes are stored and reflected in subsequent applicable views. |
 | FR-009 | Category management | **Withdrawn in v0.2.** The baseline application has no category feature: the schema has no category table and the live code has no category page. The category pages exist only in `archive/prototypes/`. The ID is kept so that other IDs do not change. | n/a | n/a |
-| FR-010 | Store management | The system shall allow authorized system administrators to manage store records. | High | Permitted store creation, viewing, update and removal operations behave according to agreed business rules. |
+| FR-010 | Store management | System administrators shall be able to create a store with a cashier login, view and edit the store and request permanent deletion. | High | In an isolated database, create, view, edit and delete a test store. Verify store and cashier removal and check related rows separately under DR-005. |
 | FR-011 | Authentication | The system shall reject invalid store administrator credentials without granting an authenticated session. | High | Invalid credentials are rejected and protected administrator functions remain inaccessible. |
 | FR-012 | System administration | The system shall authenticate authorized system administrators before allowing access to protected system administration functions. | High | A valid privileged test account gains permitted access; invalid or unauthorized access is rejected. |
 | FR-013 | Cart management | The system shall allow authorized store administrators to add items to an order cart. | High | A selected item is added and displayed with the expected quantity. |
@@ -250,42 +256,61 @@ Priorities: **High** = essential core behavior; **Medium** = supporting behavior
 | FR-016 | Order management | The system shall allow authorized store administrators to view and retrieve orders belonging to their permitted store. | High | Authorized test orders can be viewed; orders outside the permitted store are not disclosed. |
 | FR-017 | Store profile | The system shall allow authorized store administrators to view and update supported store profile information. | Medium | A valid profile update is saved and shown when the profile is reloaded. |
 | FR-018 | Order tracking | The system shall provide an appropriate response when a customer submits an invalid or unavailable order reference. | High | An invalid reference does not expose another order and returns an understandable response. |
-| FR-019 | System administration | The system shall allow authenticated system administrators to log out. | High | Logging out terminates the privileged session and blocks subsequent protected access without reauthentication. |
-| FR-020 | Order feedback | If the existing order rating function is confirmed, the system shall allow authorized submission of an eligible order rating according to the approved rating rules. | Medium | An eligible rating is recorded once or according to confirmed rules; an invalid submission is refused. |
+| FR-019 | System administration | System administrator logout shall destroy the session and redirect to the store administrator login page. | High | Verify the destination is `public/admin/login.php` and the prior session cannot reopen protected system pages. |
+| FR-020 | Order feedback | The tracking page shall offer 1–5 stars when the overall status is Done and the displayed rating is zero. Submission writes to the referenced item. | Medium | For a single Done item, submit a rating, verify its stored value and confirm the form is hidden on reload. Check that unfinished orders have no form. See section 5.2 for multi-item limits. |
 
-FR-007 and FR-010 require particular confirmation of the application's supported operations and business rules. FR-020 is confirmed in v0.2: `tracking_star.php` records a 1 to 5 star rating, and the rating form is shown only when the order is Done and not yet rated; the condition in the requirement text can be removed on approval.
+### 5.1 Supporting behaviours
 
-### 5.1 Supporting Behaviours (proposed in v0.2)
-
-The following behaviours exist in the application but had no requirement in v0.1. They are **proposed** for the team to accept, reword or reject before baselining. They describe the existing behaviour and do not add features.
+FR-021 through FR-026 are included in the proposed initial baseline. They describe existing functionality.
 
 | ID | Module | Requirement | Priority | Proposed acceptance criterion |
 | --- | --- | --- | --- | --- |
-| FR-021 | Store search | The system shall let a customer find a store by name, with suggestions as the customer types. | Medium | Typing part of a stored store name shows that store in the suggestion list. |
-| FR-022 | Order identification | The system shall give each new order a number that is unique within its store, and show it to the store administrator after checkout. | High | Two consecutive orders from one store have different numbers, and the number is displayed after checkout. |
-| FR-023 | Order tracking | The system shall show the customer an estimated preparation time and the order total, and shall refresh the tracking page automatically while the order status is Ordered. | Medium | The tracking page shows the estimate and total. A page left open updates after the store changes the status. |
-| FR-024 | Tracking QR | The system shall show a QR image that links to the order's tracking page after checkout. It is produced by an external service, so it needs internet access. | Medium | The QR image is displayed after checkout, and scanning it opens the tracking page for that order. |
-| FR-025 | Store profile | The system shall show customers each store's opening hours and open or closed state, and let the store administrator change them. | Medium | A change to the opening hours or state appears on the customer store page. |
-| FR-026 | Store images | The system shall let a store administrator upload a store image and a store QR image, and shall accept only the permitted file types. | Medium | A permitted image is stored and shown. A disallowed type is refused. |
+| FR-021 | Store search | The application shall suggest up to six stores by name prefix, sorted by name. | Medium | Enter a known prefix, verify the matches and select the intended store by name and ID. |
+| FR-022 | Order identification | Checkout shall assign all cart lines the same store-specific number, starting at 1 or one above the store's current maximum, and display it after checkout. | High | Check two sequential orders at one store and an independent sequence at another. Concurrent uniqueness is not guaranteed. |
+| FR-023 | Order tracking | Tracking shall sum item totals, show the longest item estimate for Ordered and Preparing orders and request a refresh every 10 seconds while Ordered. | Medium | Compare the total and estimate against two rows. Change the status to Preparing and verify the next refresh shows it and stops automatic reloads. |
+| FR-024 | Tracking QR | Checkout shall request a QuickChart QR image for the store and order tracking URL. | Medium | With connectivity, scan the code and verify the order. With QuickChart unavailable, record image failure and verify manual lookup independently. |
+| FR-025 | Store profile | Store administrators shall set opening hours and the Open or Closed state independently. | Medium | Change each setting and verify the customer store page reflects the saved values. |
+| FR-026 | Store QR upload | Store administrators shall be able to upload a file to the store's single QR image field. | Medium | Upload a valid PNG and verify the profile and checkout image. A `.txt` file is rejected. The extension check accepts `jpg`, `png`, `jpeg`, `gif`, `webp` and `pdf`; it does not verify content or guarantee PDF display. |
+
+### 5.2 Order rules and limitations
+
+- **Overall status:** Any Preparing item takes priority, followed by any Ordered item. All Done or all Cancelled gives that status. A mix of only Done and Cancelled falls back to Ordered. Item statuses remain visible.
+- **Cancellation:** The tracking page disables cancellation when any item is Preparing or Done and hides it when all are cancelled. Store-and-order lookup selects one row without a defined sort order. The customer cannot choose a line; the handler checks only the referenced row's status (FC-001).
+- **Rating:** The page uses the last row read for the displayed rating, which can differ from the row being updated. The handler does not independently enforce Done status, range or one submission per order (FC-004).
+- **Status changes:** Skipping preparation and returning to Ordered are intentional. The interface lock on final items does not guarantee server-side enforcement (FC-008).
 
 ## 6. Non-Functional Requirements
 
-The following quality requirements define proposed acceptance targets. Security and data-integrity outcomes may be intended requirements even if the current system fails them; report actual failures in QA records. Numeric performance and browser compatibility targets must be agreed and tested, not claimed as existing capabilities.
+NFR-001 through NFR-008 remain active acceptance targets. QA should record failures against them even where the limitation is already known. The reference environment and test protocol await QA confirmation.
 
 | ID | Quality attribute | Requirement | Proposed verification / acceptance criterion |
 | --- | --- | --- | --- |
 | NFR-001 | Security | Protected administration functions shall require valid authentication and appropriate authorization. | Attempt protected access without an authenticated session and using an unauthorized test role; access shall be denied. |
-| NFR-002 | Performance | Under the agreed normal load and test environment, at least 95% of sampled menu and tracking page requests shall complete within three seconds. | Run at least 30 representative requests under a documented test environment, dataset and load; verify the proposed threshold. |
+| NFR-002 | Performance | At least 95% of requests to each of the menu and tracking pages shall succeed within three seconds. | In the local section 2.4 environment with seed data and one user, make 30 sequential requests to `public/menu.php` and 30 to `public/tracking.php` for a valid seeded order. Measure request start to complete HTML response. Require correct content within 3 seconds for at least 29 of 30 on **each** page. Count errors and timeouts as failures. |
 | NFR-003 | Usability | The system shall provide understandable feedback after login attempts, order submissions, status changes and failed user actions. | QA verifies that the relevant success and failure flows communicate their outcomes clearly. |
-| NFR-004 | Compatibility | The system shall support the agreed versions of Chrome and Microsoft Edge for essential workflows. | Execute the authentication, menu and order tracking smoke tests on the recorded supported browser versions. |
+| NFR-004 | Compatibility | Support current stable desktop Chrome and Edge for core workflows and mobile Chrome and Safari for customer workflows. | Record browser version, device and OS at test time. Check menu, store search, lookup, QR tracking, cancellation and rating on all four. Also test both administrator logins, checkout, status updates, store management and logout on desktop. |
 | NFR-005 | Maintainability | The system shall have identifiable application modules and documented environment setup and database schema. | A team member can identify the relevant modules and reproduce the test setup using the approved installation documentation. |
 | NFR-006 | Data integrity | Order creation, checkout and status updates shall preserve consistent stored order information and reject invalid operations. | Inspect affected test records after valid and invalid operations; verify expected data and relationships. |
 | NFR-007 | Reliability | The system shall prevent unintended order creation or modification when required input is absent or invalid. | Submit invalid or incomplete data and confirm that no unintended persistent change occurs. |
 | NFR-008 | Confidentiality | Credentials, environment-specific secrets and non-authorized personal or order information shall not be exposed through normal user functions or the public source repository. | Review the approved public repository and exercise unauthorized access tests using non-sensitive sample data. |
-| NFR-009 | Security (proposed in v0.2) | Passwords shall be stored only as salted one-way hashes, never as readable text. | Inspect the password column of a test account; the value is a hash and cannot be read as the password. |
-| NFR-010 | Security (proposed in v0.2) | Values supplied by users shall not be able to change the meaning of a database query. | Submit input containing quote and comment characters to the login forms and the order lookup; the system refuses or handles the input and shows no database error. |
 
-The three-second target, 95% threshold and browser selection are suggested for the team's small-scale test plan. Adjust them before approval if requirements elicitation or an initial measurement indicates that another target is more appropriate.
+### 6.1 Known gaps against active targets
+
+| Target | Source finding | QA check |
+| --- | --- | --- |
+| NFR-001 | The two status handlers mapped to FR-005 do not verify the cashier session or scope the update to that cashier's store. | Verify that unauthenticated and cross-store changes are denied and the original row is unchanged. |
+| NFR-006, DR-005 | `public/dev/dev_store_delete.php` disables foreign key checks, deletes the store and separately attempts cashier deletion without checking its result. Schema cascades alone do not establish what remains. Checkout also allocates numbers using the current maximum. | Inspect cashier, menu and order rows after deletion in disposable data. Record any orphaned rows. Check concurrent checkouts for number collisions separately from sequential FR-022 tests. |
+| NFR-007 | The rating handler writes before checking for zero; the status handlers do not both enforce the same input rules. | Check invalid or incomplete submissions for unintended persistent changes. |
+| NFR-008 | Login scripts compare readable passwords. Public tracking uses identifiers without independent proof of customer ownership; the QR provider receives the tracking URL. | Use fictional records to assess unauthorized disclosure and inspect what leaves the application. Keep live secrets and identifying data out of evidence. |
+
+### 6.2 Deferred security requirements
+
+These IDs are retained for traceability **outside the initial baseline**. They do not replace the active acceptance targets above.
+
+| ID | Future requirement | Verification if approved |
+| --- | --- | --- |
+| NFR-009 | Store only salted one-way password hashes (FC-005). | Check both account types for unreadable stored values, distinct hashes for equal passwords and correct login outcomes. |
+| NFR-010 | Prevent user values from changing the meaning of database queries (FC-006). | Review query construction and verify that special characters are handled as data without unintended access, writes or database error disclosure. |
 
 ## 7. Data Requirements
 
@@ -304,7 +329,7 @@ Exact fields, constraints, identifiers and relationships belong to the design do
 
 ## 8. Requirements Traceability Matrix
 
-This preliminary matrix connects user requirements to functional requirements, original source files and planned test cases. Source paths in v0.2 are relative to the KaHood-SCM repository root and were checked against the files in the repository. Update the mapping with approved CI IDs before baselining. No test result or approval is asserted by this table.
+Paths are relative to the repository root. The [test cases v0.1](../../tests/Test_Cases.md) predate this revision. QA should retire TC-009, remove categories from TC-DR-002, revise affected scenarios and add TC-021 through TC-026. Deferred test IDs are reserved only. No test execution is implied.
 
 | Requirement | User requirement | Candidate source / related area | Planned test case |
 | --- | --- | --- | --- |
@@ -312,22 +337,28 @@ This preliminary matrix connects user requirements to functional requirements, o
 | FR-002 | UR-004 | `public/admin/logout.php` | TC-002 |
 | FR-003 | UR-001 | `public/menu.php`, `public/store_menu.php` | TC-003 |
 | FR-004 | UR-005 | `public/admin/order_new.php`, `public/admin/order_checkout*.php` | TC-004 |
-| FR-005 | UR-005 | `public/admin/order_update.php`, `order_update_act.php`, `order_update_status_ajax.php` | TC-005 |
+| FR-005 | UR-005 | `public/admin/order_tracker.php`, `public/admin/order_update.php`, `public/admin/order_update_act.php`, `public/admin/order_update_status_ajax.php` | TC-005 |
 | FR-006 | UR-002 | `public/tracking.php` | TC-006 |
-| FR-007 | UR-003 | `public/tracking_cancel.php` | TC-007 |
+| FR-007 | UR-003 | `public/tracking.php`, `public/tracking_cancel.php` | TC-007 |
 | FR-008 | UR-006 | `public/admin/profile_menu*.php` (add, update, delete) | TC-008 |
 | FR-009 | UR-006 | Withdrawn (prototype files only, `archive/prototypes/admin/`) | not applicable |
 | FR-010 | UR-007 | `public/dev/dev_store*.php`, `public/dev/dev_new*.php` | TC-010 |
 | FR-011 | UR-004 | `public/admin/login_act.php`, `app/admin_core/validation.php` | TC-011 |
 | FR-012 | UR-007 | `public/dev/login.php`, `public/dev/login_act.php`, `app/dev_core/dev_validation.php` | TC-012 |
 | FR-013 | UR-005 | `public/admin/order_cart_add.php`, `public/admin/order_cart.php` | TC-013 |
-| FR-014 | UR-005 | `public/admin/order_cart_update.php`, `order_cart_remove.php`, `order_cart_clear.php` | TC-014 |
-| FR-015 | UR-005 | `public/admin/order_checkout.php`, `order_checkout_act.php` | TC-015 |
+| FR-014 | UR-005 | `public/admin/order_cart_update.php`, `public/admin/order_cart_remove.php`, `public/admin/order_cart_clear.php` | TC-014 |
+| FR-015 | UR-005 | `public/admin/order_checkout.php`, `public/admin/order_checkout_act.php` | TC-015 |
 | FR-016 | UR-005 | `public/admin/order_tracker.php`, `public/admin/dashboard.php` | TC-016 |
-| FR-017 | UR-006 | `public/admin/profile.php`, `profile_about_update_act.php` | TC-017 |
+| FR-017 | UR-006 | `public/admin/profile.php`, `public/admin/profile_about_update_act.php` | TC-017 |
 | FR-018 | UR-002 | `public/tracking.php`, `public/insert.php` | TC-018 |
 | FR-019 | UR-007 | `public/dev/logout.php` | TC-019 |
-| FR-020 | UR-003 | `public/tracking_star.php` | TC-020 |
+| FR-020 | UR-003 | `public/tracking.php`, `public/tracking_star.php` | TC-020 |
+| FR-021 | UR-002 | `public/index.php`, `public/insert.php`, `public/insert_autofill.php` | TC-021 |
+| FR-022 | UR-005 | `public/admin/order_checkout_act.php`, `public/admin/order_success.php` | TC-022 |
+| FR-023 | UR-002 | `public/tracking.php` | TC-023 |
+| FR-024 | UR-002 | `public/admin/order_success.php`, `public/tracking.php`, QuickChart | TC-024 |
+| FR-025 | UR-001, UR-006 | `public/index.php`, `public/store_menu.php`, `public/admin/profile_about_update*.php` | TC-025 |
+| FR-026 | UR-006 | `public/admin/upload.php`, `public/admin/profile_qr_update.php`, `public/admin/profile.php`, `public/admin/order_success.php` | TC-026 |
 | NFR-001 | UR-004, UR-007 | Authentication and authorization modules | TC-NFR-001 |
 | NFR-002 | UR-008 | Menu, tracking and database access modules | TC-NFR-002 |
 | NFR-003 | UR-008 | Customer and administration interfaces | TC-NFR-003 |
@@ -336,31 +367,18 @@ This preliminary matrix connects user requirements to functional requirements, o
 | NFR-006 | UR-005, UR-008 | Order management, `database/schema.sql` | TC-NFR-006 |
 | NFR-007 | UR-005, UR-008 | Input validation and order management | TC-NFR-007 |
 | NFR-008 | UR-008 | Authentication, access control, configuration and repository | TC-NFR-008 |
-| NFR-009 | UR-004, UR-007 | Login scripts, `database/schema.sql` password columns | TC-NFR-009 |
-| NFR-010 | UR-004, UR-008 | All scripts that build database queries | TC-NFR-010 |
-| FR-021 | UR-002 | `public/index.php`, `public/insert.php`, `public/insert_autofill.php` | TC-021 |
-| FR-022 | UR-005 | `public/admin/order_checkout_act.php`, `order_success.php` | TC-022 |
-| FR-023 | UR-002 | `public/tracking.php` | TC-023 |
-| FR-024 | UR-002 | `public/admin/order_success.php` (external service `quickchart.io`) | TC-024 |
-| FR-025 | UR-001 | `public/index.php`, `public/store_menu.php`, `public/admin/profile_about_update*.php` | TC-025 |
-| FR-026 | UR-006 | `public/admin/upload.php`, `public/admin/profile_qr_update.php` | TC-026 |
+| NFR-009 | UR-004, UR-007 | `public/admin/login_act.php`, `public/dev/login_act.php`, `database/schema.sql` | TC-NFR-009 (deferred) |
+| NFR-010 | UR-004, UR-008 | Database queries in login, tracking and administration handlers | TC-NFR-010 (deferred) |
 | DR-001 through DR-005 | UR-004–UR-008 | `database/schema.sql` and related PHP modules; reconcile with approved ERD | TC-DR-001 through TC-DR-005 |
-| DR-006 | UR-008 | Test data and QA environment configuration | TC-DR-006 |
+| DR-006 | UR-008 | `database/seed.sql`, `database/connect.example.php` | TC-DR-006 |
 
 The Configuration Manager and QA Lead shall update the matrix with approved CI IDs, actual test case locations, change-request references, implementation references, verification evidence and release versions as the project progresses.
 
-### 8.1 Future Change Control Example
+### 8.1 Change control and traceability
 
-The following is an illustration of how a baseline requirement may be referenced by later change requests; it is not a record of actual approvals or implementations.
+For example, [CR-001](https://github.com/KaHood-SCM/KaHood-SCM/issues/13) concerns store login (FR-001, NFR-001; KH-SRC-002 in CI Register v0.2). `public/admin/login_act.php` assigns an undefined variable to the `user` session key, but `app/admin_core/validation.php` checks `userName`. The assignment alone does not demonstrate a failed login. Record actual impact and retest evidence against the request.
 
-| CR ID | Assignment scenario | Potentially affected baseline requirement | Treatment |
-| --- | --- | --- | --- |
-| CR-001 | Valid administrator login fails | FR-001, FR-011, NFR-001 | Corrective change; restore the approved authentication behavior |
-| CR-002 | New PDF order-report export | FR-016 and proposed new requirement | New functionality; requires impact analysis, CCB approval and a controlled SRS revision |
-| CR-003 | Slow order or menu response | NFR-002 and affected functional requirement | Performance change; verify actual bottleneck and acceptance target |
-| CR-004 | High-risk online payment proposal | Proposed new requirement outside baseline scope | Retain the recorded decision and rationale even if rejected or deferred |
-
-The actual scenarios, impact analyses, priorities, approvals and affected CI IDs must be established through the team's formal change control process after the product baseline is frozen.
+PDF export, performance improvements and online payment remain illustrative change scenarios. Appendix B uses separate candidate IDs so it does not allocate official CR numbers.
 
 ## 9. Acceptance and Baseline Management
 
@@ -377,7 +395,7 @@ Before approving this document, the team shall:
 
 ### 9.2 Requirement Baseline Procedure
 
-1. The Project Manager prepares and submits the draft SRS through a dedicated documentation branch and pull request.
+1. The Project Manager prepares and submits the SRS through a dedicated documentation branch and pull request.
 2. The Configuration Manager reviews identification, versioning and traceability.
 3. The Lead Developer reviews technical validity and the QA Lead reviews acceptance criteria.
 4. The team resolves all review findings and obtains documented approval.
@@ -395,27 +413,30 @@ The original baseline shall be retained. Approved changes shall create a control
 
 ## 10. Open Items for Review
 
-| ID | Item to confirm before formal approval | Suggested owner |
+Technical decisions below describe the proposed scope. The remaining review actions belong to the indicated roles. A known defect may remain open after the intended behaviour has been clarified.
+
+| ID | v0.3 disposition and remaining action | Responsible role |
 | --- | --- | --- |
-| OI-001 | Confirm the exact customer, store administrator and system administrator role names and access boundaries. | Project Manager / Lead Developer |
-| OI-002 | **Answered in v0.2:** customers cannot create orders. `insert.php` is a store search and order lookup form, and `insert_autofill.php` supplies store-name suggestions. Orders are created only by the store administrator. Confirm and close. | Lead Developer |
-| OI-003 | **Answered in v0.2:** statuses are Ordered, Preparing, Done and Cancelled. The store administrator can set any status on an item that is not yet Done or Cancelled, so Preparing can be skipped. Done and Cancelled are final in the store screen. A customer can cancel only while the item is Ordered. Confirm that skipping Preparing is intended. | Project Manager / Lead Developer |
-| OI-004 | **Answered in v0.2:** it is the rating function (see FR-020). Confirm and close. | Lead Developer / QA Lead |
-| OI-005 | Categories do not exist in the baseline (FR-009 withdrawn). Confirm the store delete rule: deleting a store removes its menu and orders by cascade and its cashier by a manual delete. | Lead Developer |
-| OI-006 | **Partly answered in v0.2:** the tracking QR image comes from `quickchart.io`; stores can upload a QR image and a store picture; `tracking.php` contains an audio element that no code plays, so there is no audio feature. Decide whether FR-021 to FR-026 (section 5.1) are added to the baseline. | Lead Developer / QA Lead |
-| OI-007 | Confirm database schema, supported PHP/database versions and required environment settings. | Configuration Manager / Lead Developer |
-| OI-008 | Confirm supported browsers, representative test dataset, load and measurable performance target. | QA Lead |
-| OI-009 | **Partly answered in v0.2:** `public/admin/` is the store area (session key `userName`) and `public/dev/` is the system area (session key `admin`). Some admin scripts, including `order_update_status_ajax.php` and `order_update_act.php`, do not check the session. See the Security Impact Analysis. | System / Security Architect |
-| OI-010 | Assign the actual SRS CI ID and align requirement traceability with the approved CI Register and Test Plan. | Configuration Manager / QA Lead |
-| OI-011 | Identify the authoritative system snapshot, verify the reorganized repository paths and confirm the planned requirement baseline tag naming. | Configuration Manager |
-| OI-012 | Record reviewer identities, decisions, actual approval dates and evidence before updating version 1.0. | Project Manager |
-| OI-013 | Confirm two behaviours found in the code review: (a) `public/dev/logout.php` sends the system administrator to the store login page; (b) `public/tracking_cancel.php` cancels one item row, not every item in the order. Decide whether each is intended. | Lead Developer / QA Lead |
+| OI-001 | **Defined:** Section 2.3 distinguishes customer, cashier and system administrator. Confirm intended permissions during scope review. | Project Manager |
+| OI-002 | **Resolved:** Only store administrators create orders. `public/insert.php` supports lookup; `public/insert_autofill.php` supplies suggestions. | Lead Developer |
+| OI-003 | **Resolved:** Skipping and reversing preparation are intentional. Done and Cancelled are locked in the interface (FR-005, FC-008). | Lead Developer |
+| OI-004 | **Resolved:** Rating is confirmed. Test the visible FR-020 behaviour separately from the handler limitations in section 5.2. | Lead Developer / QA Lead |
+| OI-005 | **Verification pending:** FR-009 stays withdrawn. Test deletion under DR-005 before drawing conclusions about related records. Deactivation is a future option (FC-002). | Lead Developer / QA Lead |
+| OI-006 | **Scope proposed:** Include FR-021–026, including two distinct QR flows and one store upload field. No audio requirement. Review acceptance coverage. | Project Manager / QA Lead |
+| OI-007 | **Defined:** PHP 8.2, `mysqli`, MySQL 8 and the setup in section 2.4. Verify reproducibility against the candidate snapshot. | Configuration Manager / Lead Developer |
+| OI-008 | **QA confirmation pending:** Review the seeded, single-user protocol in NFR-002 and browser coverage in NFR-004. Record exact versions and results at execution. | QA Lead |
+| OI-009 | **Gaps documented:** Verify session, ownership and final-status enforcement against sections 5.2 and 6.1. Retain NFR-001 and NFR-008; defer only NFR-009 and NFR-010. | System / Security Architect / QA Lead |
+| OI-010 | **Partly resolved:** KH-REQ-001 and the path match the register. Update its SRS revision, source mappings and QA references against section 8. | Configuration Manager / QA Lead |
+| OI-011 | **Baseline pending:** Source review used `b305e23`. Confirm the eventual approved commit and `v1.0.0-req` tag under section 9.2. | Configuration Manager |
+| OI-012 | **Review pending:** Collect v0.3 reviewer identities, decisions, dates and GitHub evidence before advancing to v1.0. | Project Manager |
+| OI-013 | **Resolved:** The system logout redirect is intentional (FR-019). Cancellation affects one referenced item (FR-007); whole-order cancellation is deferred to FC-001. | Lead Developer / QA Lead |
 
 ## 11. References
 
 1. Original KaHood Tracker source repository: [KaHood-Tracker-Demo](https://github.com/isweartodomyhomework/KaHood-Tracker-Demo). Reference for observed directory and file names, language usage and database connection technology. Functional behavior still requires verification.
 2. DEQ3093 Group Assignment 1, Software Configuration Management, Parts A–C. Reference for the Requirement Baseline, configuration identification, change control and requirements traceability expectations.
-3. KaHood-SCM Change Control Policy (KH-POL-001), CI Register, SDD, ERD, and QA Test Plan — related project documents to be confirmed and cross-referenced using their actual approved paths and versions.
+3. [Change Control Policy](../policies/change-control-policy.md) and [CI Register v0.2](../ci-register.md), neither yet baselined. Reconcile the SDD, ERD and QA Test Plan when available.
+4. [Setup instructions](../../README.md), [schema](../../database/schema.sql), [seed data](../../database/seed.sql) and [CI workflow](../../.github/workflows/ci.yml). PHP lint and schema import are not functional acceptance tests.
 
 ---
 
@@ -433,8 +454,21 @@ The original baseline shall be retained. Approved changes shall create a control
 | Section 8 | Paths corrected and prefixed with `public/` or `app/`; new rows added | Paths did not match the repository |
 | OI-002 to OI-006, OI-009 | Updated with findings; OI-013 added | Code review |
 
-Nothing in v0.2 has been reviewed or approved.
+## Appendix B. Future change candidates
+
+**Outside the initial baseline.** These local IDs identify possible improvements, not submitted CRs or implementation approvals. If advanced, link the formal request and impact analysis to the affected requirements. Deferring a fix does not waive an active acceptance criterion.
+
+| Candidate | Related requirements | Current limitation and proposed change |
+| --- | --- | --- |
+| FC-001 | FR-007, NFR-006 | The button describes an order but changes one row. Cancel all items together only if every item is still Ordered; otherwise change none. |
+| FC-002 | FR-010, DR-001, DR-005 | Permanent deletion risks loss or orphaning of records. Deactivate the store instead, preserving its cashier, menu and order history. |
+| FC-003 | FR-024, NFR-008 | External QR rendering requires connectivity and shares the tracking URL. Generate the QR locally to remove that dependency and disclosure. |
+| FC-004 | FR-020, NFR-007 | The form alone cannot prevent invalid or repeat submissions. Enforce Done status, a 1–5 rating and one submission per order on the server. |
+| FC-005 | NFR-009, NFR-008 | Replace readable passwords with salted one-way hashes for both administrator roles. Plan migration or resets for existing accounts. |
+| FC-006 | NFR-010, NFR-006 | Some queries interpolate input. Use parameter binding to keep user data separate from query logic. |
+| FC-007 | FR-005, FR-016, NFR-001 | Require a valid session, correct role and permitted store for each protected operation, including status updates. |
+| FC-008 | FR-005, NFR-006 | Enforce Done and Cancelled as final on the server while retaining the flexible Ordered and Preparing transitions. |
 
 ---
 
-**End of document — Draft v0.2**
+**End of document — v0.3**
