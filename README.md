@@ -26,8 +26,9 @@
 
 Requires PHP 8 or newer with `mysqli`, and a MySQL-compatible server.
 
-1. Create an empty `kahoodtracker` database and import `database/schema.sql`
-   (no accounts or orders are included).
+1. Create an empty `kahoodtracker` database, import `database/schema.sql`, then
+   optionally `database/seed.sql` for demo stores, menu items, orders and logins
+   (admin `admin` / `123`, cashiers `cashier1@gmail.com` / `123`; all fictional).
 2. Copy `database/connect.example.php` to `database/connect.php` and adjust
    the credentials. `connect.php` is git-ignored and must never be committed.
 3. Start the server from the project root:
