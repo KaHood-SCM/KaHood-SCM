@@ -1,98 +1,150 @@
+
 # Configuration Item (CI) Register
 
-**Project:** KaHood Tracker
-**Prepared by:** Nur Izatul Wadiah Binti Tamin
-**Role:** Configuration Manager (CM)
-**Document Version:** 0.1
-**Status:** Draft
+## KaHood Tracker System
+
+| Document Information | Details |
+|---|---|
+| Project | KaHood-SCM |
+| Document | Configuration Item Register |
+| Version | 0.2 |
+| Prepared By | Nur Izatul Wadiah (CM) |
+| Last Updated | 17 December 2026 |
+| Status | Draft |
 
 ## 1. Purpose
 
-This register identifies and tracks the configuration items of the
-KaHood Tracker project throughout the software development lifecycle.
+This CI Register is to identifies and tracks thee configuration items of the KaHood Tracker System throughout the software development and change control process.
 
-## 2. Naming Convention
+It supports version control, requirement traceability,
+baseline management and Configuration Status Accounting (CSA).
 
-Format: KH-[TYPE]-[NNN]
+## 2. CI Identification and Naming Convention
 
-- KH: KaHood Tracker
+All configuration items shall follow the naming format:
+
+KH-[TYPE]-[NNN]
+
+- KH: KaHood Tracker System
 - TYPE: Configuration item category
-- NNN: Three-digit unique number
+- NNN: Three-digit unique identification number
+
+Example: KH-REQ-001
 
 | Type | Description |
 |---|---|
 | REQ | Requirement Document |
 | DES | Design Document |
 | SRC | Source Code |
-| DB | Database Script |
+| DB | Database |
 | CFG | Configuration File |
+| DOC | Project and SCM Documentation |
 | TST | Testing Document |
-| DOC | Project Documentation |
 
 ## 3. Versioning Convention
 
-- 0.1: Initial draft
-- 1.0: First approved baseline
-- 1.1: Approved minor change
-- 2.0: Major change
+Each Configuration Item (CI) follows the MAJOR.MINOR
+versioning format.
 
-Product baseline tags:
+- MAJOR: Significant approved changes.
+- MINOR: Minor approved changes or draft revisions.
 
-- v1.0.0-req: Requirement Baseline
-- v1.0.0-des: Design Baseline
-- v1.0.0-prod: Product Baseline
-- v1.1.0: Updated Product Release
+| Version | Description |
+|---|---|
+| 0.1 | Initial draft |
+| 0.2 | Updated draft |
+| 1.0 | First approved baseline version |
+| 1.1 | Minor approved change |
+| 2.0 | Major approved change |
 
-## 4. Configuration Item Register
+## 4. Planned Baselines
 
-| CI ID | Name | Path | Owner | Target Baseline | v1.0.0 | v1.1.0 (CR) | Status | Last Commit |
-|---|---|---|---|---|---|---|---|---|
-| KH-REQ-001 | Software Requirements Specification | docs/requirements/SRS.md | PM | req | - | - | Draft | - |
-| KH-DES-001 | System Architecture Diagram | docs/design/architecture.png | PM | des | - | - | Draft | - |
-| KH-DES-002 | Entity Relationship Diagram | docs/design/ERD.png | Developer | des | - | - | Draft | - |
-| KH-DES-003 | Use Case Diagram | docs/design/use_case.png | QA | des | - | - | Draft | - |
-| KH-DES-004 | Software Design Description | docs/design/SDD.md | PM | des | - | - | Draft | - |
-| KH-SRC-001 | Homepage | public/index.php | Developer | prod | - | - | Draft | - |
-| KH-SRC-002 | Menu Module | public/menu.php | Developer | prod | - | - | Draft | - |
-| KH-SRC-003 | Order Submission Module | public/insert.php | Developer | prod | - | - | Draft | - |
-| KH-SRC-004 | Order Tracking Module | public/tracking.php | Developer | prod | - | - | Draft | - |
-| KH-SRC-005 | Order Cancellation Module | public/tracking_cancel.php | Developer | prod | - | - | Draft | - |
-| KH-DB-001 | Database Schema | database/schema.sql | Developer | prod | - | - | Draft | - |
-| KH-CFG-001 | Database Configuration | config/database.php | Developer | prod | - | - | Draft | - |
-| KH-CFG-002 | Environment Configuration | .env.example | Developer | prod | - | - | Draft | - |
-| KH-CFG-003 | CI/CD Workflow | .github/workflows/ci.yml | QA | prod | - | - | Draft | - |
-| KH-CFG-004 | Change Request Template | .github/ISSUE_TEMPLATE/change_request.yml | CM | prod | - | - | Draft | - |
-| KH-DOC-001 | Pull Request Template | .github/pull_request_template.md | CM | prod | - | - | Draft | - |
-| KH-TST-001 | Test Case Specification | docs/qa/test-cases.md | QA | prod | - | - | Draft | - |
-| KH-TST-002 | Test Results | docs/qa/test-results.md | QA | prod | - | - | Draft | - |
+| Baseline | Git Tag | Status |
+|---|---|---|
+| Requirement Baseline | v1.0.0-req | Planned |
+| Design Baseline | v1.0.0-des | Planned |
+| Product Baseline | v1.0.0-prod | Planned |
 
-## 5. Configuration Item Status
+## 5. Configuration Item Register
+
+| CI ID | CI Name | File / Path | Owner | Requirement Reference | Target Baseline | v1.0.0 | v1.1.0 (CR) | Status | Last Commit |
+|---|---|---|---|---|---|---|---|---|---|
+| KH-REQ-001 | Software Requirements Specification (SRS) | docs/requirements/srs.md | Ain | All requirements | REQ | - | - | Draft | 339a57f |
+| KH-DES-001 | System Architecture | docs/design/architecture.png | Ain | All FR, NFR-005 | DES | - | - | Draft | - |
+| KH-DES-002 | Entity Relationship Diagram (ERD) | docs/design/ERD.png | Naufal | DR-001 to DR-005 | DES | - | - | Draft | - |
+| KH-DES-003 | Use Case Diagram | docs/design/use_case.png | Aliff | FR-001 to FR-020 | DES | - | - | Draft | - |
+| KH-DES-004 | Software Design Document (SDD) | docs/design/SDD.md | Ain | All FR, NFR and DR | DES | - | - | Draft | - |
+| KH-SRC-001 | Customer Menu and Homepage | public/index.php, public/menu.php, public/store_menu.php | Naufal | FR-003, NFR-002, NFR-003, NFR-004 | PROD | - | - | Draft | - |
+| KH-SRC-002 | Store Administrator Authentication | public/admin/login.php, public/admin/login_act.php, public/admin/logout.php, public/admin/validation.php | Naufal | FR-001, FR-002, FR-011, NFR-001, NFR-008 | PROD | - | - | Draft | - |
+| KH-SRC-003 | Order Management, Cart and Checkout | public/admin/order_new.php, public/admin/order_update*.php, public/admin/order_tracker.php, public/admin/order_cart*.php, public/admin/order_checkout*.php | Naufal | FR-004, FR-005, FR-013, FR-014, FR-015, FR-016, NFR-006, NFR-007 | PROD | - | - | Draft | - |
+| KH-SRC-004 | Order Tracking, Cancellation and Feedback | public/tracking.php, public/tracking_cancel.php, public/tracking_star.php | Naufal | FR-006, FR-007, FR-018, FR-020 (Conditional), NFR-002 | PROD | - | - | Draft | - |
+| KH-SRC-005 | Menu, Category and Store Profile Management | public/admin/profile_menu.php, public/admin/categories.php, public/admin/category-foods.php, public/admin/profile.php, public/admin/profile_about_update_act.php and related files | Naufal | FR-008, FR-009, FR-017 | PROD | - | - | Draft | - |
+| KH-SRC-006 | System Administration | public/dev/ and related application files | Naufal | FR-010, FR-012, FR-019, NFR-001, NFR-008 | PROD | - | - | Draft | - |
+| KH-DB-001 | Database Schema | database/schema.sql | Naufal | DR-001 to DR-005, NFR-005, NFR-006 | PROD | - | - | Draft | - |
+| KH-CFG-001 | Database and Environment Configuration | config/database.php, .env.example | Naufal | NFR-005, NFR-008 | PROD | - | - | Draft | - |
+| KH-CFG-002 | GitHub Actions Workflow | .github/workflows/ci.yml | Aliff | Supporting verification | PROD | - | - | Draft | - |
+| KH-DOC-001 | SCM Documents and Templates | docs/policies/change-control-policy.md, .github/ISSUE_TEMPLATE/change_request.yml, .github/pull_request_template.md | Izatul | SCM Change Control | REQ | - | - | Draft | See Section 6 |
+| KH-TST-001 | Test Plan and Test Cases | docs/qa/test-plan.md, docs/qa/test-cases.md | Aliff | All approved FR, NFR and DR | PROD | - | - | Draft | - |
+| KH-TST-002 | Test Results | docs/qa/test-results.md | Aliff | All applicable test cases | PROD | - | - | Draft | - |
+
+## 6. SCM Documents and Templates Commit Records
+
+KH-DOC-001 contains multiple related SCM files.
+Individual commit hashes are recorded below for traceability.
+
+| File | Last Commit |
+|---|---|
+| docs/policies/change-control-policy.md | cad5db4 |
+| .github/ISSUE_TEMPLATE/change_request.yml | 759d2f2 |
+| .github/pull_request_template.md | 759d2f2 |
+
+## 7. Configuration Item Status
 
 | Status | Description |
 |---|---|
-| Draft | Planned or under development; not yet baselined |
-| Baselined | Formally approved and included in a baseline |
-| Changed | Modified through an approved change request |
-| New | Newly introduced after the initial baseline |
+| Draft | Item is planned, under development or awaiting formal baseline approval. |
+| Baselined | Item has been formally approved and included in a baseline. |
+| Changed | Baselined item has been modified through an approved Change Request. |
+| New | New item introduced through an approved Change Request. |
 
-## 6. Maintenance Rules
+## 8. CI Register Maintenance
 
-- Every configuration item must have a unique CI ID.
-- Every approved change must be recorded in this register.
-- CI versions must be updated after approved changes.
-- The latest commit hash must be recorded for traceability.
-- The Configuration Manager is responsible for maintaining this register.
+The Configuration Manager is responsible for:
 
-## 7. Revision History
+- Assigning unique CI identifiers.
+- Maintaining CI names, ownership and file paths.
+- Recording the latest commit hashes.
+- Maintaining requirement traceability.
+- Updating CI versions and baseline information.
+- Recording approved changes to configuration items.
+- Maintaining consistency with Configuration Status Accounting reports.
 
-| Version | Description | Author |
-|---|---|---|
-| 0.1 | Initial draft of CI Register | Configuration Manager |
+All changes to baselined configuration items must follow
+the approved Change Control Policy.
 
-## 8. Notes
+## 9. Notes
 
-This register is an initial draft. Proposed file paths and owners
-will be confirmed as team members complete their deliverables.
+- This register contains 17 proposed configuration items.
+- Related source files are grouped into functional modules.
+- Requirement references are based on SRS v0.1.
+- File paths and ownership are subject to team verification.
+- A dash (-) indicates unavailable information or an unestablished baseline.
+- Last Commit records the latest verified short Git commit hash.
+- FR-020 and OI-002 require further verification.
+- Test data and QA configuration must satisfy DR-006.
+- PDF export and online payment are excluded from the initial baseline.
+- Baseline versions shall only be recorded after formal approval.
 
-Baseline versions, change request references and commit hashes
-will be updated after verification and formal approval.
+## 10. Revision History
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 0.1 | 17 December 2026 | CM | Initial CI Register |
+| 0.2 | 17 December 2026 | CM | Consolidated 17 proposed CIs, aligned requirement references with SRS and recorded verified commit hashes |
+
+## 11. References
+
+- Software Requirements Specification (SRS) v0.1
+- KaHood-SCM Change Control Policy
+- DEQ3093 Software Configuration Management Group Assignment
+- KaHood-SCM GitHub Repository
