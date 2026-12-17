@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph CLIENT["Client device (phone or PC)"]
+    BR["Web browser<br/>HTML, Tailwind, jQuery AJAX"]
+  end
+
+  subgraph HOST["Server host (XAMPP / MAMP / php -S)"]
+    subgraph WS["Web server process"]
+      PHP["Apache or PHP built-in server<br/>PHP 8+ with mysqli<br/>docroot: public/"]
+    end
+    FS[("File system<br/>app/, database/connect.php,<br/>uploaded images in public/admin/images/")]
+    subgraph DBS["Database server process"]
+      MY[("MySQL / MariaDB<br/>database: kahoodtracker")]
+    end
+  end
+
+  subgraph CLOUD["Third-party services (internet)"]
+    CDN["CDNs: Tailwind, Font Awesome,<br/>Google Fonts, jQuery"]
+    QC["quickchart.io<br/>QR image API"]
+  end
+
+  BR -- "HTTP :80 / :8000" --> PHP
+  PHP -- "include / read / write" --> FS
+  PHP -- "mysqli TCP 3306, user root" --> MY
+  BR -- "HTTPS" --> CDN
+  BR -- "HTTPS (img src)" --> QC

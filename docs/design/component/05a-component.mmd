@@ -1,0 +1,39 @@
+flowchart TB
+  subgraph WEB["Web server: PHP 8 + mysqli (document root = public/)"]
+    direction TB
+    subgraph PUBPAGES["public/ - customer pages"]
+      P1["index, insert, insert_autofill<br/>(find store, enter order ID)"]
+      P2["tracking, tracking_cancel, tracking_star<br/>(track, cancel, rate)"]
+      P3["menu, store_menu, about, contact"]
+    end
+    subgraph ADMINPAGES["public/admin/ - store dashboard"]
+      A1["login, logout, dashboard"]
+      A2["order_new, order_cart_*, order_checkout_act, order_success*<br/>(create order)"]
+      A3["order_tracker, order_update*<br/>(update status)"]
+      A4["profile, profile_menu_*, profile_about_*, profile_qr_update, upload<br/>(store and menu management)"]
+    end
+    subgraph DEVPAGES["public/dev/ - developer area"]
+      D1["login, logout, dashboard"]
+      D2["dev_new*, dev_store*<br/>(register, edit, delete store)"]
+    end
+    subgraph SHARED["app/ - shared includes"]
+      S1["core/: head, header, navbar, footer"]
+      S2["admin_core/: admin_head, admin_navbar, admin_log, validation"]
+      S3["dev_core/: dev_head, dev_navbar, admin_log, dev_validation"]
+    end
+    CONN["database/connect.php<br/>(mysqli connection + session_start)"]
+    ASSETS["public/assets/<br/>css, js, images, audio"]
+  end
+
+  DB[("MySQL: kahoodtracker<br/>6 tables, schema.sql")]
+  EXT1["quickchart.io<br/>(tracking QR image)"]
+  EXT2["CDNs: Tailwind, Font Awesome,<br/>Google Fonts, jQuery"]
+
+  PUBPAGES --> S1
+  ADMINPAGES --> S2
+  DEVPAGES --> S3
+  PUBPAGES & ADMINPAGES & DEVPAGES --> CONN
+  CONN --> DB
+  SHARED --> ASSETS
+  A2 -. HTTPS .-> EXT1
+  SHARED -. HTTPS .-> EXT2
