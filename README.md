@@ -22,19 +22,29 @@
 - Controlled Library: develop branch
 - Static Library: main branch and baseline tags
 
-## Run the Skeleton
+## Run Locally
 
-Requires PHP 8 or newer. Start the server from the project root:
+Requires PHP 8 or newer with `mysqli`, and a MySQL-compatible server.
+
+1. Create an empty `kahoodtracker` database, import `database/schema.sql`, then
+   optionally `database/seed.sql` for demo stores, menu items, orders and logins
+   (admin `admin` / `123`, cashiers `cashier1@gmail.com` / `123`; all fictional).
+2. Copy `database/connect.example.php` to `database/connect.php` and adjust
+   the credentials. `connect.php` is git-ignored and must never be committed.
+3. Start the server from the project root:
 
 ```sh
 php -S localhost:8000 -t public
 ```
 
-Open `http://localhost:8000/`. The placeholder homepage runs without a
-database; `.env.example` shows sample MySQL settings for the implementation stage.
+Open `http://localhost:8000/` for the tracker, `/admin/login.php` for the admin
+area, or `/dev/login.php` for the developer area. Use `public/` as the web
+server's document root.
 
-Run the homepage smoke test:
+## Tests
+
+Syntax check of every PHP file (no database needed):
 
 ```sh
-php tests/functional/homepage.php
+php tests/functional/syntax.php
 ```
