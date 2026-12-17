@@ -22,6 +22,19 @@
 - Controlled Library: develop branch
 - Static Library: main branch and baseline tags
 
-## Project Status
-Initial repository setup and skeleton folder structure.
-Project files will be added by assigned team members.
+## Run the Skeleton
+
+Requires PHP 8 or newer. Start the server from the project root:
+
+```sh
+php -S localhost:8000 -t public
+```
+
+Open `http://localhost:8000/`. The placeholder homepage runs without a
+database; `.env.example` shows sample MySQL settings for the implementation stage.
+
+Run the homepage smoke test:
+
+```sh
+php tests/functional/homepage.php
+```
