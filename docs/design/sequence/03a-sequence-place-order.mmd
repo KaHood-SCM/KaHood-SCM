@@ -1,0 +1,39 @@
+sequenceDiagram
+  autonumber
+  actor C as Store Cashier
+  participant B as Browser
+  participant P as admin/*.php (PHP)
+  participant S as $_SESSION
+  participant DB as MySQL
+
+  C->>B: Open "New Order"
+  B->>P: GET order_new.php
+  P->>DB: SELECT storeID FROM cashier WHERE userName
+  P->>DB: SELECT menu FROM food WHERE storeID
+  P-->>B: Menu page
+  loop For each item chosen
+    C->>B: Add food, qty
+    B->>P: POST order_cart_add.php (AJAX)
+    P->>DB: SELECT food WHERE id
+    P->>S: cart[] += {food, price, foodDesc, qty}
+    P-->>B: JSON {success}
+  end
+  C->>B: Open cart, adjust qty / remove
+  B->>P: order_cart_update.php / order_cart_remove.php
+  P->>S: Update cart[]
+  C->>B: Check out
+  B->>P: GET order_checkout_act.php
+  alt Cart empty or not logged in
+    P-->>B: Redirect order_new.php / index.php
+  else Cart has items
+    P->>DB: SELECT MAX(orderID) WHERE storeID
+    Note over P: orderID = max + 1 (one ID for the whole batch)
+    loop For each cart item
+      Note over P: foodETA = ceil(foodDesc * (1 + ln qty))
+      P->>DB: INSERT order row (status = Ordered, giveStar = 0)
+    end
+    P->>S: unset cart
+    P-->>B: Redirect order_success.php?storeID&orderID
+    B->>P: GET order_success.php / order_success_qr.php
+    P-->>B: Order ID and QR code for customer
+  end

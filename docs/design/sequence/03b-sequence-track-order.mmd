@@ -1,0 +1,46 @@
+sequenceDiagram
+  autonumber
+  actor U as Customer
+  participant B as Browser
+  participant P as public/*.php (PHP)
+  participant DB as MySQL
+
+  U->>B: Open home page, type store name
+  loop Each keystroke
+    B->>P: POST insert_autofill.php (keyword)
+    P->>DB: SELECT store WHERE storeName LIKE
+    P-->>B: Suggestion list
+  end
+  U->>B: Pick store, enter Order ID
+  B->>P: GET tracking.php?storeID&orderID
+  P->>DB: SELECT order WHERE storeID, orderID
+  alt Order not found
+    P-->>B: Tracking page showing "Data not found"
+  else Order found
+    P->>DB: SELECT store WHERE storeID
+    P-->>B: Tracking page (items, status, ETA, total)
+    Note over B,P: Page auto-refreshes every 10 s only while status is Ordered
+  end
+
+  opt Status is Ordered
+    U->>B: Press Cancel
+    B->>P: GET tracking_cancel.php?ref=id
+    P->>DB: SELECT status WHERE id
+    alt status = Ordered
+      P->>DB: UPDATE status = Cancelled
+      P-->>B: Redirect tracking.php (cancelled message)
+    else already Preparing / Done / Cancelled
+      P-->>B: Redirect tracking.php ("Cannot cancel")
+    end
+  end
+
+  opt Status is Done and not yet rated
+    U->>B: Give star rating
+    B->>P: POST tracking_star.php
+    alt stars = 0
+      P-->>B: Error "Zero star review will not be recorded"
+    else stars 1-5
+      P->>DB: UPDATE giveStar WHERE id
+      P-->>B: Redirect tracking.php (thank you message)
+    end
+  end
