@@ -6,7 +6,7 @@ session_start();
 
 if (isset($_POST['submit'])) {
   $userName = $_POST['userName'];
-  $password = $_POST['password'];
+  $password = hash('sha256', $_POST['password']);
 
   $query = mysqli_query($conn, "select * from kahoodtracker_cashier where userName ='$userName' AND password='$password'");
 
