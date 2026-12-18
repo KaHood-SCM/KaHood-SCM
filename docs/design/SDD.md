@@ -309,17 +309,24 @@ These are system-wide targets. CR-002 implements parameter binding and session I
 
 ## 7. Performance Design
 
-NFR-002 asks that 95% of sampled menu and tracking requests finish within three seconds. No measurement has been made, so none of the figures below are results.
+NFR-002 asks that 95% of sampled menu and tracking requests finish within three seconds. The [CR-004 tracking benchmark](../scm/CR-004-benchmark.md) measures one lookup path, not the full NFR.
 
 ### 7.1 Current design
 
-- Each request opens one MySQL connection and runs a small number of queries. `tracking.php` runs about four queries; `menu.php` runs one join.
+- Each request opens one MySQL connection. Tracking by store and order reads the store and the matching items (two queries). Tracking by `ref` first resolves the item ID to a store and order (three queries total). `menu.php` runs one join.
 - Tracking refresh is a full page reload every 10 seconds, only while the order status is Ordered. Each refresh repeats all the queries.
 - The order lookup filters on `storeID` and `orderID`. The only index is on `storeID`.
 - Styles, fonts and jQuery come from public CDNs and `quickchart.io` supplies the QR image, so first-load time depends on the internet.
 - The checkout inserts one row per item in a loop, with no transaction.
 
 ### 7.2 Design measures (recommended)
+
+CR-004 (#26) reuses the first matching item's ID for cancellation and
+feedback instead of separately looking up one ID before fetching all items.
+An explicit `ref` must still select the requested item. Both store and order
+filters remain required. The composite index below remains an option if profiling
+shows further work is needed. Reverting the PHP change restores the separate
+lookup without a database rollback.
 
 | Measure                                                                                                   | Reason                                                                                                |
 | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
