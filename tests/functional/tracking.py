@@ -53,7 +53,7 @@ def benchmark(n):
         query = query.replace("$storeID", "10").replace("$orderID", str(order))
         print(query, sql("EXPLAIN " + query))
     times = []
-    for i in range(35):
+    for i in range(105):
         start = time.perf_counter()
         body = page(path)
         elapsed = (time.perf_counter() - start) * 1000
@@ -67,14 +67,19 @@ def benchmark(n):
     # head.php adds the current Unix timestamp to the stylesheet URL.
     body = re.sub(rb"style\.css\?v=\d+", b"style.css", body)
     print("median ms", round(median(times), 3), "HTML", hashlib.sha256(body).hexdigest())
-    assert f"tracking_cancel.php?ref={first+1}\"".encode() in page(f"tracking.php?ref={first+1}")
     assert b"location.href='insert.php'" in page(path + "0")
-    page(f"tracking_cancel.php?ref={first}")
-    assert sql("SELECT id FROM kahoodtracker_order WHERE status='Cancelled'") == str(first)
-    sql(f"UPDATE kahoodtracker_order SET status='Done' WHERE storeID=10 AND orderID={order}")
-    assert f"tracking_star.php?ref={first}\"".encode() in page(path)
-    page(f"tracking_star.php?ref={first}", b"star=5")
-    assert sql("SELECT id FROM kahoodtracker_order WHERE giveStar=5") == str(first)
+    group = f"storeID=10 AND orderID={order}"
+    for target, lookup in [(first, path), (first + 1, f"tracking.php?ref={first+1}")]:
+        cancel = f"tracking_cancel.php?ref={target}"
+        assert f'href="{cancel}"'.encode() in page(lookup)
+        page(cancel)
+        assert sql("SELECT id FROM kahoodtracker_order WHERE status='Cancelled'") == str(target)
+        sql(f"UPDATE kahoodtracker_order SET status='Done' WHERE {group}")
+        rating = f"tracking_star.php?ref={target}"
+        assert f'action="{rating}"'.encode() in page(lookup)
+        page(rating, b"star=5")
+        assert sql("SELECT id FROM kahoodtracker_order WHERE giveStar=5") == str(target)
+        sql(f"UPDATE kahoodtracker_order SET status='Ordered', giveStar=0 WHERE {group}")
     sql("TRUNCATE TABLE kahoodtracker_order")
 
 

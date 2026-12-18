@@ -9,10 +9,53 @@ Run from the repository root in a disposable local development environment
 with the example MySQL credentials. The script exports the requested revision
 into a temporary directory and creates and drops a randomly named test database.
 
-```sh
-python3 tests/functional/tracking.py 76b0739026703d0bdf7e41efb7b74bcc3dfc5b4f
-python3 tests/functional/tracking.py 273097d68b94edf243a3365564bc4a791e3cb2d8
+## Balanced repeat after QA review — 19 December 2026
+
+Use the updated script from this PR for both revisions. A is `v1.0.0-prod`;
+B is the PR head reviewed by QA. Run sequentially:
+
+```bash
+set -e
+A=76b0739026703d0bdf7e41efb7b74bcc3dfc5b4f
+B=5b6350c417194e1ddc069a230d6f877832b25075
+for rev in "$A" "$B" "$B" "$A" "$A" "$B" "$B" "$A" "$A" "$B" "$B" "$A"; do
+    python3 tests/functional/tracking.py "$rev"
+done
 ```
+
+The [rule proposed before measurement](https://github.com/KaHood-SCM/KaHood-SCM/pull/36#issuecomment-7846372955)
+is pending QA/PM confirmation: require matching output, passing action checks
+and at least 20% lower median of batch medians at 10,000 orders. The 1,000-order
+case is diagnostic. This rule concerns only the late-match lookup, not NFR-002 as a whole.
+
+Each invocation recreated the same database and ran 1,000 then 10,000 orders
+using the environment and fixture below. Five warm-ups then 100 timed requests
+per size. All values below are batch medians in milliseconds.
+
+| Pair | Order | 1,000 A | 1,000 B | 10,000 A | 10,000 B |
+|---|---|---:|---:|---:|---:|
+| 1 | AB | 1.197 | 1.055 | 4.195 | 2.477 |
+| 2 | BA | 1.055 | 0.903 | 3.468 | 2.003 |
+| 3 | AB | 1.220 | 1.109 | 2.553 | 2.905 |
+| 4 | BA | 1.109 | 0.914 | 3.976 | 1.942 |
+| 5 | AB | 1.589 | 0.982 | 3.715 | 3.036 |
+| 6 | BA | 1.283 | 0.856 | 2.922 | 3.124 |
+| Median | | 1.2085 | 0.948 | 3.5915 | 2.691 |
+
+Reduction = 100 × (A − B) / A: **21.6%** at 1,000 and **25.1%** at 10,000.
+The aggregate meets the proposed rule. At 10,000 orders B was slower in pairs
+3 and 6; only pairs 1, 2 and 4 exceeded 20%. QA's earlier 30-request comparison
+showed a 19.1% slowdown and the large-only follow-up a 37.8% reduction.
+The repeat does not establish the cause of that variation.
+
+All 12 invocations passed both sizes. Final normalized HTML hashes matched
+per size across all batches. For both the default first item and an explicit
+second-item `ref`, the script checked the rendered targets and executed cancellation
+and five-star feedback, verifying that only the selected row received each change.
+
+## Original profiling — 18 December 2026
+
+The following results used the 30-request script at `73881ab` before QA review.
 
 Baseline A: `v1.0.0-prod`. Candidate B: PHP change on `develop` base `9d01c35`.
 The tracking files and schema were identical between the tag and branch base.
