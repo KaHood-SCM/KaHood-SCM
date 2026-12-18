@@ -48,13 +48,18 @@ jobs:
           php-version: '8.2'
           extensions: mysqli, dom, mbstring
           tools: composer
-      - name: Verify selected order PDFs and store permissions (TC-027)
+      - name: Verify cashier sessions and store-scoped PDFs (TC-001, TC-002, TC-011, TC-027)
         run: |
           composer install --no-interaction --no-progress
           python3 -m venv "$RUNNER_TEMP/pdf-test"
           "$RUNNER_TEMP/pdf-test/bin/pip" install pypdf==7.4.1
           sed 's/localhost/127.0.0.1/;s/$password = "";/$password = "ci_only_password";/' database/connect.example.php > database/connect.php
-          php -d display_errors=0 -S 127.0.0.1:8000 -t public &
+          php -d display_errors=0 -S 127.0.0.1:8000 -t public 2>"$RUNNER_TEMP/server.log" &
           trap 'kill $!' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8000/admin/login.php -o /dev/null
+          python3 tests/functional/cashier_login.py
+          if grep -Eq 'Uncaught|Fatal error' "$RUNNER_TEMP/server.log"; then
+            echo "Uncaught PHP error during cashier checks"
+            exit 1
+          fi
           "$RUNNER_TEMP/pdf-test/bin/python" tests/functional/order_report.py
