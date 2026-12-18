@@ -1,0 +1,126 @@
+--- browser.log ---
+152.0.7977.83 empty selection disabled
+filtered 2 selected (max 100)
+all 24 selected (max 100)
+--- pdf.log ---
+filtered 1 pages
+KaHood order report
+Store #1   |   Orders: 2   |   Generated 2026-12-18 10:37 UTC
+Order Item Qty Status Total (RM)
+#1 Nasi Dagang 1 Done 7.00
+Order #1 total 1 7.00
+#21 Ayam Bakar Special 1 Done 12.00
+#21 Nasi Kerabu 1 Done 6.00
+Order #21 total 2 18.00
+all 3 pages
+KaHood order report
+Store #1   |   Orders: 24   |   Generated 2026-12-18 10:37 UTC
+Order Item Qty Status Total (RM)
+#1 Nasi Dagang 1 Done 7.00
+Order #1 total 1 7.00
+#2 Nasi Lemak 2 Done 3.00
+Order #2 total 2 3.00
+#3 Ayam Bakar Special 2 Cancelled 24.00
+Order #3 total 2 24.00
+#4 Fish and Chip 3 Cancelled 27.00
+Order #4 total 3 27.00
+#5 Nasi Dagang 2 Done 14.00
+Order #5 total 2 14.00
+#6 Fish and Chip 2 Done 18.00
+Order #6 total 2 18.00
+#7 Ayam Bakar Special 2 Done 24.00
+Order #7 total 2 24.00
+#8 Ayam Bakar Special 1 Done 12.00
+Order #8 total 1 12.00
+#9 Nasi Kerabu 5 Ordered 30.00
+Order #9 total 5 30.00
+#10 Ayam Bakar Special 1 Ordered 12.00
+Order #10 total 1 12.00
+#11 Ayam Bakar Special 1 Ordered 12.00
+Order #11 total 1 12.00
+#12 Ayam Bakar Special 1 Cancelled 12.00
+Order Item Qty Status Total (RM)
+Order #12 total 1 12.00
+#13 Nasi Dagang 1 Ordered 7.00
+Order #13 total 1 7.00
+#14 Ayam Bakar Special 1 Done 12.00
+Order #14 total 1 12.00
+#15 Nasi Kerabu 2 Cancelled 12.00
+Order #15 total 2 12.00
+#16 Nasi Itik 2 Cancelled 18.00
+Order #16 total 2 18.00
+#17 Ayam Bakar Special 1 Done 12.00
+Order #17 total 1 12.00
+#18 Nasi Dagang 1 Done 7.00
+Order #18 total 1 7.00
+#19 Ayam Bakar Special 1 Ordered 12.00
+Order #19 total 1 12.00
+#20 Ayam Bakar Special 10 Ordered 120.00
+Order #20 total 10 120.00
+#21 Ayam Bakar Special 1 Done 12.00
+#21 Nasi Kerabu 1 Done 6.00
+Order #21 total 2 18.00
+#22 Nasi Itik 2 Done 18.00
+#22 Nasi Lemak 1 Done 1.50
+Order #22 total 3 19.50
+#23 Ayam Bakar Special 1 Done 12.00
+#23 Nasi Lemak 5 Done 7.50
+#23 Nasi Kerabu 1 Done 6.00
+Order Item Qty Status Total (RM)
+Order #23 total 7 25.50
+#24 Ayam Bakar Special 1 Done 12.00
+#24 Nasi Kerabu 1 Done 6.00
+#24 Nasi Dagang 2 Done 14.00
+Order #24 total 4 32.00
+KaHood order report
+Store #5   |   Orders: 1   |   Generated 2026-12-18 10:37 UTC
+Order Item Qty Status Total (RM)
+#1 Nasi Ayam Cheese 1 Cancelled 7.50
+Order #1 total 1 7.50
+--- regression.log ---
+TC-006 ref=36 Nasi Dagang Done RM 7.00
+TC-006 storeID=1&orderID=1 Nasi Dagang Done RM 7.00
+http://127.0.0.1:8129/admin/order_success.php?storeID=5&orderID=11
+http://127.0.0.1:8129/admin/order_success.php?storeID=1&orderID=25
+TC-004 80	Ayam Bakar Special	Ordered
+81	Nasi Kerabu	Ordered
+TC-005 saved 80 Preparing
+TC-005 saved 80 Ordered
+TC-005 saved 80 Done
+TC-005 saved 81 Cancelled
+TC-005 both final controls disabled
+KaHood order report
+Store #1   |   Orders: 1   |   Generated 2026-12-18 10:38 UTC
+Order Item Qty Status Total (RM)
+#25 Ayam Bakar Special 1 Done 12.00
+#25 Nasi Kerabu 1 Cancelled 6.00
+Order #25 total 2 18.00
+TC-016 1	11	Ayam Bakar Special
+5	11	Nasi Lemak
+TC-016 store 1 tracker shows own #11 and #25, no store 5 Nasi Lemak in either
+--- limits.log ---
+TC-027a filtered 2 orders, 3 items: exact match to seed including subtotals
+TC-027a all 24 orders, 30 items: exact match to seed including subtotals
+TC-027c 100 orders / 250 items: 200, all items and subtotals present
+100 orders / 251 items: 422, no PDF
+101 distinct IDs: 422, no PDF
+[Fri Dec 18 18:37:11 2026] [500]: POST /admin/order_report.php
+[Fri Dec 18 18:37:12 2026] [403]: POST /admin/order_report.php
+[Fri Dec 18 18:37:12 2026] [403]: POST /admin/order_report.php
+[Fri Dec 18 18:37:12 2026] [422]: POST /admin/order_report.php
+[Fri Dec 18 18:37:12 2026] [422]: POST /admin/order_report.php
+[Fri Dec 18 18:37:12 2026] [422]: POST /admin/order_report.php
+[Fri Dec 18 18:37:12 2026] [200]: POST /admin/order_report.php
+[Fri Dec 18 18:37:12 2026] [200]: POST /admin/order_report.php
+[Fri Dec 18 18:37:13 2026] [403]: POST /admin/order_report.php
+[Fri Dec 18 18:37:13 2026] [403]: POST /admin/order_report.php
+[Fri Dec 18 18:37:13 2026] [200]: POST /admin/order_report.php
+[Fri Dec 18 18:37:13 2026] [200]: POST /admin/order_report.php
+[Fri Dec 18 18:37:13 2026] [403]: POST /admin/order_report.php
+[Fri Dec 18 18:37:42 2026] [200]: POST /admin/order_report.php
+[Fri Dec 18 18:37:43 2026] [200]: POST /admin/order_report.php
+[Fri Dec 18 18:37:44 2026] [200]: POST /admin/order_report.php
+[Fri Dec 18 18:38:23 2026] [200]: POST /admin/order_report.php
+[Fri Dec 18 18:38:41 2026] [200]: POST /admin/order_report.php
+[Fri Dec 18 18:38:42 2026] [422]: POST /admin/order_report.php
+[Fri Dec 18 18:38:42 2026] [422]: POST /admin/order_report.php
