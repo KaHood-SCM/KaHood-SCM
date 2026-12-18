@@ -1,0 +1,24 @@
+flowchart TB
+  start((Start)) --> a1["Cashier takes order and payment at counter"]
+  a1 --> a2["Cashier adds items to cart"]
+  a2 --> d1{"Cart empty?"}
+  d1 -- yes --> a2
+  d1 -- no --> a3["Cashier checks out"]
+  a3 --> a4["System creates Order ID and saves one row per item, status = Ordered"]
+  a4 --> a5["Customer gets Order ID / QR and opens tracking page"]
+  a5 --> d2{"Customer cancels?"}
+  d2 -- yes --> a6["System sets status = Cancelled"]
+  d2 -- no --> d3{"Cashier sets status"}
+  d3 -- Cancelled --> a6
+  d3 -- Preparing --> a7["Status = Preparing. Customer can no longer cancel"]
+  a7 --> d4{"Cashier sets status"}
+  d4 -- Cancelled --> a6
+  d4 -- Done --> a8["Status = Done"]
+  d3 -- Done --> a8
+  a8 --> a9["Customer collects food"]
+  a9 --> d5{"Customer rates?"}
+  d5 -- yes --> a10["Customer gives 1 to 5 stars"]
+  d5 -- no --> fin
+  a10 --> fin
+  a6 --> lock["Status locked, no further changes"]
+  lock --> fin(((End)))

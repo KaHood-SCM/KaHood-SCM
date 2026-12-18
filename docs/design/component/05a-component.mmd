@@ -1,0 +1,48 @@
+flowchart TB
+  accTitle: KaHood application components
+  accDescr: The cashier tracker sends selected orders to a store-scoped PHP endpoint that renders a PDF locally. All three web areas use the same MySQL database.
+  subgraph WEB["PHP 8.2+ application · public/ document root"]
+    direction TB
+    subgraph PUBPAGES["public/ - customer pages"]
+      P1["index, insert, insert_autofill<br/>(find store, enter order ID)"]
+      P2["tracking, tracking_cancel, tracking_star<br/>(track, cancel, rate)"]
+      P3["menu, store_menu, about, contact"]
+    end
+    subgraph ADMINPAGES["public/admin/ - store dashboard"]
+      A1["Cashier login / logout<br/>Renew session on login"]
+      A2["order_new, order_cart_*, order_checkout_act, order_success*<br/>(create order)"]
+      A3["Order tracker<br/>View and update items"]
+      A5["order_report.php<br/>Check token and selection"]
+      A3 -->|POST selected IDs| A5
+      A4["profile, profile_menu_*, profile_about_*, profile_qr_update, upload<br/>(store and menu management)"]
+    end
+    subgraph DEVPAGES["public/dev/ - developer area"]
+      D1["login, logout, dashboard"]
+      D2["dev_new*, dev_store*<br/>(register, edit, delete store)"]
+    end
+    subgraph SHARED["app/ - shared includes"]
+      S1["core/: head, header, navbar, footer"]
+      S2["admin_core/<br/>Navigation and validation"]
+      S4["order_store.php<br/>Resolve cashier store"]
+      S5["Order report template<br/>Dompdf 3.1.6"]
+      S3["dev_core/: dev_head, dev_navbar, admin_log, dev_validation"]
+    end
+    CONN["database/connect.php<br/>(mysqli connection + session_start)"]
+    ASSETS["public/assets/<br/>css, js, images, audio"]
+  end
+
+  DB[("MySQL: kahoodtracker<br/>6 tables, schema.sql")]
+  EXT1["quickchart.io<br/>(tracking QR image)"]
+  EXT2["CDNs: Tailwind, Font Awesome,<br/>Google Fonts, jQuery"]
+
+  PUBPAGES --> S1
+  ADMINPAGES --> S2
+  A3 & A5 --> S4
+  S4 --> CONN
+  A5 -->|Authorized rows| S5
+  DEVPAGES --> S3
+  PUBPAGES & ADMINPAGES & DEVPAGES --> CONN
+  CONN --> DB
+  SHARED --> ASSETS
+  A2 -. HTTPS .-> EXT1
+  SHARED -. HTTPS .-> EXT2

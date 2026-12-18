@@ -1,0 +1,30 @@
+flowchart LR
+  accTitle: KaHood deployment
+  accDescr: The server loads Composer dependencies outside the public directory and returns PDF downloads directly to the browser.
+  subgraph CLIENT["Client device (phone or PC)"]
+    BR["Web browser<br/>HTML, Tailwind, jQuery AJAX"]
+  end
+
+  subgraph HOST["Server host (XAMPP / MAMP / php -S)"]
+    subgraph WS["Web server process"]
+      PHP["Apache or PHP built-in server<br/>PHP 8.2+ with mysqli<br/>docroot: public/"]
+      PDF["Local PDF rendering<br/>Dompdf 3.1.6"]
+    end
+    FS[("File system<br/>app/, database/connect.php,<br/>vendor/ and uploaded images")]
+    subgraph DBS["Database server process"]
+      MY[("MySQL / MariaDB<br/>database: kahoodtracker")]
+    end
+  end
+
+  subgraph CLOUD["Third-party services (internet)"]
+    CDN["CDNs: Tailwind, Font Awesome,<br/>Google Fonts, jQuery"]
+    QC["quickchart.io<br/>QR image API"]
+  end
+
+  BR <-- "HTTP · pages and PDFs" --> PHP
+  PHP --> PDF
+  PDF -->|Composer autoload| FS
+  PHP --> FS
+  PHP -- "mysqli" --> MY
+  BR -- "HTTPS" --> CDN
+  BR -- "HTTPS (img src)" --> QC
