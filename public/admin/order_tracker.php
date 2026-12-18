@@ -1,25 +1,22 @@
+<?php
+require __DIR__ . '/../../database/connect.php';
+require __DIR__ . '/../../app/admin_core/order_store.php';
+$storeID = orderStore($conn);
+if (!$storeID) {
+    header('Location: login.php');
+    exit;
+}
+$_SESSION['reportKey'] ??= bin2hex(random_bytes(32));
+$reportToken = hash_hmac('sha256', (string) $storeID, $_SESSION['reportKey']);
+?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <title>Admin Tracker • Order Tracker</title>
-  <?php include __DIR__ . '/../../app/admin_core/admin_head.php';
-  include(__DIR__ . "/../../database/connect.php");
-  include(__DIR__ . "/../../app/admin_core/validation.php"); ?>
+  <?php include __DIR__ . '/../../app/admin_core/admin_head.php'; ?>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-
-  <?php // gets store ID from the respective user logged in
-
-  $userName =  $_SESSION['userName']; // get store ID from the kahoodtracker_cashier table
-  $sql = "SELECT storeID FROM kahoodtracker_cashier WHERE userName = '$userName'";
-  $result = mysqli_query($conn, $sql);
-  $count = 0;
-  if (mysqli_num_rows($result) > 0) {
-    while ($row = mysqli_fetch_assoc($result)) {
-      $storeID = $row['storeID'];
-    }
-  } ?>
 
 </head>
 
@@ -81,7 +78,16 @@
             <!-- Table Section -->
             <div class="bg-white rounded-lg shadow-md overflow-hidden">
                 <div class="p-6 border-b border-gray-200">
-                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Order Tracker List</h2>
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h2 class="text-xl font-semibold text-gray-800">Order Tracker List</h2>
+                        <form id="report" method="post" action="order_report.php" class="flex flex-wrap items-center gap-3">
+                            <input type="hidden" name="token" value="<?= $reportToken ?>">
+                            <span id="selection" role="status" class="text-sm text-gray-600">Select up to 100 orders</span>
+                            <button id="export" disabled class="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium px-4 py-2 rounded-md">
+                                <i class="fa-solid fa-file-pdf mr-1" aria-hidden="true"></i> Export PDF
+                            </button>
+                        </form>
+                    </div>
                     <div class="flex flex-col md:flex-row gap-4">
                         <div class="flex-1 relative">
                              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -163,7 +169,10 @@
                              ?>
                             <tr class="<?php echo $rowClass; ?> transition-all duration-200" data-status="<?php echo $overallStatus; ?>">
                                 <td class="px-6 py-4 font-medium text-gray-900 align-top">
-                                    #<?php echo $orderID; ?>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" form="report" name="orders[]" value="<?= $orderID ?>" class="w-4 h-4">
+                                        #<?= $orderID ?>
+                                    </label>
                                 </td>
                                 <td class="px-6 py-4 font-medium text-gray-900 align-top">
                                     <div class="space-y-3">
@@ -180,7 +189,7 @@
                                         ?>
                                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2 rounded border border-gray-100 bg-white/60">
                                             <div class="flex items-center gap-2">
-                                                <span class="font-bold text-gray-800 w-32 truncate"><?php echo $item['food']; ?></span>
+                                                <span class="font-bold text-gray-800 w-32 truncate"><?= htmlspecialchars($item['food']) ?></span>
                                                 <span class="text-xs text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded">x<?php echo $item['qty']; ?></span>
                                             </div>
                                             
@@ -244,6 +253,15 @@
     </div>
 
     <script>
+    function updateSelection() {
+        const count = document.querySelectorAll('[form="report"]:checked').length;
+        document.getElementById('selection').textContent = count
+            ? `${count} selected (max 100)` : 'Select up to 100 orders';
+        document.getElementById('export').disabled = count === 0 || count > 100;
+    }
+    document.getElementById('myTable').addEventListener('change', updateSelection);
+    window.addEventListener('pageshow', updateSelection);
+
     function updateOrderStatus(id, selectElement) {
         const newStatus = selectElement.value;
         const confirmMsg = "Are you sure you want to change status to " + newStatus + "?\nThis action may be irreversible if set to Done/Cancelled.";

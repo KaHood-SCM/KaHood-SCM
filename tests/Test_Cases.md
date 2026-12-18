@@ -1,6 +1,6 @@
 # KaHood Tracker — Test plan and cases
 
-KH-TST-001 · v0.2 draft · 18 December 2026 · QA Lead review pending
+KH-TST-001 · v0.3 draft · 18 December 2026 · QA Lead review pending
 
 Revises Muhammad Aliff Hazran bin Zaidi's v0.1 against [the tagged SRS](https://github.com/KaHood-SCM/KaHood-SCM/blob/v1.0.0-req/docs/requirements/srs.md).
 TC-009 is retired with FR-009. NFR-009 and NFR-010 are deferred. Keep these IDs reserved.
@@ -40,6 +40,17 @@ TC-009 is retired with FR-009. NFR-009 and NFR-010 are deferred. Keep these IDs 
 | TC-024 | FR-024 | Scan checkout tracking QR online; block provider and retry manual lookup. | Correct store and order online; manual lookup works despite missing image offline. |
 | TC-025 | FR-025 | Save 09:15–19:15 while Open, then change only state to Closed. | Customer view reflects both changes independently. |
 | TC-026 | FR-026 | Upload PNG, check profile and checkout confirmation image, then submit `.txt`. | PNG served and referenced in both views; text rejected without replacement. |
+
+## Order PDF export — v1.1.0, tracker CR-001 (#23)
+
+Run `composer install` and the [report test](functional/order_report.py) against the seeded application before editing data. On `develop`, record the tested SHA, CI run and actual results separately from the frozen v1.0.0 evidence.
+
+| Case | Requirement | Steps and test data | Expected result |
+|---|---|---|---|
+| TC-027a | FR-027 | Select store 1 orders 1 and 21, change filters, download and inspect. Repeat with all 24 orders. | Only checked orders appear. #1 Nasi Dagang RM 7.00; #21 two items, qty 2, RM 18.00. Readable pages with column headings and correct totals. |
+| TC-027b | FR-027 | Try anonymous, logged-out, developer-only and invalid-token requests. As store 5 request orders 1 and 21 together, then 1 alone. | Deny all unauthorized or mixed requests without a PDF. Store 5 #1 alone contains Nasi Ayam Cheese, RM 7.50, Cancelled. |
+| TC-027c | FR-027 | Submit empty, malformed, duplicate and 101-ID selections. Test over 250 lines in a disposable fixture. | Export disabled when empty. Invalid or excessive requests return 422. Duplicate IDs appear once. |
+| TC-027d | FR-027 | In a disposable checkout without `vendor/`, export one valid order. Install dependencies and retry. Repeat TC-004–006 and TC-016. | Generic 500, no partial PDF or stack trace. Retry succeeds. Order creation, management, filtering and tracking still work. |
 
 ## Quality and data
 

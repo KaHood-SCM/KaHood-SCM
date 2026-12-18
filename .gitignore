@@ -1,5 +1,6 @@
 .DS_Store
 /.env
+/vendor/
 /.env.*
 !/.env.example
 /KaHood-Tracker/

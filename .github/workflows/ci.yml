@@ -43,3 +43,18 @@ jobs:
           test "$(db -e 'SELECT COUNT(*) FROM kahoodtracker_store')" = 3
           test "$(db -e 'SELECT COUNT(*) FROM kahoodtracker_food')" = 13
           test "$(db -e 'SELECT COUNT(*) FROM kahoodtracker_order')" = 43
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mysqli, dom, mbstring
+          tools: composer
+      - name: Verify selected order PDFs and store permissions (TC-027)
+        run: |
+          composer install --no-interaction --no-progress
+          python3 -m venv "$RUNNER_TEMP/pdf-test"
+          "$RUNNER_TEMP/pdf-test/bin/pip" install pypdf==7.4.1
+          sed 's/localhost/127.0.0.1/;s/$password = "";/$password = "ci_only_password";/' database/connect.example.php > database/connect.php
+          php -d display_errors=0 -S 127.0.0.1:8000 -t public &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8000/admin/login.php -o /dev/null
+          "$RUNNER_TEMP/pdf-test/bin/python" tests/functional/order_report.py

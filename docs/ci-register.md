@@ -6,10 +6,10 @@
 |---|---|
 | Project | KaHood-SCM |
 | Document | Configuration Item Register |
-| Version | 0.3 |
+| Version | 0.4 |
 | Prepared By | Nur Izatul Wadiah Binti Tamin |
 | Role | Configuration Manager (CM) |
-| Last Updated | 17 December 2026 |
+| Last Updated | 18 December 2026 |
 | Status | Draft |
 
 ## 1. Purpose
@@ -69,22 +69,23 @@ Each Configuration Item (CI) follows the MAJOR.MINOR versioning format.
 
 | CI ID | CI Name | File / Path | Owner | Requirement Reference | Target Baseline | v1.0.0 | v1.1.0 (CR) | Status | Last Commit |
 |---|---|---|---|---|---|---|---|---|---|
-| KH-REQ-001 | Software Requirements Specification (SRS) | docs/requirements/srs.md | Ain | All requirements | REQ | - | - | Draft | 339a57f |
+| KH-REQ-001 | Software Requirements Specification (SRS) | docs/requirements/srs.md | Ain | All requirements | REQ | - | 0.4 (#23) | Draft | 339a57f |
 | KH-DES-001 | System Architecture | docs/design/architecture.png | Ain | All FR, NFR-005 | DES | - | - | Draft | - |
 | KH-DES-002 | Entity Relationship Diagram (ERD) | docs/design/ERD.png | Naufal | DR-001 to DR-005 | DES | - | - | Draft | - |
 | KH-DES-003 | Use Case Diagram | docs/design/use_case.png | Aliff | FR-001 to FR-020 | DES | - | - | Draft | - |
-| KH-DES-004 | Software Design Document (SDD) | docs/design/SDD.md | Ain | All FR, NFR and DR | DES | - | - | Draft | - |
+| KH-DES-004 | Software Design Document (SDD) | docs/design/SDD.md | Ain | All FR, NFR and DR | DES | - | 0.2 (#23) | Draft | - |
 | KH-SRC-001 | Customer Menu and Homepage | public/index.php, public/menu.php, public/store_menu.php | Naufal | FR-003, NFR-002, NFR-003, NFR-004 | PROD | - | - | Draft | - |
 | KH-SRC-002 | Store Administrator Authentication | public/admin/login.php, public/admin/login_act.php, public/admin/logout.php, public/admin/validation.php | Naufal | FR-001, FR-002, FR-011, NFR-001, NFR-008 | PROD | - | - | Draft | - |
-| KH-SRC-003 | Order Management, Cart and Checkout | public/admin/order_new.php, public/admin/order_update*.php, public/admin/order_tracker.php, public/admin/order_cart*.php, public/admin/order_checkout*.php | Naufal | FR-004, FR-005, FR-013, FR-014, FR-015, FR-016, NFR-006, NFR-007 | PROD | - | - | Draft | - |
+| KH-SRC-003 | Order Management, Cart, Checkout and Reports | public/admin/order_new.php, public/admin/order_update*.php, public/admin/order_tracker.php, public/admin/order_cart*.php, public/admin/order_checkout*.php, public/admin/order_report.php, app/admin_core/order_*.php | Naufal | FR-004, FR-005, FR-013, FR-014, FR-015, FR-016, FR-027, NFR-006, NFR-007 | PROD | - | CR-001 (#23) | Draft | - |
 | KH-SRC-004 | Order Tracking, Cancellation and Feedback | public/tracking.php, public/tracking_cancel.php, public/tracking_star.php | Naufal | FR-006, FR-007, FR-018, FR-020 (Conditional), NFR-002 | PROD | - | - | Draft | - |
 | KH-SRC-005 | Menu, Category and Store Profile Management | public/admin/profile_menu.php, public/admin/categories.php, public/admin/category-foods.php, public/admin/profile.php, public/admin/profile_about_update_act.php and related files | Naufal | FR-008, FR-009, FR-017 | PROD | - | - | Draft | - |
 | KH-SRC-006 | System Administration | public/dev/ and related application files | Naufal | FR-010, FR-012, FR-019, NFR-001, NFR-008 | PROD | - | - | Draft | - |
 | KH-DB-001 | Database Schema and Historical Test Data | database/schema.sql, database/seed.sql | Naufal | DR-001 to DR-005, NFR-005, NFR-006 | PROD | - | - | Draft | 0e5df5e |
 | KH-CFG-001 | Database and Environment Configuration | config/database.php, .env.example | Naufal | NFR-005, NFR-008 | PROD | - | - | Draft | - |
-| KH-CFG-002 | GitHub Actions Workflow | .github/workflows/ci.yml | Aliff | Supporting verification | PROD | - | - | Draft | - |
+| KH-CFG-002 | GitHub Actions Workflow | .github/workflows/ci.yml | Aliff | Supporting verification | PROD | - | CR-001 (#23) | Draft | - |
+| KH-CFG-003 | PHP dependencies | composer.json, composer.lock | Naufal | FR-027 | PROD | - | Dompdf 3.1.6 (#23) | Proposed | - |
 | KH-DOC-001 | SCM Documents and Templates | docs/policies/change-control-policy.md, .github/ISSUE_TEMPLATE/change_request.yml, .github/pull_request_template.md | Izatul | SCM Change Control | REQ | - | - | Draft | See Section 6 |
-| KH-TST-001 | Test Plan and Test Cases | tests/Test_Cases.md, tests/functional/performance.py | Aliff | Active FR, NFR and DR | PROD | 0.2 | - | Draft | - |
+| KH-TST-001 | Test Plan and Test Cases | tests/Test_Cases.md, tests/functional/performance.py, tests/functional/order_report.py | Aliff | Active FR, NFR and DR | PROD | 0.2 | 0.3 (#23) | Draft | - |
 | KH-TST-002 | Test Results | docs/qa/Test_Results_v1.0.0.md, evidence/qa/ | Aliff | All applicable test cases | PROD | 0.2 | - | Provisional | - |
 | KH-TST-003 | Regression Log | docs/qa/Regression_Log.md | Aliff | Changed and dependent cases | PROD | 0.2 | - | Awaiting changes | - |
 
@@ -146,6 +147,7 @@ All changes to baselined configuration items must follow the approved Change Con
 | 0.1 | 17 December 2026 | CM | Initial CI Register |
 | 0.2 | 17 December 2026 | CM | Consolidated 17 CIs, aligned requirement references with SRS and recorded verified commit hashes |
 | 0.3 | 17 December 2026 | CM | Removed duplicate content, corrected document structure and clarified baseline maintenance rules |
+| 0.4 | 18 December 2026 | Lead Developer | Proposed FR-027 changes and dependency CI for CM review (tracker CR-001, assignment CR-002). |
 
 ## 11. References
 
