@@ -6,7 +6,7 @@
 |---|---|
 | Project | KaHood-SCM |
 | Document | Configuration Item Register |
-| Version | 0.5 |
+| Version | 0.6 (proposed design update) |
 | Prepared By | Nur Izatul Wadiah Binti Tamin |
 | Role | Configuration Manager (CM) |
 | Last Updated | 18 December 2026 |
@@ -70,10 +70,10 @@ Each Configuration Item (CI) follows the MAJOR.MINOR versioning format.
 | CI ID | CI Name | File / Path | Owner | Requirement Reference | Target Baseline | v1.0.0 | v1.1.0 (CR) | Status | Last Commit |
 |---|---|---|---|---|---|---|---|---|---|
 | KH-REQ-001 | Software Requirements Specification (SRS) | docs/requirements/srs.md | Ain | All requirements | REQ | 0.3 | 0.4 (CR-001 #23) | Changed | 4ea19bb |
-| KH-DES-001 | System Architecture | docs/design/SDD.md (Section 3.1 - Component and Deployment Diagrams) | Ain | All FR, NFR-005 | DES | SDD 0.1 | - | Baselined | 3ff7bb3 |
+| KH-DES-001 | System Architecture | [SDD §3](design/SDD.md#3-architecture-design), [component](design/component/05a-component.mmd), [deployment](design/deployment/05b-deployment.mmd) | Ain | All FR, NFR-005 | DES | SDD 0.1 | SDD 0.3 (#23, #24) | Changed | feaa4de |
 | KH-DES-002 | Entity Relationship Diagram (ERD) | docs/design/ERD.png | Naufal | DR-001 to DR-005 | DES | 1.0 | - | Baselined | 3ff7bb3 |
-| KH-DES-003 | Use Case Diagram | docs/design/KaHood Use Case.png | Aliff | FR-001 to FR-020 | DES | 1.0 | - | Baselined | 3ff7bb3 |
-| KH-DES-004 | Software Design Document (SDD) | docs/design/SDD.md | Ain | All FR, NFR and DR | DES | 0.1 | 0.2 (CR-001 #23) | Changed | 4ea19bb |
+| KH-DES-003 | Use Case Diagram | [Original](design/KaHood%20Use%20Case.png), [current view](design/use-case/01-use-case.png), [source](design/use-case/01-use-case.mmd) | Aliff | Store, customer and developer use cases including FR-027 | DES | 1.0 | 1.1 proposed (#23) | Changed | feaa4de |
+| KH-DES-004 | Software Design Document (SDD) | docs/design/SDD.md | Ain | All FR, NFR and DR | DES | 0.1 | 0.3 (#23, #24) | Changed | feaa4de |
 | KH-SRC-001 | Customer Menu and Homepage | public/index.php, public/menu.php, public/store_menu.php | Naufal | FR-003, NFR-002, NFR-003, NFR-004 | PROD | 1.0 | - | Baselined | 5f52542 |
 | KH-SRC-002 | Store Administrator Authentication | public/admin/login.php, public/admin/login_act.php, public/admin/logout.php, app/admin_core/validation.php | Naufal | FR-001, FR-002, FR-011, NFR-001, NFR-008 | PROD | 1.0 | - | Baselined | 5f52542 |
 | KH-SRC-003 | Order Management, Cart, Checkout and Reports | public/admin/order_new.php, public/admin/order_update*.php, public/admin/order_tracker.php, public/admin/order_cart*.php, public/admin/order_checkout*.php, public/admin/order_report.php, app/admin_core/order_*.php | Naufal | FR-004, FR-005, FR-013, FR-014, FR-015, FR-016, FR-027, NFR-006, NFR-007 | PROD | 1.0 | 1.1 (CR-001 #23) | Changed | 4ea19bb |
@@ -156,6 +156,8 @@ All changes to baselined configuration items must follow the approved Change Con
 | 0.2 | 17 December 2026 | CM | Consolidated 17 CIs, aligned requirement references with SRS and recorded verified commit hashes |
 | 0.3 | 17 December 2026 | CM | Removed duplicate content, corrected document structure and clarified baseline maintenance rules |
 | 0.4 | 18 December 2026 | Lead Developer | Proposed FR-027 changes and dependency CI for CM review (tracker CR-001, assignment CR-002). |
+| 0.5 | 18 December 2026 | CM | [PR #31](https://github.com/KaHood-SCM/KaHood-SCM/pull/31): recorded baseline references and CR-001 implementation and QA. |
+| 0.6 | 18 December 2026 | Lead Developer / Architect | Proposed KH-DES-001/003/004 updates for CM review. Recovered views were not in the original tag. SDD 0.3 follows 0.2 (`4ea19bb`); the ERD is unchanged. |
 
 ## 11. References
 

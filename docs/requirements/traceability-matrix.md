@@ -6,7 +6,7 @@
 |---|---|
 | Project | KaHood-SCM |
 | Document | Requirements Traceability Matrix |
-| Version | 0.1 |
+| Version | 0.2 (proposed design update) |
 | Prepared By | Nur Izatul Wadiah Binti Tamin |
 | Role | Configuration Manager (CM) |
 | Date | 18 December 2026 |
@@ -24,7 +24,7 @@ It supports configuration status accounting and ensures that requirements and ap
 | Configuration Item | Version / Reference |
 |---|---|
 | KH-REQ-001 — SRS | 0.4 |
-| KH-DES-004 — SDD | 0.2 |
+| KH-DES-004 — SDD | [0.3 working revision](../design/SDD.md); 0.2 at PDF verification |
 | KH-TST-001 — Test Cases | 0.3 |
 | KH-TST-002 — Baseline Test Results | 0.2 |
 | Requirement Baseline | v1.0.0-req |
@@ -66,7 +66,7 @@ Baseline results are provisional observations from the tested candidate and do n
 | FR-024 | Order tracking QR | SDD 3.3, 4.1 | KH-SRC-003, KH-SRC-004 | TC-024 | - | Partial | - |
 | FR-025 | Store opening hours and status | SDD 4.1 — Store profile | KH-SRC-005, KH-SRC-001 | TC-025 | - | Pass | - |
 | FR-026 | Store QR image upload | SDD 4.1, 6 | KH-SRC-005, KH-SRC-003 | TC-026 | - | Partial | - |
-| FR-027 | Selected order PDF export | SDD 4.4 | KH-SRC-003, KH-CFG-003 | TC-027a–d | CR-001 | Not in baseline | Pass (4/4) |
+| FR-027 | Selected order PDF export | SDD 2.3, 3, 4.4 (KH-DES-003, KH-DES-001, KH-DES-004) | KH-SRC-003, KH-CFG-003 | TC-027a–d | CR-001 | Not in baseline | Pass (4/4) |
 
 Related CR references include direct changes, regression testing and proposed impact. A CR reference does not necessarily indicate that the requirement itself has been modified.
 
@@ -267,3 +267,4 @@ The Configuration Manager shall:
 | Version | Date | Author | Description |
 |---|---|---|---|
 | 0.1 | 18 December 2026 | CM | Initial consolidated traceability matrix covering 43 requirement IDs, baseline test results, CR decisions and CR-001 verification |
+| 0.2 | 18 December 2026 | Lead Developer / Architect | Proposed design references for the recovered views and SDD 0.3. Test status remains the CM snapshot from PR #31; see [subsequent CR-002 evidence](../qa/CR-002-controlled-qa.md) for reconciliation. |
