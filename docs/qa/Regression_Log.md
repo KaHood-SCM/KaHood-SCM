@@ -2,13 +2,13 @@
 
 **Document ID:** KH-TST-003  
 **Purpose:** Record regression testing after each CR merge to develop  
-**Owner:** Muhammad Aliff Hazran bin Zaidi (QA Lead) · v0.2
+**Owner:** Muhammad Aliff Hazran bin Zaidi (QA Lead) · v0.3
 
 ## Regression Runs
 
 | Date / tester | Prior → new SHA | Fix or CR / PR | Case IDs | Passed | Failed | Blocked | Evidence / Actions | Decision |
 |---|---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | — | No regression execution recorded |
+| 2026-12-18 / QA automation | `c0c84e8` → `fe66e61` | [#23](https://github.com/KaHood-SCM/KaHood-SCM/issues/23) / [PR #29](https://github.com/KaHood-SCM/KaHood-SCM/pull/29) | TC-027a–d, TC-004–006, TC-016 | 8 | 0 | 0 | [Results and evidence](CR-001-controlled-qa.md) | FR-027 verified on `develop`; hand off to CM/PM |
 
 ## Notes
 
