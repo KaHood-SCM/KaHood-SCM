@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="login-title login-desc" viewBox="0 0 1280 720" width="1280" height="720">
+  <title id="login-title">03d — Cashier authentication and session validation</title>
+  <desc id="login-desc">PHP clears previous access, checks a single cashier account and rotates the session before displaying its store, or returns to login without dashboard access.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; font-size: 20px; fill: #18181b; text-anchor: middle }
+      .head { font-weight: bold; font-size: 22px }
+      .label { font-family: monospace; font-size: 17px; font-weight: bold; letter-spacing: 1px; fill: #12606b }
+      .life { stroke: #909099; stroke-dasharray: 6 6; stroke-width: 1.5 }
+      .call, .return { stroke: #12606b; stroke-width: 2 }
+      .return { stroke-dasharray: 7 5 }
+      .note { fill: #f4f4f5; stroke: #d4d4d8 }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#fafaf7"/>
+  <g fill="none" stroke="#909099" stroke-width="1.5">
+    <rect x="32" y="304" width="1216" height="340"/>
+    <path d="M32 536H1248" stroke-dasharray="8 5"/>
+    <path d="M32 340H96L108 328V304"/>
+  </g>
+  <text x="68" y="328" class="label">alt</text>
+  <path class="life" d="M192 80V644M640 80V644M1088 80V644"/>
+  <g fill="#fff" stroke="#52525b">
+    <rect x="52" y="24" width="280" height="56" rx="6"/>
+    <rect x="500" y="24" width="280" height="56" rx="6"/>
+    <rect x="948" y="24" width="280" height="56" rx="6"/>
+  </g>
+  <g class="actors">
+    <text x="192" y="60" class="head">Cashier browser</text>
+    <text x="640" y="60" class="head">PHP application</text>
+    <text x="1088" y="60" class="head">Store database</text>
+  </g>
+  <path class="call" d="M192 128H640"/>
+  <text x="416" y="114">POST login_act.php</text>
+  <rect class="note" x="416" y="140" width="448" height="40" rx="4"/>
+  <text x="640" y="167">Clear previous session data and check input</text>
+  <path class="call" d="M640 228H1088"/>
+  <text x="864" y="214">Valid fields: look up bound username</text>
+  <path class="return" d="M1088 284H640"/>
+  <text x="864" y="270">Return up to two cashier rows</text>
+  <text x="416" y="330" class="label">ONE ROW · EXACT MATCH · ID ROTATED</text>
+  <rect class="note" x="688" y="316" width="488" height="40" rx="4"/>
+  <text x="932" y="343">Set login flag and stored cashier username</text>
+  <path class="return" d="M640 388H192"/>
+  <text x="416" y="374">302 → dashboard.php</text>
+  <path class="call" d="M192 428H640"/>
+  <text x="416" y="414">GET dashboard.php</text>
+  <rect class="note" x="668" y="396" width="392" height="40" rx="4"/>
+  <text x="864" y="423">Require a cashier-only session</text>
+  <path class="call" d="M640 476H1088"/>
+  <text x="864" y="462">Resolve store by session username</text>
+  <path class="return" d="M1088 516H640"/>
+  <text x="864" y="502">Store details</text>
+  <path class="return" d="M640 528H192"/>
+  <text x="416" y="514" class="head">Show that store’s dashboard</text>
+  <text x="416" y="566" class="label">ELSE · ANY CHECK OR ROTATION FAILS</text>
+  <path class="return" d="M640 620H192"/>
+  <text x="416" y="606">302 → login.php with generic error</text>
+  <rect class="note" x="688" y="564" width="488" height="56" rx="4"/>
+  <text x="932" y="599">No cashier access, even on dashboard reload</text>
+  <text x="240" y="690" class="label">03d / CR-002 · CASHIER LOGIN</text>
+  <path class="call" d="M512 684H588"/>
+  <text x="652" y="690">Request</text>
+  <path class="return" d="M792 684H868"/>
+  <text x="936" y="690">Response</text>
+  <path fill="#12606b" d="M640 128l-14 -7v14z M1088 228l-14 -7v14z M640 284l14 -7v14z
+    M192 388l14 -7v14z M640 428l-14 -7v14z M1088 476l-14 -7v14z M640 516l14 -7v14z
+    M192 528l14 -7v14z M192 620l14 -7v14z M588 684l-14 -7v14z M868 684l-14 -7v14z"/>
+</svg>

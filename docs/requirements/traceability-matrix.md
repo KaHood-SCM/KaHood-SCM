@@ -24,7 +24,7 @@ It supports configuration status accounting and ensures that requirements and ap
 | Configuration Item | Version / Reference |
 |---|---|
 | KH-REQ-001 — SRS | 0.4 |
-| KH-DES-004 — SDD | [0.3 working revision](../design/SDD.md); 0.2 at PDF verification |
+| KH-DES-004 — SDD | [0.4 working revision](../design/SDD.md); 0.2 at PDF verification |
 | KH-TST-001 — Test Cases | 0.3 |
 | KH-TST-002 — Baseline Test Results | 0.2 |
 | Requirement Baseline | v1.0.0-req |
@@ -267,4 +267,4 @@ The Configuration Manager shall:
 | Version | Date | Author | Description |
 |---|---|---|---|
 | 0.1 | 18 December 2026 | CM | Initial consolidated traceability matrix covering 43 requirement IDs, baseline test results, CR decisions and CR-001 verification |
-| 0.2 | 18 December 2026 | Lead Developer / Architect | Proposed design references for the recovered views and SDD 0.3. Test status remains the CM snapshot from PR #31; see [subsequent CR-002 evidence](../qa/CR-002-controlled-qa.md) for reconciliation. |
+| 0.2 | 18 December 2026 | Lead Developer / Architect | Proposed design references for the recovered views and SDD 0.4. Test status remains the CM snapshot from PR #31; see [subsequent CR-002 evidence](../qa/CR-002-controlled-qa.md) for reconciliation. |

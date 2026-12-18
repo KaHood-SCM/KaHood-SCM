@@ -2,7 +2,7 @@
 
 ## KaHood Tracker System
 
-> **v0.3 — design revision for review.** The [design baseline](https://github.com/KaHood-SCM/KaHood-SCM/tree/v1.0.0-des/docs/design) contains SDD v0.1. The recovered diagrams belong to this working revision.
+> **v0.4 — design revision for review.** The [design baseline](https://github.com/KaHood-SCM/KaHood-SCM/tree/v1.0.0-des/docs/design) contains SDD v0.1. The recovered diagrams belong to this working revision.
 >
 > This SDD describes the design of the existing KaHood Tracker application as found in this repository (the code under `public/` and `app/`, and `database/schema.sql`). It was written from a reading of the source, not from a full functional audit. Statements about _current_ behaviour are labelled as such. Items labelled _target_ or _recommended_ are design proposals and are not implemented unless stated.
 
@@ -13,7 +13,7 @@
 | Project                    | KaHood-SCM                                       |
 | System                     | KaHood Tracker                                   |
 | CI ID                      | KH-DES-004 (Software Design Description)         |
-| Version | 0.3 (draft) |
+| Version | 0.4 (draft) |
 | Date                       | 18 December 2026 |
 | Prepared by                | Lead Developer and System / Security Architect                    |
 | CI owner (per CI Register) | Project Manager                                  |
@@ -27,7 +27,8 @@
 | ------- | ---------------- | ---------------------------------------------------------------------------------------- | ------ |
 | 0.1     | 17 December 2026 | First draft of the SDD, with architecture, module, data, security and performance design | Draft  |
 | 0.2 | 18 December 2026 | FR-027: selected order PDF download, tracker CR-001 (#23) | Draft |
-| 0.3 | 18 December 2026 | Recovered diagrams and reconciled PDF export [#23](https://github.com/KaHood-SCM/KaHood-SCM/issues/23) and cashier sessions [#24](https://github.com/KaHood-SCM/KaHood-SCM/issues/24) against `develop` at `9d01c35`. | Pending review |
+| 0.3 | 18 December 2026 | Tracker CR-002 (#24): cashier login, session checks, sequence 03d and QA evidence | Draft |
+| 0.4 | 18 December 2026 | Recovered diagrams and reconciled PDF export [#23](https://github.com/KaHood-SCM/KaHood-SCM/issues/23) and cashier sessions [#24](https://github.com/KaHood-SCM/KaHood-SCM/issues/24) against `develop` at `9d01c35`. | Pending review |
 
 ### Design Configuration Items Covered
 
@@ -83,7 +84,7 @@ Three areas are kept apart by folder:
 | Area            | Folder          | Users                            | Session key used for the login check |
 | --------------- | --------------- | -------------------------------- | ------------------------------------ |
 | Customer pages  | `public/`       | Customer (no login)              | none                                 |
-| Store dashboard | `public/admin/` | Store cashier / administrator | `loggedin` true, `userName` present, no `admin` role (see §6.1) |
+| Store dashboard | `public/admin/` | Store cashier / administrator | `loggedin === true`, non-empty `userName` and no `admin` set |
 | Developer area  | `public/dev/`   | System (developer) administrator | `$_SESSION['admin']`                 |
 
 ### 2.2 Design constraints
@@ -160,8 +161,8 @@ This section maps PHP modules to requirements. The [traceability matrix](../requ
 
 | Module                        | Files                                                                                                                         | Requirements                     | Design notes                                                                                                                                                                                                                                                  | Gap / note                                                                                                           |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Store login | `public/admin/login.php`, `login_act.php`, `logout.php` | FR-001, FR-002, FR-011, NFR-001 | A submitted login clears prior session state. A unique cashier match, exact password comparison and successful session ID renewal are required before setting the cashier identity. Logout destroys the session. | Plaintext storage remains (SA-02). |
-| Store access check | `app/admin_core/validation.php`, `admin_log.php`, `order_store.php` | FR-001, FR-016, NFR-001 | Validation rejects missing or mixed roles. The tracker and report independently resolve the store from the cashier account. | Not included by every admin endpoint (SA-04). |
+| Store login | `public/admin/login.php`, `login_act.php`, `logout.php` | FR-001, FR-002, FR-011, NFR-001 | Login requires exactly one matching cashier, an exact password match and successful session ID rotation. Logout destroys the session. | Plaintext passwords (SA-02). |
+| Store access check | `app/admin_core/validation.php`, `public/admin/dashboard.php` | FR-001, FR-016, NFR-001 | The guard checks all three conditions in §2.1. On failure it emits a login prompt and client-side redirect, then stops PHP execution. The dashboard resolves the store from the session username. | Not included by every admin endpoint (SA-04). |
 | PDF export | `public/admin/order_report.php`, `app/admin_core/order_report_template.php` | FR-027 | Render the selected store orders in memory (§4.4). | Up to 100 orders and 250 item rows. |
 | Customer menu                 | `public/menu.php`, `store_menu.php`                                                                                           | FR-003                           | Reads `kahoodtracker_food` joined to `kahoodtracker_store`.                                                                                                                                                                                                   | None                                                                                                                 |
 | Store search and order lookup | `public/index.php`, `insert.php`, `insert_autofill.php`                                                                       | FR-006, FR-018, OI-002           | Autocomplete on store name (`insert_autofill.php`, prepared statement), then GET to `tracking.php` with `storeID` and `orderID`.                                                                                                                              | `insert.php` is a search form. It does not create orders, which answers part of OI-002                               |
@@ -175,7 +176,7 @@ This section maps PHP modules to requirements. The [traceability matrix](../requ
 | Category management | None | FR-009 (withdrawn) | No category table or page. | TC-009 retired. |
 | Store profile                 | `public/admin/profile.php`, `profile_about_update*.php`, `profile_qr_update.php`, `upload.php`, `profile_zelete_*.php`        | FR-017                           | Updates `kahoodtracker_store` and handles image upload to `public/admin/images/`.                                                                                                                                                                             | Upload checks extension only (SA-07)                                                                                 |
 | Store dashboard               | `public/admin/dashboard.php`, `dashboard2.php`                                                                                | FR-016, UR-005                   | Order, menu and rating summaries for the logged-in store (`dashboard2.php` holds the totals queries).                                                                                                                                                         | None                                                                                                                 |
-| Developer login | `public/dev/login.php`, `login_act.php`, `logout.php`, `app/dev_core/dev_validation.php` | FR-012, FR-019, NFR-001 | Checks `kahoodtracker_admin` and sets `admin`. | Separate handler; TC-012 remains a pre-existing failure. |
+| Developer login | `public/dev/login.php`, `login_act.php`, `logout.php`, `app/dev_core/dev_validation.php` | FR-012, FR-019, NFR-001 | Checks `kahoodtracker_admin`. Sets `$_SESSION['admin']`. | String-built SQL (SA-01) and plaintext passwords (SA-02). |
 | Store administration          | `public/dev/dev_new*.php`, `dev_store*.php`, `dev_store_delete.php`                                                           | FR-010                           | Creates a store and its cashier, edits a store, deletes a store.                                                                                                                                                                                              | Delete turns off `FOREIGN_KEY_CHECKS` and removes the cashier by hand (SA-08)                                        |
 | Database access               | `database/connect.php` (from `connect.example.php`), `database/schema.sql`                                                    | DR-001 to DR-005, NFR-005        | One shared `mysqli` connection.                                                                                                                                                                                                                               | Hardcoded credentials (SA-03)                                                                                        |
 
@@ -194,8 +195,17 @@ Sequence diagrams in `docs/design/sequence/`:
 | Cashier places an order | [Checkout](sequence/03a-sequence-place-order.png) |
 | Customer tracks, cancels and rates an order | [Customer tracking](sequence/03b-sequence-track-order.png) |
 | Cashier updates an order status | [Status update](sequence/03c-sequence-update-status.png) |
+| Cashier signs in and requests the dashboard | [03d — Cashier authentication](sequence/03d-sequence-cashier-login.svg) |
 
-Order lifecycle (activity diagram), `docs/design/activity/04-activity-order-lifecycle.png`:
+#### 03d — Cashier authentication and session validation
+
+![Successful login creates a fresh cashier session. A rejected login leaves the dashboard inaccessible.](sequence/03d-sequence-cashier-login.svg)
+
+`login_act.php` redirects requests without `submit` to the login page. On submission it clears prior role and cart data, then checks that both fields are non-empty strings. Invalid input skips the database lookup. The parameterised query requests up to two rows from `kahoodtracker_cashier` so duplicate usernames are rejected.
+
+For one matching account, `hash_equals()` compares the password byte for byte. Only after `session_regenerate_id(true)` succeeds does PHP set `loggedin` to `true` and copy `userName` from the database row. Failure returns a generic message without restoring a previous login. After logout, reopening the dashboard triggers the same guard as an unauthenticated visit.
+
+#### 04 — Order lifecycle (activity diagram)
 
 ![Order lifecycle](activity/04-activity-order-lifecycle.png)
 
@@ -265,7 +275,7 @@ The original assessment [4] predates the cashier correction. See [controlled cas
 
 | ID    | Weakness                                                                                                             | Where                                                                                       | Severity |
 | ----- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------- |
-| SA-01 | Developer login interpolates credentials in SQL. Cashier lookup was parameterized in #24. | `public/dev/login_act.php` | Critical |
+| SA-01 | Login SQL injection risk. CR-002 addressed cashier login only; developer login remains open. | `public/dev/login_act.php:11` | Critical |
 | SA-02 | Passwords stored and compared in plaintext                                                                           | `schema.sql` (cashier `varchar(25)`, admin `varchar(64)`), login scripts, `dev_new_act.php` | Critical |
 | SA-03 | Hardcoded database credentials (root, empty password) in the connection file; `.env.example` is not read by any code | `database/connect.example.php:4-6`                                                          | High     |
 | SA-04 | Missing authentication on state-changing endpoints                                                                   | `public/admin/order_update_status_ajax.php`, `order_update_act.php`                         | High     |
@@ -282,7 +292,7 @@ These are findings from reading the code. They have not been exploited or confir
 
 ### 6.3 Target security design
 
-These are the design rules the change requests should follow. They are recommendations, not current behaviour.
+These are system-wide targets. CR-002 implements parameter binding and session ID rotation for cashier login only. `hash_equals()` does not hash stored passwords; SA-02 remains open for both roles.
 
 1. **Parameterised queries everywhere.** All SQL uses `mysqli` prepared statements. This also removes SA-01 and SA-06.
 2. **Hashed passwords.** Store `password_hash()` output and check with `password_verify()`. The columns must be widened (at least 255 characters). Existing accounts need a one-off migration.
@@ -323,9 +333,11 @@ NFR-002 asks that 95% of sampled menu and tracking requests finish within three 
 
 ## 8. Traceability Summary
 
+**[Tracker CR-002 (#24)](https://github.com/KaHood-SCM/KaHood-SCM/issues/24) · DEQ3093 Part B CR-001.** [PR #32](https://github.com/KaHood-SCM/KaHood-SCM/pull/32) integrated KH-SRC-002 at `79de951`. [PR #33](https://github.com/KaHood-SCM/KaHood-SCM/pull/33) recorded the [controlled results](../qa/CR-002-controlled-qa.md): TC-001, TC-002, TC-011 and TC-019 passed, as did the sampled TC-NFR-001 checks. TC-012 retained the baseline developer login error after redirect. The [simulated rejection](../qa/CR-002-developer-checks.md) was isolated from the integrated code.
+
 | SRS requirement                 | Design section                               |
 | ------------------------------- | -------------------------------------------- |
-| FR-001, FR-002, FR-011, NFR-001 | 4.1 store login and access check, 6          |
+| FR-001, FR-002, FR-011, NFR-001 | 4.1 store login and access check, 4.3 sequence 03d, 6 |
 | FR-003                          | 4.1 customer menu                            |
 | FR-004, FR-013 to FR-016        | 4.1 cart, order creation, order tracker, 4.3 |
 | FR-005                          | 4.1 order tracker, 4.3                       |
@@ -357,4 +369,4 @@ NFR-002 asks that 95% of sampled menu and tracking requests finish within three 
 
 ---
 
-**End of document. Draft v0.3.**
+**End of document. Draft v0.4.**
