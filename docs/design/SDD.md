@@ -13,19 +13,20 @@
 | Project                    | KaHood-SCM                                       |
 | System                     | KaHood Tracker                                   |
 | CI ID                      | KH-DES-004 (Software Design Description)         |
-| Version                    | 0.1 (becomes 1.0 only after review and approval) |
-| Date                       | 17 December 2026                                 |
+| Version                    | 0.2 (draft) |
+| Date                       | 18 December 2026 |
 | Prepared by                | Lead Developer and System / Security Architect                    |
 | CI owner (per CI Register) | Project Manager                                  |
 | Reviewers                  | Configuration Manager, Lead Developer, QA Lead   |
-| Target baseline            | `v1.0.0-des`                                     |
-| Related requirements       | SRS (`docs/requirements/srs.md`, draft 0.1)      |
+| Target release             | `v1.1.0` |
+| Related requirements       | SRS (`docs/requirements/srs.md`, draft 0.4) |
 
 ### Revision History
 
 | Version | Date             | Description                                                                              | Status |
 | ------- | ---------------- | ---------------------------------------------------------------------------------------- | ------ |
 | 0.1     | 17 December 2026 | First draft of the SDD, with architecture, module, data, security and performance design | Draft  |
+| 0.2 | 18 December 2026 | FR-027: selected order PDF download, tracker CR-001 (#23) | Draft |
 
 ### Design Configuration Items Covered
 
@@ -52,7 +53,7 @@ This document describes how KaHood Tracker is structured and how its parts work 
 
 ### 1.2 Scope
 
-KaHood Tracker is a PHP and MySQL web application for tracking food orders at campus or cafe stores. This SDD covers the existing application that will be frozen as product baseline `v1.0.0`. It does not design new features.
+KaHood Tracker is a PHP and MySQL web application for tracking food orders at campus or cafe stores. This SDD covers the original application and the v1.1.0 order report extension (§4.4).
 
 ### 1.3 Intended audience
 
@@ -197,6 +198,14 @@ Order lifecycle (activity diagram), `docs/design/activity/04-activity-order-life
 
 ---
 
+### 4.4 Selected order reports (FR-027, KH-SRC-003)
+
+`public/admin/order_tracker.php` posts checked order numbers and a session token bound to the store to `order_report.php`. Both pages use `app/admin_core/order_store.php` to require a logged-in cashier with one matching account. The server derives the store from that account because order numbers repeat across stores.
+
+The endpoint validates and deduplicates IDs, then reads items by store and order in one parameterized query. It rejects unavailable orders as a group (403), and invalid or oversized requests (422). Limits of 100 orders and 250 lines bound rendering work. `app/admin_core/order_report_template.php` escapes text and sums stored line totals, including cancelled items.
+
+Dompdf 3.1.6 runs inside PHP 8.2 with dependencies locked in `composer.lock`. The server renders in memory before sending a private, non-cacheable A4 PDF attachment. Rendering exceptions return a generic 500 response. No external rendering service, persistent report files or schema changes are required.
+
 ## 5. Data Design
 
 ### 5.1 Entity relationship diagram (KH-DES-002)
@@ -315,6 +324,7 @@ NFR-002 asks that 95% of sampled menu and tracking requests finish within three 
 | FR-003                          | 4.1 customer menu                            |
 | FR-004, FR-013 to FR-016        | 4.1 cart, order creation, order tracker, 4.3 |
 | FR-005                          | 4.1 order tracker, 4.3                       |
+| FR-027 | 4.4 order report, TC-027a–d |
 | FR-006, FR-018                  | 4.1 lookup and tracking, 4.3                 |
 | FR-007, FR-020                  | 4.1 cancellation and rating                  |
 | FR-008, FR-017                  | 4.1 menu management and store profile        |
@@ -342,4 +352,4 @@ NFR-002 asks that 95% of sampled menu and tracking requests finish within three 
 
 ---
 
-**End of document. Draft v0.1.**
+**End of document. Draft v0.2.**

@@ -12,14 +12,14 @@
 | System | KaHood Tracker |
 | Document ID | KH-REQ-001 (formerly KH-SRS-001) |
 | Configuration Item ID | KH-REQ-001 · `docs/requirements/srs.md` · [CI Register v0.2](../ci-register.md) |
-| Version | 0.3 |
-| Date | 17 December 2026 |
-| Prepared by | Naufal — Lead Developer and System / Security Architect (v0.3) |
+| Version | 0.4 |
+| Date | 18 December 2026 |
+| Prepared by | Naufal — Lead Developer and System / Security Architect |
 | Document custodian | Configuration Manager |
 | Approval authority | Project Manager, following team review |
-| Status | Pending baseline approval |
-| Target product baseline | v1.0.0 (planned tag `v1.0.0-prod`) |
-| Planned requirement baseline tag | v1.0.0-req |
+| Status | Draft for review |
+| Target release | v1.1.0 |
+| Original requirement baseline tag | v1.0.0-req |
 
 ### Revision History
 
@@ -28,6 +28,7 @@
 | 0.1 | 17 December 2026 | Project Manager | Initial SRS based on the existing KaHood Tracker project | Merged to `develop` in PR #5 |
 | 0.2 | 17 December 2026 | Lead Developer and System / Security Architect | Corrected scope, identifiers and traceability. Proposed supporting behaviours and security requirements. See Appendix A. | Merged to `develop` in [PR #8](https://github.com/KaHood-SCM/KaHood-SCM/pull/8) |
 | 0.3 | 17 December 2026 | Naufal — Lead Developer and System / Security Architect | Clarified item-level behaviour, included FR-021–026, deferred NFR-009–010, specified QA targets and recorded technical decisions and future changes. | Pending baseline approval |
+| 0.4 | 18 December 2026 | Lead Developer | Added FR-027 for tracker CR-001 (#23). | Draft |
 
 ### Review and Approval
 
@@ -279,6 +280,12 @@ FR-021 through FR-026 are included in the proposed initial baseline. They descri
 - **Rating:** The page uses the last row read for the displayed rating, which can differ from the row being updated. The handler does not independently enforce Done status, range or one submission per order (FC-004).
 - **Status changes:** Skipping preparation and returning to Ordered are intentional. The interface lock on final items does not guarantee server-side enforcement (FC-008).
 
+### 5.3 Selected order reports (v1.1.0)
+
+**FR-027 · Medium · UR-005, UR-008.** A signed-in cashier shall be able to select orders in the Order Tracker and download a printable PDF for their own store. The report shall show the store ID, UTC generation time, order numbers, item names, quantities, statuses, line amounts and per-order quantities and totals in RM, including cancelled lines as displayed in the tracker.
+
+Each selected order shall appear once, with all its items. Reject empty, malformed or unavailable selections and requests exceeding 100 orders or 250 items. Unauthorized access and generation failures shall return no report. Export shall not change order records.
+
 ## 6. Non-Functional Requirements
 
 NFR-001 through NFR-008 remain active acceptance targets. QA should record failures against them even where the limitation is already known. The reference environment and test protocol await QA confirmation.
@@ -359,6 +366,7 @@ Paths are relative to the repository root. The [test cases v0.1](../../tests/Tes
 | FR-024 | UR-002 | `public/admin/order_success.php`, `public/tracking.php`, QuickChart | TC-024 |
 | FR-025 | UR-001, UR-006 | `public/index.php`, `public/store_menu.php`, `public/admin/profile_about_update*.php` | TC-025 |
 | FR-026 | UR-006 | `public/admin/upload.php`, `public/admin/profile_qr_update.php`, `public/admin/profile.php`, `public/admin/order_success.php` | TC-026 |
+| FR-027 | UR-005, UR-008 | SDD §4.4 · KH-SRC-003 · `public/admin/order_tracker.php`, `public/admin/order_report.php` | TC-027a–d |
 | NFR-001 | UR-004, UR-007 | Authentication and authorization modules | TC-NFR-001 |
 | NFR-002 | UR-008 | Menu, tracking and database access modules | TC-NFR-002 |
 | NFR-003 | UR-008 | Customer and administration interfaces | TC-NFR-003 |
@@ -376,9 +384,7 @@ The Configuration Manager and QA Lead shall update the matrix with approved CI I
 
 ### 8.1 Change control and traceability
 
-For example, [CR-001](https://github.com/KaHood-SCM/KaHood-SCM/issues/13) concerns store login (FR-001, NFR-001; KH-SRC-002 in CI Register v0.2). `public/admin/login_act.php` assigns an undefined variable to the `user` session key, but `app/admin_core/validation.php` checks `userName`. The assignment alone does not demonstrate a failed login. Record actual impact and retest evidence against the request.
-
-PDF export, performance improvements and online payment remain illustrative change scenarios. Appendix B uses separate candidate IDs so it does not allocate official CR numbers.
+FR-027 follows [tracker CR-001, issue #23](https://github.com/KaHood-SCM/KaHood-SCM/issues/23#issuecomment-7836313144), mapped to DEQ3093 Part B CR-002 (new requirement). The original baseline excludes this feature. Appendix B uses separate candidate IDs.
 
 ## 9. Acceptance and Baseline Management
 
@@ -471,4 +477,4 @@ Technical decisions below describe the proposed scope. The remaining review acti
 
 ---
 
-**End of document — v0.3**
+**End of document — v0.4**
