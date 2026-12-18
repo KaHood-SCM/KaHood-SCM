@@ -295,7 +295,7 @@ These are the design rules the change requests should follow. They are recommend
 
 ## 7. Performance Design
 
-NFR-002 asks that 95% of sampled menu and tracking requests finish within three seconds. No measurement has been made, so none of the figures below are results.
+NFR-002 asks that 95% of sampled menu and tracking requests finish within three seconds. The [CR-004 tracking benchmark](../scm/CR-004-benchmark.md) measures one lookup path, not the full NFR.
 
 ### 7.1 Current design
 
@@ -307,7 +307,7 @@ NFR-002 asks that 95% of sampled menu and tracking requests finish within three 
 
 ### 7.2 Design measures (recommended)
 
-CR-004 (#26) proposes reusing the first matching item's ID for cancellation and
+CR-004 (#26) reuses the first matching item's ID for cancellation and
 feedback instead of separately looking up one ID before fetching all items.
 An explicit `ref` must still select the requested item. Both store and order
 filters remain required. The composite index below remains an option if profiling
