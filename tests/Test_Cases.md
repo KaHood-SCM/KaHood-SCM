@@ -15,7 +15,7 @@ TC-009 is retired with FR-009. NFR-009 and NFR-010 are deferred. Keep these IDs 
 
 | Case | Requirement | Steps and test data | Expected result |
 |---|---|---|---|
-| TC-001 | FR-001 | Sign in as each demo cashier; reload dashboard. | Each sees only the permitted store dashboard. |
+| TC-001 | FR-001 | In fresh sessions sign in as seeded cashiers 1 and 2 on the frozen, isolated faulty and corrected revisions. Follow redirects, reload dashboard and inspect PHP logs. | Only Sakenah Nasi Kukus and Abuya Cafea respectively; no uncaught login error. Confirm the simulated fault instead denies both on reload. |
 | TC-002 | FR-002 | Log out and revisit the dashboard in the same session. | Login required; no store dashboard. |
 | TC-003 | FR-003 | Open menu then store 1. | Nasi Dagang appears under Sakenah Nasi Kukus. |
 | TC-004 | FR-004 | Create a store 1 order with foods 2 and 14. | Both rows persist under one new order number. |

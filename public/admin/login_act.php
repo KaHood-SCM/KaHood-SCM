@@ -1,36 +1,32 @@
 <?php
 
-include(__DIR__ . "/../../database/connect.php");
+require __DIR__ . '/../../database/connect.php';
 
-session_start();
-
-if (isset($_POST['submit'])) {
-  $userName = $_POST['userName'];
-  $password = $_POST['password'];
-
-  $query = mysqli_query($conn, "select * from kahoodtracker_cashier where userName ='$userName' AND password='$password'");
-
-  $rows = mysqli_num_rows($query);
-
-  if ($rows == 1) {
-    $row = mysqli_fetch_array($query);
-
-    // this is the 3 line of code that are missing to fix issue
-    session_start();
-    $_SESSION['loggedin'] = true;
-    $_SESSION['userName'] = $userName;  //most colleague have this part wrong from the tutorial_1
-
-    // there was a missing ; here lol
-
-    //$_SESSION['login'] = "<div class='successText'>Login Successful.</div>";
-    $_SESSION['user'] = $username; //TO check whether the user is logged in or not and logout will unset it
-
-    header("location: dashboard.php? Login Successfully");
-  } else {
-
-    $_SESSION['login'] = "<div class='errorText text-center'>Username or Password did not match.</div>";
-    header("location: login.php?Access Denied");
-  }
-
-  $mysqli_close($conn);
+if (!isset($_POST['submit'])) {
+    header('Location: login.php');
+    exit;
 }
+
+// Do not carry a previous store, role or cart into a new login.
+$_SESSION = [];
+$userName = $_POST['userName'] ?? null;
+$password = $_POST['password'] ?? null;
+
+if (is_string($userName) && $userName !== '' && is_string($password) && $password !== '') {
+    $result = $conn->execute_query(
+        'SELECT userName, password FROM kahoodtracker_cashier WHERE userName = ? LIMIT 2',
+        [$userName]
+    );
+    $cashier = $result->num_rows === 1 ? $result->fetch_assoc() : null;
+    // The current schema stores the password verbatim. Compare exact bytes.
+    if ($cashier && hash_equals($cashier['password'], $password) && session_regenerate_id(true)) {
+        $_SESSION['loggedin'] = true;
+        $_SESSION['userName'] = $cashier['userName'];
+        header('Location: dashboard.php');
+        exit;
+    }
+}
+
+$_SESSION['login'] = "<div class='errorText text-center'>Username or Password did not match.</div>";
+header('Location: login.php');
+exit;
