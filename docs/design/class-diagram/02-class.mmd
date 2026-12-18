@@ -1,0 +1,94 @@
+classDiagram
+  direction TB
+
+  class Store {
+    +int id
+    +int storeID
+    +String storeName
+    +String aboutStore
+    +String image_name
+    +String open_close
+    +String time_open
+    +String time_close
+    +updateProfile()
+    +remove()
+  }
+  class Cashier {
+    +int userID
+    +int storeID
+    +String userName
+    +String password
+    +login()
+    +logout()
+  }
+  class Food {
+    +int id
+    +int storeID
+    +String food
+    +int foodDesc
+    +float price
+    +add()
+    +update()
+    +remove()
+  }
+  class OrderLine {
+    +int id
+    +int storeID
+    +int orderID
+    +String food
+    +float price
+    +int qty
+    +float total
+    +String status
+    +Timestamp order_date
+    +int giveStar
+    +int foodETA
+    +updateStatus()
+    +cancel()
+    +rate()
+  }
+  class QRCode {
+    +int id
+    +int storeID
+    +String image_name
+    +String featured
+    +String active
+    +upload()
+  }
+  class DeveloperAdmin {
+    +int id
+    +String admin
+    +String password
+    +login()
+    +logout()
+    +registerStore()
+  }
+  class Cart {
+    <<session>>
+    +CartItem[] items
+    +add()
+    +updateQty()
+    +remove()
+    +clear()
+    +checkout()
+  }
+  class CartItem {
+    <<session>>
+    +String food
+    +float price
+    +int qty
+  }
+
+  Store "1" --> "1..*" Cashier : staffed by
+  Store "1" *-- "0..*" Food : offers (cascade)
+  Store "1" *-- "0..*" OrderLine : receives (cascade)
+  Store "1" .. "0..*" QRCode : has (no FK)
+  Cashier "1" --> "1" Cart : builds
+  Cart "1" *-- "0..*" CartItem
+  Cart ..> OrderLine : checkout creates
+  CartItem ..> Food : copied from
+  DeveloperAdmin ..> Store : creates / edits / deletes
+  DeveloperAdmin ..> Cashier : creates
+
+  note for OrderLine "Maps to kahoodtracker_order. One row per food item. Rows sharing storeID + orderID form one customer order."
+  note for Store "schema.sql also has FK store.storeID to cashier.userID (circular), kept as in schema"

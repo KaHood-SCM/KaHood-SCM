@@ -1,0 +1,26 @@
+sequenceDiagram
+  autonumber
+  actor C as Store Cashier
+  participant B as Browser
+  participant P as admin/*.php (PHP)
+  participant DB as MySQL
+
+  C->>B: Open Order Tracker
+  B->>P: GET order_tracker.php
+  P->>DB: SELECT orders WHERE storeID (via cashier session)
+  P-->>B: Orders grouped by orderID, status dropdown per item
+  C->>B: Change status (Preparing / Done / Cancelled)
+  B->>B: confirm("Are you sure?")
+  B->>P: POST order_update_status_ajax.php {id, status}
+  alt status not in Ordered, Preparing, Done, Cancelled
+    P-->>B: JSON {success:false, "Invalid status value"}
+  else valid status
+    P->>DB: UPDATE order SET status = ? WHERE id = ? (prepared)
+    alt update ok
+      P-->>B: JSON {success:true}
+      B->>B: Reload page (Done / Cancelled rows are locked)
+    else DB error
+      P-->>B: JSON {success:false, message}
+    end
+  end
+  Note over P,DB: Customer sees the new status when tracking.php is reloaded
