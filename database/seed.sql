@@ -1,16 +1,27 @@
--- Demo data for local development and tests. Load after database/schema.sql.
--- All accounts and orders are fictional; the demo passwords are not secrets.
+-- KaHood Tracker - Initial Dataset (KH-DB-001)
+-- Historical development and testing data from the original application.
+-- KaHood Tracker was never used in production. Logins are demo-only replacements.
+-- Import after database/schema.sql.
 -- The payment QR row (kahoodtracker_qr) is omitted because qr.webp is not versioned.
 
-SET FOREIGN_KEY_CHECKS = 0;
+START TRANSACTION;
 
 INSERT INTO `kahoodtracker_admin` (`id`, `admin`, `password`) VALUES
-(1, 'admin', '123');
+(1, 'demo_admin', 'demo-admin-only');
 
+-- Cashiers and stores reference each other. Only the first insert needs the bypass.
+SET @previous_fk_checks = @@SESSION.foreign_key_checks;
+SET SESSION FOREIGN_KEY_CHECKS = 0;
 INSERT INTO `kahoodtracker_cashier` (`storeID`, `userID`, `userName`, `password`) VALUES
-(1, 1, 'cashier1@gmail.com', '123'),
-(5, 5, 'cashier2@gmail.com', '123'),
-(6, 6, 'cashier3@gmail.com', '123');
+(1, 1, 'cashier1@example.com', 'demo-cashier-only'),
+(5, 5, 'cashier2@example.com', 'demo-cashier-only'),
+(6, 6, 'cashier3@example.com', 'demo-cashier-only');
+SET SESSION FOREIGN_KEY_CHECKS = @previous_fk_checks;
+
+INSERT INTO `kahoodtracker_store` (`id`, `storeName`, `storeID`, `aboutStore`, `image_name`, `open_close`, `time_open`, `time_close`) VALUES
+(1, 'Sakenah Nasi Kukus', 1, 'Sakenah Nasi Kukus di sisimu', 'question-mark-emoji-by-twitter.png', 'Open', '08:00', '20:00'),
+(2, 'Abuya Cafea', 5, 'This is Abuya Cafe! Welcome!', 'WhatsApp Image 2022-11-29 at 10.17.31 AM.jpeg', 'Closed', '10:00', '13:00'),
+(3, 'Water Station', 6, 'The Water Station', 'WhatsApp Image 2022-11-29 at 10.17.31 AM.jpeg', 'Closed', '09:00', '14:00');
 
 INSERT INTO `kahoodtracker_food` (`id`, `storeID`, `food`, `foodDesc`, `price`) VALUES
 (1, 5, 'Nasi Lemak', 2, 1.50),
@@ -72,9 +83,4 @@ INSERT INTO `kahoodtracker_order` (`id`, `storeID`, `orderID`, `food`, `price`, 
 (77, 1, 24, 'Nasi Kerabu', 6.00, 1, 6.00, 'Done', '2026-01-15 08:34:45', 0, 4),
 (78, 1, 24, 'Nasi Dagang', 7.00, 2, 14.00, 'Done', '2026-01-15 08:33:24', 0, 7);
 
-INSERT INTO `kahoodtracker_store` (`id`, `storeName`, `storeID`, `aboutStore`, `image_name`, `open_close`, `time_open`, `time_close`) VALUES
-(1, 'Sakenah Nasi Kukus', 1, 'Sakenah Nasi Kukus di sisimu', 'question-mark-emoji-by-twitter.png', 'Open', '08:00', '20:00'),
-(2, 'Abuya Cafea', 5, 'This is Abuya Cafe! Welcome!', 'WhatsApp Image 2022-11-29 at 10.17.31 AM.jpeg', 'Closed', '10:00', '13:00'),
-(3, 'Water Station', 6, 'The Water Station', 'WhatsApp Image 2022-11-29 at 10.17.31 AM.jpeg', 'Closed', '09:00', '14:00');
-
-SET FOREIGN_KEY_CHECKS = 1;
+COMMIT;

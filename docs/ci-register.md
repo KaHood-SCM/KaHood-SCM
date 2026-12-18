@@ -80,12 +80,13 @@ Each Configuration Item (CI) follows the MAJOR.MINOR versioning format.
 | KH-SRC-004 | Order Tracking, Cancellation and Feedback | public/tracking.php, public/tracking_cancel.php, public/tracking_star.php | Naufal | FR-006, FR-007, FR-018, FR-020 (Conditional), NFR-002 | PROD | - | - | Draft | - |
 | KH-SRC-005 | Menu, Category and Store Profile Management | public/admin/profile_menu.php, public/admin/categories.php, public/admin/category-foods.php, public/admin/profile.php, public/admin/profile_about_update_act.php and related files | Naufal | FR-008, FR-009, FR-017 | PROD | - | - | Draft | - |
 | KH-SRC-006 | System Administration | public/dev/ and related application files | Naufal | FR-010, FR-012, FR-019, NFR-001, NFR-008 | PROD | - | - | Draft | - |
-| KH-DB-001 | Database Schema | database/schema.sql | Naufal | DR-001 to DR-005, NFR-005, NFR-006 | PROD | - | - | Draft | - |
+| KH-DB-001 | Database Schema and Historical Test Data | database/schema.sql, database/seed.sql | Naufal | DR-001 to DR-005, NFR-005, NFR-006 | PROD | - | - | Draft | 0e5df5e |
 | KH-CFG-001 | Database and Environment Configuration | config/database.php, .env.example | Naufal | NFR-005, NFR-008 | PROD | - | - | Draft | - |
 | KH-CFG-002 | GitHub Actions Workflow | .github/workflows/ci.yml | Aliff | Supporting verification | PROD | - | - | Draft | - |
 | KH-DOC-001 | SCM Documents and Templates | docs/policies/change-control-policy.md, .github/ISSUE_TEMPLATE/change_request.yml, .github/pull_request_template.md | Izatul | SCM Change Control | REQ | - | - | Draft | See Section 6 |
-| KH-TST-001 | Test Plan and Test Cases | docs/qa/test-plan.md, docs/qa/test-cases.md | Aliff | All approved FR, NFR and DR | PROD | - | - | Draft | - |
-| KH-TST-002 | Test Results | docs/qa/test-results.md | Allif | All applicable test cases | PROD | - | - | Draft | - |
+| KH-TST-001 | Test Plan and Test Cases | tests/Test_Cases.md, tests/functional/performance.py | Aliff | Active FR, NFR and DR | PROD | 0.2 | - | Draft | - |
+| KH-TST-002 | Test Results | docs/qa/Test_Results_v1.0.0.md, evidence/qa/ | Aliff | All applicable test cases | PROD | 0.2 | - | Provisional | - |
+| KH-TST-003 | Regression Log | docs/qa/Regression_Log.md | Aliff | Changed and dependent cases | PROD | 0.2 | - | Awaiting changes | - |
 
 ## 6. SCM Documents and Templates Commit Records
 

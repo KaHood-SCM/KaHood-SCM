@@ -1,0 +1,96 @@
+select storeID,count(*) from kahoodtracker_food group by storeID => 1	5; 5	4; 6	4
+select storeID,max(orderID),count(*) from kahoodtracker_order group by storeID => 1	24	30; 5	10	10; 6	3	3
+select count(*) from kahoodtracker_cashier c join kahoodtracker_store s using(storeID) => 3
+a menu.php 200  Nasi Dagang=True Sakenah=True 
+a store_menu.php?storeID=1 200  Nasi Dagang=True Sakenah=True 
+a tracking.php?ref=36 200  Nasi Dagang=True Done=True RM 7.00=True Data not found=False not found=False 
+a tracking.php?storeID=1&orderID=1 200  Nasi Dagang=True Done=True RM 7.00=True Data not found=False not found=False 
+a tracking.php?ref=999999 200  Nasi Dagang=False Done=False RM 7.00=False Data not found=True not found=True 
+a index.php 200  not found=False Invalid=False valid=False 
+a insert_autofill.php 200  
+ <ul id="country-list"> <!-- Store ID version --> <li onClick='selectCountry(&quot;Sakenah Nasi Kukus&quot;, "1");'> Sakenah Nasi Kukus <span class="text-gray-400 text-xs ml-2">#1</span> </li> <!-- Store Name Version <li onClick="selectCountry('');">
+a tracking.php?ref=40 200  tracking_star.php=True Done=True 
+a tracking_star.php?ref=40 302 tracking.php?ref=40 
+select giveStar from kahoodtracker_order where id=40 => 4
+a tracking.php?ref=40 200  tracking_star.php=False 
+guest admin/login_act.php 302 login.php?Access Denied 
+guest admin/dashboard.php 200  Please login=True Store Dashboard:=False Developer Dashboard=False 
+guest dev/login_act.php 302 login.php 
+guest dev/dashboard.php 200  Please login=True Store Dashboard:=False Developer Dashboard=False 
+1 admin/login_act.php 302 dashboard.php? Login Successfully 
+1 admin/dashboard.php 200  Store Dashboard:=True Sakenah=True Abuya=False 
+2 admin/login_act.php 302 dashboard.php? Login Successfully 
+2 admin/dashboard.php 200  Store Dashboard:=True Sakenah=False Abuya=True 
+1 dev/dashboard.php 200  Please login=True Developer Dashboard=False 
+1 admin/order_cart_add.php 200  {"success":true,"message":"Added to cart","cartCount":2}
+1 admin/order_cart.php 200  Ayam Bakar Special=True 24.00=True 
+1 admin/order_cart_update.php 200  {"success":true,"itemTotal":"36.00","grandTotal":"36.00"}
+1 admin/order_cart_add.php 200  {"success":true,"message":"Added to cart","cartCount":4}
+1 admin/order_cart_remove.php?index=0 302 order_cart.php 
+1 admin/order_cart.php 200  Ayam Bakar Special=False Nasi Kerabu=True 
+1 admin/order_cart_clear.php 302 order_cart.php 
+1 admin/order_cart.php 200  Nasi Kerabu=False empty=True 
+1 admin/order_checkout_act.php 302 order_new.php 
+select count(*) from kahoodtracker_order => 43
+1 admin/order_cart_add.php 200  {"success":true,"message":"Added to cart","cartCount":1}
+1 admin/order_cart_add.php 200  {"success":true,"message":"Added to cart","cartCount":2}
+1 admin/order_checkout_act.php 302 order_success.php?storeID=1&orderID=25 
+select max(orderID) from kahoodtracker_order where storeID=1 => 25
+1 admin/order_success.php?storeID=1&orderID=25 200  #25=True quickchart.io=True Success=True 
+1 admin/order_cart_add.php 200  {"success":true,"message":"Added to cart","cartCount":1}
+1 admin/order_checkout_act.php 302 order_success.php?storeID=1&orderID=26 
+select max(orderID) from kahoodtracker_order where storeID=1 => 26
+1 admin/order_success.php?storeID=1&orderID=26 200  #26=True quickchart.io=True Success=True 
+2 admin/order_cart_add.php 200  {"success":true,"message":"Added to cart","cartCount":1}
+2 admin/order_checkout_act.php 302 order_success.php?storeID=5&orderID=11 
+select max(orderID) from kahoodtracker_order where storeID=5 => 11
+2 admin/order_success.php?storeID=5&orderID=11 200  #11=True quickchart.io=True Success=True 
+select id,storeID,orderID,food,qty,total,status,foodETA from kahoodtracker_order order by id desc limit 4 => 82	5	11	Nasi Lemak	1	1.50	Ordered	2; 81	1	26	Nasi Dagang	1	7.00	Ordered	4; 80	1	25	Nasi Kerabu	1	6.00	Ordered	4; 79	1	25	Ayam Bakar Special	1	12.00	Ordered	7
+a tracking.php?ref=79 200  Ordered=True Preparing=False RM 18.00=True Est time: 7 mins=True content="10"=True tracking_star.php=False Cancelled=False 
+1 admin/order_update_status_ajax.php 200  {"success":true,"message":"Status updated successfully"}
+a tracking.php?ref=79 200  Ordered=True Preparing=True RM 18.00=True Est time: 7 mins=True content="10"=False tracking_star.php=False Cancelled=False 
+a tracking_cancel.php?ref=79 302 tracking.php?ref=79 
+select status from kahoodtracker_order where id=79 => Preparing
+1 admin/order_update_status_ajax.php 200  {"success":true,"message":"Status updated successfully"}
+a tracking_cancel.php?ref=79 302 tracking.php?ref=79 
+select id,status from kahoodtracker_order where id in (79,80) => 79	Cancelled; 80	Ordered
+1 admin/order_update_status_ajax.php 200  {"success":true,"message":"Status updated successfully"}
+1 admin/order_tracker.php 200  updateOrderStatus(82,=False updateOrderStatus(79,=True 
+['updateOrderStatus(80, this)" disabled class="', 'updateOrderStatus(79, this)" disabled class="']
+select id,status from kahoodtracker_order where id in (79,80) => 79	Cancelled; 80	Done
+1 admin/profile_menu_add_act.php 302 profile_menu.php?Success! 
+select id from kahoodtracker_food where food='QA Rice' => 53
+1 admin/profile_menu.php 200  QA Rice=True 
+1 admin/profile_menu_update_act.php?ref=53 302 profile_menu.php?Success! 
+1 admin/profile_menu.php 200  QA Curry=True 
+1 admin/profile_menu_delete.php?ref=53 302 profile_menu.php?Success! 
+select count(*) from kahoodtracker_food where id=53 => 0
+1 admin/profile_about_update_act.php?ref=1 302 profile.php?ref&Record updated successfully 
+1 admin/profile.php 200  QA Cafe=True QA profile=True 
+a store_menu.php?storeID=1 200  QA Cafe=True 09:15=True 19:15=True Open=True Closed=False 
+select storeName,aboutStore,time_open,time_close,open_close from kahoodtracker_store where storeID=1 => QA Cafe	QA profile	09:15	19:15	Open
+1 admin/profile_about_update_act.php?ref=1 302 profile.php?ref&Record updated successfully 
+1 admin/profile.php 200  QA Cafe=True QA profile=True 
+a store_menu.php?storeID=1 200  QA Cafe=True 09:15=True 19:15=True Open=True Closed=True 
+select storeName,aboutStore,time_open,time_close,open_close from kahoodtracker_store where storeID=1 => QA Cafe	QA profile	09:15	19:15	Closed
+1 admin/logout.php 302 ../admin/login.php? bye bye! 
+1 admin/dashboard.php 200  Please login=True Store Dashboard:=False 
+d dev/login_act.php 302 dashboard.php 
+d dev/dashboard.php 200  Developer Dashboard=True 
+d dev/dev_new_act.php 302 dev_store.php 
+d dev/dev_store.php 200  QA New=True 
+d dev/dev_store_update_act.php?ref=77 302 dev_store.php 
+d dev/dev_store.php 200  QA Edited=True 
+select storeID,storeName from kahoodtracker_store join kahoodtracker_cashier using(storeID) where storeID=77 => 77	QA Edited
+d dev/dev_store_delete.php?ref=77 302 dev_store.php 
+select count(*) from kahoodtracker_store where storeID=77 => 0
+select count(*) from kahoodtracker_cashier where storeID=77 => 0
+select count(*) from kahoodtracker_food where storeID=77 => 0
+select count(*) from kahoodtracker_order where storeID=77 => 0
+d dev/dev_store_delete.php?ref=5 302 dev_store.php 
+select count(*) from kahoodtracker_store where storeID=5 => 0
+select count(*) from kahoodtracker_cashier where storeID=5 => 0
+select count(*) from kahoodtracker_food where storeID=5 => 4
+select count(*) from kahoodtracker_order where storeID=5 => 11
+d dev/logout.php 302 ../admin/login.php? bye bye! 
+d dev/dashboard.php 200  Please login=True Developer Dashboard=False 

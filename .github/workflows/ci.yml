@@ -31,6 +31,15 @@ jobs:
           --health-interval=5s --health-timeout=5s --health-retries=10
     steps:
       - uses: actions/checkout@v4
-      - name: Load database schema
+      - name: Import schema and verify demo data (KH-DB-001)
+        env:
+          MYSQL_PWD: ci_only_password
         run: |
-          mysql -h 127.0.0.1 -u root -pci_only_password kahoodtracker < database/schema.sql
+          db() { mysql -h 127.0.0.1 -u root -N -B kahoodtracker "$@"; }
+          db < database/schema.sql
+          db < database/seed.sql
+          # Restoring foreign key checks doesn't validate earlier cashier inserts.
+          test "$(db -e 'SELECT COUNT(*) FROM kahoodtracker_cashier c LEFT JOIN kahoodtracker_store s USING (storeID) WHERE s.id IS NULL')" = 0
+          test "$(db -e 'SELECT COUNT(*) FROM kahoodtracker_store')" = 3
+          test "$(db -e 'SELECT COUNT(*) FROM kahoodtracker_food')" = 13
+          test "$(db -e 'SELECT COUNT(*) FROM kahoodtracker_order')" = 43
