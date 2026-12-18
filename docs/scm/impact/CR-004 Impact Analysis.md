@@ -8,13 +8,13 @@
 | Tracker CR ID | CR-004 |
 | Assignment mapping | DEQ3093 Part B — CR-003 (Performance Issue / Environment Change) |
 | Requester | Nur Izatul Wadiah Binti Tamin |
-| Requester role | [Confirm role] |
+| Requester role | Configuration Manager (CM) |
 | Submission date | 18 December 2026 |
 | Change type | Performance / environment |
-| Affected baseline | `v1.0.0-prod` (CM to confirm tag and commit SHA) |
+| Affected baseline | `v1.0.0-prod` (76b0739) |
 | Proposed target release | `v1.1.0` |
 | Priority | Medium |
-| Assessment status | Draft — pending evaluation and decision |
+| Assessment status | Approved — Implemented and QA Verified; Pending Formal Closure |
 | GitHub issue | https://github.com/KaHood-SCM/KaHood-SCM/issues/26 |
 
 ## 2. Description and Justification
@@ -27,16 +27,24 @@
 
 No actual performance bottleneck or measured improvement has been established at submission; both must be supported by benchmark evidence.
 
+
 ## 3. Affected Configuration Items
 
-| CI ID and name | Current version / revision | Expected impact | Responsible role |
+| CI ID and name | Previous version | Updated version / reference | Status |
 |---|---|---|---|
-| KH-SRC-004 — Tracking, Cancellation and Feedback | Confirm from CI Register | Review and optimize order tracking queries; preserve existing module behavior. | Lead Developer |
-| KH-DB-001 — Database Schema | Confirm from CI Register | Review indexes and query execution plans; update controlled SQL scripts if a justified index or schema change is approved. | Lead Developer / CM |
-| KH-TST-001 — Test Plan and Test Cases | Confirm against frozen baseline | Add performance benchmark and functional regression scenarios. | QA Lead |
-| KH-TST-002 — Test Results | Confirm against frozen baseline | Record before/after results separately and preserve original baseline evidence. | QA Lead |
+| KH-SRC-004 — Tracking, Cancellation and Feedback | 1.0 | 1.1 | Changed |
+| KH-DB-001 — Database Schema | 1.0 | 1.0 | Unchanged |
+| KH-DES-004 — SDD | 0.3 | 0.4 working revision | Changed |
+| KH-TST-001 — Test Plan and Test Cases | 0.3 | Updated tracking test script | Changed |
+| KH-TST-002 — Test Results | Existing QA records | CR-004 QA results added | Changed |
+| KH-TST-003 — Regression Log | Existing regression records | CR-004 regression results added | Changed |
 
-The listed CIs are potentially affected. Confirm versions against the frozen product baseline. Review whether KH-TST-003 (Regression Log) and relevant design or configuration documents require updates; do not designate them as modified unless actually changed.
+The optimization was implemented in `public/tracking.php`.
+
+No database schema changes, additional indexes or migrations were required.
+
+Refer to the [CI Register](../../ci-register.md) for the current configuration versions and revision references.
+
 
 ## 4. Impact Analysis
 
@@ -66,14 +74,26 @@ The listed CIs are potentially affected. Confirm versions against the frozen pro
 5. Compare the median timings, execution plans and returned records. Check inserts and updates if an index is introduced.
 6. Run functional and regression tests, including tracking, cancellation, feedback and store-level access, plus required GitHub Actions checks.
 
-### Benchmark Results (To Be Completed by QA)
+
+### Benchmark Results
 
 | Dataset | Baseline median (ms) | Optimized median (ms) | Improvement (%) | Result |
 |---|---:|---:|---:|---|
-| 1,000 orders | Pending | Pending | Pending | Pending |
-| 10,000 orders | Pending | Pending | Pending | Pending |
+| 1,000 orders | 1.1585 | 1.0915 | 5.8% | Aggregate improvement |
+| 10,000 orders | 3.7175 | 2.7705 | 25.5% | Proposed target achieved |
 
-Improvement (%) = (baseline median − optimized median) / baseline median × 100.
+- Baseline revision: `76b0739`
+- Optimized revision: `d277e08`
+- Test environment: PHP 8.5.13 and MariaDB 13.1.2
+- Database reads reduced from three to two, including the store query.
+- No database schema or index changes were introduced.
+
+The proposed target of at least 20% reduction in median response time for the 10,000-order dataset was achieved.
+
+The results represent local controlled QA conditions and do not establish production performance.
+
+Refer to the [CR-004 Controlled QA Report](../../qa/CR-004-controlled-qa.md) and [Benchmark Report](../CR-004-benchmark.md) for detailed evidence.
+
 
 ## 7. Proposed Acceptance Criteria
 
@@ -94,14 +114,47 @@ PM fast-track approval is suitable only if the impact analysis confirms a low-ri
 
 If approved, use a dedicated branch such as `feature/cr-004-order-tracking-optimization`, reference the actual CR issue in the pull request to `develop`, and obtain independent review and QA verification before inclusion in v1.1.0.
 
+
+### Formal CCB Decision Record
+
 | Decision record | Details |
 |---|---|
-| Actual decision | Pending |
-| Approval authority | Pending risk assessment (PM or CCB) |
-| Approver(s) / votes | [Record actual approval] |
-| Decision date | [Insert date] |
-| Conditions / remarks | [Record review comments] |
-| Implementation PR | Pending |
-| QA verification / closure | Pending |
+| Actual decision | APPROVED WITH CONDITIONS |
+| Approval authority | CCB review and PM authorization |
+| Configuration Manager - Izatul | Approve |
+| Lead Developer / Architect - Naufal | Approve with Conditions |
+| QA Lead - Aliff | Approve with Conditions |
+| Project Manager - Ain | Authorized implementation |
+| Decision date | 18 December 2026 |
+| Conditions / remarks | Measurable performance improvement, accurate tracking results, store isolation, preserved cancellation and feedback behavior, successful regression tests and CI checks |
+| Implementation branch | feature/cr-004-order-tracking-optimization |
+| Implementation PR | #36 |
+| Implementation commit | 273097d |
+| Implementation merge | d277e08 |
+| Controlled QA PR | #37 |
+| QA evidence commit | 24bf2c3 |
+| QA integration merge | a892ed0 |
+| Implementation status | Completed |
+| QA verification | 4 Passed, 0 Failed, 0 Blocked |
+| Performance improvement | 25.5% at 10,000 orders |
+| Formal closure | Pending PM confirmation |
+| Target release | v1.1.0 |
 
-> Draft estimates and performance targets are planning proposals, not measured results or approval evidence. Preserve the original product baseline tag.
+### Supporting Evidence
+
+- [CCB Voting Record - Issue #26](https://github.com/KaHood-SCM/KaHood-SCM/issues/26)
+- [PM Authorization](https://github.com/KaHood-SCM/KaHood-SCM/issues/26#issuecomment-7836580291)
+- [Implementation PR #36](https://github.com/KaHood-SCM/KaHood-SCM/pull/36)
+- [Controlled QA PR #37](https://github.com/KaHood-SCM/KaHood-SCM/pull/37)
+- [CR-004 Controlled QA Report](../../qa/CR-004-controlled-qa.md)
+- [Benchmark Report](../CR-004-benchmark.md)
+- [Pipeline Evidence](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50339747561)
+- [CI Register](../../ci-register.md)
+- [CSA Report](../../csa/configuration-status-report.md)
+- [Requirements Traceability Matrix](../../requirements/traceability-matrix.md)
+
+The original impact ratings and effort estimates are retained as historical planning assessments.
+
+CR-004 has been implemented and verified within the tested scope. Formal closure remains pending PM confirmation.
+
+The original Product Baseline remains unchanged.
