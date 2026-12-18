@@ -1,0 +1,6 @@
+[Fri Dec 18 08:16:46 2026] 127.0.0.1:61465 [302]: POST /admin/login_act.php - Uncaught Error: Value of type null is not callable in public/admin/login_act.php:35
+[Fri Dec 18 08:16:46 2026] 127.0.0.1:61467 [302]: POST /dev/login_act.php - Uncaught Error: Value of type null is not callable in public/dev/login_act.php:35
+[Fri Dec 18 08:16:46 2026] 127.0.0.1:61469 [302]: POST /admin/login_act.php - Uncaught Error: Value of type null is not callable in public/admin/login_act.php:35
+[Fri Dec 18 08:16:46 2026] 127.0.0.1:61471 [302]: POST /admin/login_act.php - Uncaught Error: Value of type null is not callable in public/admin/login_act.php:35
+[Fri Dec 18 08:16:46 2026] 127.0.0.1:61514 [302]: POST /dev/login_act.php - Uncaught Error: Value of type null is not callable in public/dev/login_act.php:35
+[Fri Dec 18 08:17:25 2026] 127.0.0.1:61609 [302]: POST /admin/login_act.php - Uncaught Error: Value of type null is not callable in public/admin/login_act.php:35

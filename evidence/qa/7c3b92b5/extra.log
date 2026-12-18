@@ -1,0 +1,13 @@
+1 admin/login_act.php 302 dashboard.php? Login Successfully 
+1 admin/dashboard.php 200  Store Dashboard:=True Sakenah=False Abuya=False 
+admin/upload.php png 200 True False
+select image_name from kahoodtracker_store where storeID=1 => fixture.png
+admin/upload.php txt 200 False True
+select image_name from kahoodtracker_store where storeID=1 => fixture.png
+1 admin/profile.php 200  images/fixture.png=True quickchart.io=False 
+1 admin/order_success.php?storeID=1&orderID=25 200  images/fixture.png=True quickchart.io=True 
+PNG bytes match: True
+1 admin/order_cart_add.php 200  {"success":false,"message":"Invalid Food ID"}
+1 admin/order_checkout_act.php 302 order_new.php 
+select count(*) from kahoodtracker_order => 47
+1 admin/logout.php 302 ../admin/login.php? bye bye! 

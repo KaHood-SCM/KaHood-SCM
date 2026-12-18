@@ -1,46 +1,61 @@
-# KaHood Tracker — Test Cases
+# KaHood Tracker — Test plan and cases
 
-**Document ID:** KH-TST-001  
-**Version:** 0.1 (Draft)  
-**Date:** 17 December 2026  
-**Author:** Muhammad Aliff Hazran bin Zaidi (QA Lead)  
-**Status:** Draft — pending code baseline v1.0.0
+KH-TST-001 · v0.2 draft · 18 December 2026 · QA Lead review pending
 
-## Test Case Specification
+Revises Muhammad Aliff Hazran bin Zaidi's v0.1 against [the tagged SRS](https://github.com/KaHood-SCM/KaHood-SCM/blob/v1.0.0-req/docs/requirements/srs.md).
+TC-009 is retired with FR-009. NFR-009 and NFR-010 are deferred. Keep these IDs reserved.
 
-| TC ID | Requirement | Module | Steps / input | Expected result | Added by |
-|-------|-------------|--------|---------------|-----------------|----------|
-| TC-001 | FR-001 | Authentication | Login sebagai store admin dengan kredential valid | Akses ke admin dashboard | v1.0.0 |
-| TC-002 | FR-002 | Authentication | Logout sebagai store admin | Session tamat, protected page perlu login semula | v1.0.0 |
-| TC-003 | FR-003 | Customer menu | Buka `menu.php` sebagai customer | Menu item dipaparkan | v1.0.0 |
-| TC-004 | FR-004 | Order management | Store admin cipta order baru | Order record dicipta dengan ID | v1.0.0 |
-| TC-005 | FR-005 | Order management | Store admin update status order | Status berubah dan dipaparkan | v1.0.0 |
-| TC-006 | FR-006 | Order tracking | Customer masukkan order reference valid | Status order dipaparkan | v1.0.0 |
-| TC-007 | FR-007 | Order tracking | Customer cancel eligible order | Order cancelled | v1.0.0 |
-| TC-008 | FR-008 | Menu management | Store admin add/update/remove menu item | Perubahan disimpan | v1.0.0 |
-| TC-009 | FR-009 | Category management | Store admin manage food categories | Operasi berjaya | v1.0.0 |
-| TC-010 | FR-010 | Store management | System admin manage store records | Operasi berjaya | v1.0.0 |
-| TC-011 | FR-011 | Authentication | Login dengan invalid credentials | Ditolak, protected page tak boleh akses | v1.0.0 |
-| TC-012 | FR-012 | System administration | System admin login | Akses ke protected functions | v1.0.0 |
-| TC-013 | FR-013 | Cart management | Store admin add item ke cart | Item ditambah dengan quantity | v1.0.0 |
-| TC-014 | FR-014 | Cart management | Update quantity, remove item, clear cart | Cart contents berubah | v1.0.0 |
-| TC-015 | FR-015 | Checkout | Submit valid cart sebagai order | Order record dicipta | v1.0.0 |
-| TC-016 | FR-016 | Order management | Store admin view orders | Order dipaparkan, order store lain tak nampak | v1.0.0 |
-| TC-017 | FR-017 | Store profile | Store admin update profile | Profile disimpan | v1.0.0 |
-| TC-018 | FR-018 | Order tracking | Customer submit invalid order reference | Response understandable, tak expose order lain | v1.0.0 |
-| TC-019 | FR-019 | System administration | System admin logout | Session tamat | v1.0.0 |
-| TC-020 | FR-020 | Order feedback | Customer submit rating (if confirmed) | Rating direkod | v1.0.0 |
-| TC-NFR-001 | NFR-001 | Security | Akses protected function tanpa session | Access denied | v1.0.0 |
-| TC-NFR-002 | NFR-002 | Performance | 30 requests menu & tracking | 95% within 3 seconds | v1.0.0 |
-| TC-NFR-003 | NFR-003 | Usability | Login attempt, order submission, status change | Feedback understandable | v1.0.0 |
-| TC-NFR-004 | NFR-004 | Compatibility | Smoke tests on Chrome & Edge | Essential workflows berfungsi | v1.0.0 |
-| TC-NFR-005 | NFR-005 | Maintainability | Identify modules & reproduce setup | Modules identifiable, setup reproducible | v1.0.0 |
-| TC-NFR-006 | NFR-006 | Data integrity | Valid & invalid operations | Data konsisten, invalid ditolak | v1.0.0 |
-| TC-NFR-007 | NFR-007 | Reliability | Submit invalid/incomplete data | Takde unintended persistent change | v1.0.0 |
-| TC-NFR-008 | NFR-008 | Confidentiality | Review public repo & unauthorized access | Secrets tak exposed | v1.0.0 |
-| TC-DR-001 | DR-001 | Data | Check admin & store records | Data maintained | v1.0.0 |
-| TC-DR-002 | DR-002 | Data | Check menu & categories | Data maintained | v1.0.0 |
-| TC-DR-003 | DR-003 | Data | Check orders & order items | Data maintained | v1.0.0 |
-| TC-DR-004 | DR-004 | Data | Check store profile | Data maintained | v1.0.0 |
-| TC-DR-005 | DR-005 | Data | Check data consistency | Valid relationships preserved | v1.0.0 |
-| TC-DR-006 | DR-006 | Data | Check test data | Sample data authorized, no live credentials | v1.0.0 |
+## Execution protocol
+
+1. Pin the `develop` SHA before the product tag. Use PHP 8.2 with mysqli, MySQL 8 and an isolated, disposable database. Follow the [README](../README.md), import schema then seed, and use only demo accounts. Serve `public/` on loopback. Record actual versions and deviations.
+2. Run `php tests/functional/syntax.php`, verify the Actions log and measure performance before modifying the seed. Use separate sessions for customers, cashiers at stores 1 and 5, and the system administrator. Inspect HTTP responses, server logs and persisted rows. Use new orders for state changes; delete populated fixtures last.
+3. Record observed values, failures, blocked scenarios, evidence and tester in [KH-TST-002](../docs/qa/Test_Results_v1.0.0.md). Redact personal data, credentials and cookies. After changes, [retest](../docs/qa/Regression_Log.md) on a fresh copy. QA reviews deviations and outstanding defects before recommending release.
+
+## Functional
+
+| Case | Requirement | Steps and test data | Expected result |
+|---|---|---|---|
+| TC-001 | FR-001 | Sign in as each demo cashier; reload dashboard. | Each sees only the permitted store dashboard. |
+| TC-002 | FR-002 | Log out and revisit the dashboard in the same session. | Login required; no store dashboard. |
+| TC-003 | FR-003 | Open menu then store 1. | Nasi Dagang appears under Sakenah Nasi Kukus. |
+| TC-004 | FR-004 | Create a store 1 order with foods 2 and 14. | Both rows persist under one new order number. |
+| TC-005 | FR-005 | Change Ordered to Preparing and back. Complete one item and cancel another. | Saved statuses match; both final controls disabled. |
+| TC-006 | FR-006 | Compare `tracking.php?ref=36` with `tracking.php?storeID=1&orderID=1`. | Same order, Nasi Dagang, Done, RM 7.00. |
+| TC-007 | FR-007 | Attempt cancellation while Preparing, then while Ordered with a second Ordered line. | Preparing unchanged; only the referenced Ordered row cancels. |
+| TC-008 | FR-008 | Add QA Rice at RM 8, rename QA Curry, delete; reload list and query ID. | Both names appear in sequence; no row after deletion. |
+| TC-010 | FR-010 | Create store 77 with a test cashier, list, rename and delete. | Updated store visible; store and cashier removed. Check children under DR-005. |
+| TC-011 | FR-011 | Use a wrong cashier password in a fresh session, then open dashboard. | Rejected; no protected content. |
+| TC-012 | FR-012 | Try incorrect then valid system credentials in separate sessions. | Only valid session opens developer dashboard. |
+| TC-013 | FR-013 | Add two units of food 2. | Two Ayam Bakar Special units, RM 24. |
+| TC-014 | FR-014 | Change quantity to three, add food 14, remove first line, then clear. | RM 36 first line; only Nasi Kerabu remains after removal; finally empty. |
+| TC-015 | FR-015 | Submit the TC-004 cart; inspect confirmation and rows. | Success page identifies the order; stored lines total RM 18. |
+| TC-016 | FR-016 | Create orders in two stores and inspect store 1 tracker. | Own items shown; store 5 items absent. |
+| TC-017 | FR-017 | Set name to QA Cafe and description to QA profile; reload. | Both fields persist. |
+| TC-018 | FR-018 | Look up absent reference 999999. | Understandable missing-data response, no unrelated order. |
+| TC-019 | FR-019 | Log out of developer dashboard and revisit. | Redirect to `/admin/login.php`; developer access denied. |
+| TC-020 | FR-020 | Compare unfinished order and unrated Done item 40. Select 4 of 5 stars and reload. | Only eligible item offers rating; stored 4 and form hidden afterwards. |
+| TC-021 | FR-021 | Enter `Sak`, select store 1, then try a prefix matching seven fixture stores. | Correct ID selected; at most six suggestions sorted by name. |
+| TC-022 | FR-022 | Read each store maximum; submit two sequential orders at store 1 and one at store 5. | Each starts at 1 or its own maximum + 1; all lines and confirmation agree. |
+| TC-023 | FR-023 | Track TC-004 while Ordered, then switch one row to Preparing and wait for refresh. | RM 18, longest estimate 7 min; refresh after 10 s then stop. |
+| TC-024 | FR-024 | Scan checkout tracking QR online; block provider and retry manual lookup. | Correct store and order online; manual lookup works despite missing image offline. |
+| TC-025 | FR-025 | Save 09:15–19:15 while Open, then change only state to Closed. | Customer view reflects both changes independently. |
+| TC-026 | FR-026 | Upload PNG, check profile and checkout confirmation image, then submit `.txt`. | PNG served and referenced in both views; text rejected without replacement. |
+
+## Quality and data
+
+| Case | Requirement | Steps and test data | Expected result |
+|---|---|---|---|
+| TC-NFR-001 | NFR-001 | Open protected views and try protected operations signed out and with the wrong role in isolated fixtures. | Access denied without data changes. |
+| TC-NFR-002 | NFR-002 | Run `python3 tests/functional/performance.py 8000` against the freshly seeded local server. Keep CSV output. | One user, 30 sequential GETs per page. At least 29 per page return correct complete HTML within 3 s each. Errors and timeouts fail. |
+| TC-NFR-003 | NFR-003 | Review visible feedback for login, checkout, status change and rejected input. | A user can tell what succeeded or failed. |
+| TC-NFR-004 | NFR-004 | Record device, OS and browser versions. Run menu, search, lookup, QR, cancel and rate on desktop Chrome/Edge and mobile Chrome/Safari. Also run both logins, checkout, status, store management and logout on desktops. | Every applicable workflow completes on each browser. |
+| TC-NFR-005 | NFR-005 | Rebuild using README; locate customer, admin, system and DB modules. | Setup works from documented files. |
+| TC-NFR-006 | NFR-006 | Compare order lines after checkout, status changes, invalid input and simultaneous checkouts. | Correct totals and relationships; invalid writes rejected, no numbering collisions. |
+| TC-NFR-007 | NFR-007 | Submit missing food ID and empty checkout; compare order counts. | No unintended insert or update. |
+| TC-NFR-008 | NFR-008 | Review tracked config, demo data, access boundaries and QR data sent externally. | No exposed real secrets or unauthorized personal/order data. |
+| TC-DR-001 | DR-001 | Join cashiers to stores; compare dashboard identities and privileged login. | Three demo cashiers mapped to intended stores, separate system access. |
+| TC-DR-002 | DR-002 | Group foods by store; compare store 1 menu and TC-008 changes. | 5, 4 and 4 foods at stores 1, 5 and 6 initially; edits persist. |
+| TC-DR-003 | DR-003 | Inspect TC-004 rows, quantities, totals and TC-005 states. | Two identifiable lines linked to the correct store and order. |
+| TC-DR-004 | DR-004 | Query profile after TC-017 and TC-025. | Saved text, hours and state match reload. |
+| TC-DR-005 | DR-005 | Delete populated store 5 in disposable data; count remaining cashier, food and order rows. | No orphan records. |
+| TC-DR-006 | DR-006 | Confirm seed provenance, authorization and demo-only values before sharing evidence. | Representative test data only; no live records or secrets. |

@@ -84,8 +84,9 @@ Each Configuration Item (CI) follows the MAJOR.MINOR versioning format.
 | KH-CFG-001 | Database and Environment Configuration | config/database.php, .env.example | Naufal | NFR-005, NFR-008 | PROD | - | - | Draft | - |
 | KH-CFG-002 | GitHub Actions Workflow | .github/workflows/ci.yml | Aliff | Supporting verification | PROD | - | - | Draft | - |
 | KH-DOC-001 | SCM Documents and Templates | docs/policies/change-control-policy.md, .github/ISSUE_TEMPLATE/change_request.yml, .github/pull_request_template.md | Izatul | SCM Change Control | REQ | - | - | Draft | See Section 6 |
-| KH-TST-001 | Test Plan and Test Cases | docs/qa/test-plan.md, docs/qa/test-cases.md | Aliff | All approved FR, NFR and DR | PROD | - | - | Draft | - |
-| KH-TST-002 | Test Results | docs/qa/test-results.md | Allif | All applicable test cases | PROD | - | - | Draft | - |
+| KH-TST-001 | Test Plan and Test Cases | tests/Test_Cases.md, tests/functional/performance.py | Aliff | Active FR, NFR and DR | PROD | 0.2 | - | Draft | - |
+| KH-TST-002 | Test Results | docs/qa/Test_Results_v1.0.0.md, evidence/qa/ | Aliff | All applicable test cases | PROD | 0.2 | - | Provisional | - |
+| KH-TST-003 | Regression Log | docs/qa/Regression_Log.md | Aliff | Changed and dependent cases | PROD | 0.2 | - | Awaiting changes | - |
 
 ## 6. SCM Documents and Templates Commit Records
 
