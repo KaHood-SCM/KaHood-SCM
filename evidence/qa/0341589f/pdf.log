@@ -1,0 +1,7 @@
+PASS: PDF contents, multi-item and multi-page orders, validation and store isolation
+KaHood order report
+Store #5   |   Orders: 1   |   Generated 2026-12-19 03:05 UTC
+Order Item Qty Status Total (RM)
+#1 Nasi Ayam Cheese 1 Cancelled 7.50
+Order #1 total 1 7.50
+3 24

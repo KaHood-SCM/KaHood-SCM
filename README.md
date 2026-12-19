@@ -24,7 +24,8 @@
 
 ## Run Locally
 
-Requires PHP 8 or newer with `mysqli`, and a MySQL-compatible server.
+Requires PHP 8.2+ with `mysqli`, `dom`, `mbstring` and `iconv`, Composer and a MySQL-compatible server.
+Run `composer install` from the project root to install the locked PDF dependencies.
 
 1. Create an empty `kahoodtracker` database, import `database/schema.sql`, then
    optionally `database/seed.sql` for stores, menu items and orders from the
@@ -44,6 +45,10 @@ Open `http://localhost:8000/` for the tracker, `/admin/login.php` for the admin
 area, or `/dev/login.php` for the developer area. Use `public/` as the web
 server's document root.
 
+In **Order Tracker**, check order numbers and choose **Export PDF**. Selections
+persist across filters. Reports include up to 100 orders and 250 item rows.
+Totals include cancelled lines, just like the tracker.
+
 ## Tests
 
 Syntax check of every PHP file (no database needed):
@@ -51,3 +56,7 @@ Syntax check of every PHP file (no database needed):
 ```sh
 php tests/functional/syntax.php
 ```
+
+With the local server running and the original seed loaded, run
+`python3 tests/functional/order_report.py 8000` in a Python environment with
+`pypdf` installed. This signs in as two demo cashiers and reads downloaded PDFs.

@@ -30,12 +30,6 @@
   } elseif(isset($_GET['storeID']) && isset($_GET['orderID'])) {
       $storeID = $_GET['storeID'];
       $orderID = $_GET['orderID'];
-      // Verify existence
-      $sql="SELECT id FROM kahoodtracker_order WHERE storeID = '$storeID' AND orderID = '$orderID' LIMIT 1";   
-      $res = mysqli_query($conn,$sql);
-      if($row = mysqli_fetch_assoc($res)){
-         $id = $row['id']; // Just one ref for now
-      }
   } else {
        echo"<script>alert('Please Insert a proper Order ID'); location='index.php'</script>";
        exit();
@@ -81,6 +75,8 @@
             if($row['status'] != 'Done') { $allDone = false; }
             if($row['status'] != 'Cancelled') { $allCancelled = false; }
         }
+        // Keep explicit item links; store/order lookups act on the first item.
+        $id = $_GET['ref'] ?? $items[0]['id'];
         $total = number_format($grandTotal, 2);
         
         // Determine Aggregate Status
