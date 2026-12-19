@@ -1,0 +1,19 @@
+Chrome 152.0.7977.83
+PDF: empty disabled; #1 and #21 retained while hidden by Preparing filter; downloaded
+Missing dependencies: generic 500 then 200 after restore
+Menu: store 1 Nasi Dagang
+Tracking: both lookups #1 Nasi Dagang Done RM 7.00
+Checkout 1 25 79	Ayam Bakar Special	1	12.00	Ordered
+80	Nasi Kerabu	1	6.00	Ordered
+Checkout 1 26 81	Ayam Bakar Special	1	12.00	Ordered
+Checkout 5 11 82	Nasi Ayam Cheese	1	7.50	Ordered
+Store 1 isolated; #25 RM 18.00; Preparing protected, Ordered restored, single cancellation, Done + Cancelled disabled
+Rating #40: 4 stored, form hidden on reload
+Developer invalid http://127.0.0.1:18389/dev/login.php
+Developer valid http://127.0.0.1:18389/dev/dashboard.php
+Developer PDF 403; guest and wrong-role dashboards denied
+Store 5 before deletion (store, cashier, foods, lines) [ '1', '1', '4', '11' ]
+Store 5 after deletion [ '0', '0', '4', '11' ]
+Developer logout http://127.0.0.1:18389/admin/login.php?%20bye%20bye!
+Developer dashboard denied after logout
+251-line PDF rejected 422

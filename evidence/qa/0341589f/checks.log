@@ -1,0 +1,3 @@
+PASS: 79 PHP files have valid syntax.
+PASS: cashier store isolation, reload, logout and rejected credentials
+PASS: PDF contents, multi-item and multi-page orders, validation and store isolation
