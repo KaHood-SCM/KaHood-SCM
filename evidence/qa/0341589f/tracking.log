@@ -1,0 +1,7 @@
+0341589ff7d34da5eb5de6ee9616347ca0ebc916
+1000 orders
+SELECT * FROM kahoodtracker_order WHERE storeID = '10' AND orderID = '100' 1	SIMPLE	kahoodtracker_order	ref	orderID	orderID	4	const	200	Using where
+median ms 0.864 HTML 95c9d73cee8c4af4a90b7a981fb6649ec984155c992878a0c209bcee0ad9a839
+10000 orders
+SELECT * FROM kahoodtracker_order WHERE storeID = '10' AND orderID = '1000' 1	SIMPLE	kahoodtracker_order	ref	orderID	orderID	4	const	2000	Using where
+median ms 3.714 HTML 47a9c851909db2d9c0953f4e8702bd628846df7f441a7b9b6ca76ef120fd0e84
