@@ -4,7 +4,7 @@
 **Previous Baseline:** `v1.0.0-prod` (`76b0739`)
 **Prepared Date:** 19 December 2026
 **Release Type:** Feature Enhancement, Defect Correction and Performance Improvement
-**Status:** Release Candidate — Pending PM Release Approval
+**Status:** PM Approved for Restricted Release — Promotion Pending
 **Prepared by:** Configuration Manager
 
 ## 1. Release Overview
@@ -15,7 +15,7 @@ This release includes a new PDF order report export feature, cashier authenticat
 
 All implemented changes were managed through the Configuration Change Control Process, including impact analysis, CCB review, implementation, QA verification, configuration documentation updates and CR closure.
 
-Final integrated regression testing has been completed. Final release approval remains subject to Project Manager authorization.
+Final integrated regression testing has been completed. On 19 December 2026, the Project Manager accepted the two pre-existing defects with restrictions for the SCM academic demonstration. Final release approval was granted through Issue #41 on 19 December 2026; promotion remains pending.
 
 ## 2. Change Request Summary
 
@@ -165,7 +165,7 @@ CR-003 remains excluded from the release implementation scope.
 
 These results represent targeted integrated regression coverage and do not establish complete system verification.
 
-The outstanding failures require documented PM disposition before final release approval.
+The PM accepted the risks associated with both failures on 19 December 2026 for the academic demonstration only. Both test results remain failed; corrective implementation is deferred to a future release.
 
 ### 6.3 Continuous Integration
 
@@ -211,7 +211,21 @@ Avoid permanent deletion of populated stores during demonstrations. Use a dispos
 
 The two failed test cases remain documented in the CSA Report, RTM and final regression report.
 
-Their final disposition remains pending PM review. They must not be treated as resolved solely because the approved Change Requests have been closed.
+### 7.1 PM Decision — Acceptance of Known Limitations
+
+| Field | Details |
+|---|---|
+| Decision | Known limitations accepted with release restrictions |
+| Authorized by | Nurain Mohamad Faizal |
+| Role | Project Manager |
+| Date | 19 December 2026 |
+| Affected test cases | TC-012 and TC-DR-005 |
+| Corrective implementation | Deferred to a future release |
+| Authorized risk acceptance scope | SCM academic demonstration only |
+
+The original failed test results shall remain unchanged. Permanent deletion of populated stores shall be avoided during demonstrations, and destructive testing shall use an isolated, disposable database. The QA Lead shall retain the corresponding regression evidence.
+
+This decision does not classify either defect as resolved or authorize unrestricted production deployment. Separate final release approval was granted through Issue #41.
 
 ## 8. Deferred Changes
 
@@ -264,7 +278,7 @@ No database schema migration is required specifically for the three implemented 
 The following documents support configuration control and release traceability:
 
 - [CI Register v0.9](ci-register.md)
-- [Configuration Status Accounting Report v0.3](csa/configuration-status-report.md)
+- [Configuration Status Accounting Report v0.4](csa/configuration-status-report.md)
 - [Requirements Traceability Matrix v0.4](requirements/traceability-matrix.md)
 - [Software Requirements Specification](requirements/srs.md)
 - [Software Design Description](design/SDD.md)
@@ -281,7 +295,7 @@ The configuration records preserve historical baseline results while documenting
 |---|---|
 | Release Version | v1.1.0 |
 | Previous Product Baseline | v1.0.0-prod |
-| Configuration Snapshot | 42d8e9a |
+| Configuration Snapshot (PR #40) | 13af5c0 |
 | Integrated Regression Tested Revision | 0341589 |
 | Approved Changes | CR-001, CR-002 and CR-004 |
 | Deferred Changes | CR-003 |
@@ -289,27 +303,30 @@ The configuration records preserve historical baseline results while documenting
 | Final Integrated Regression | Completed - 20 Passed, 2 Failed, 0 Blocked |
 | Candidate CI Verification | Passed |
 | Final Promotion CI Verification | Pending |
-| Outstanding Defect Disposition | Pending PM decision |
-| Configuration Manager Review | Documentation reconciled; pending final PR review |
+| Outstanding Defect Disposition | Accepted with release restrictions on 19 December 2026; corrections deferred |
+| Release Restrictions | Academic demonstration only; avoid permanent deletion of populated stores; isolated disposable database for destructive testing |
+| Configuration Manager Review | Prior reconciliation merged in PR #40; PM decision update pending review |
 | QA Lead Review | Integrated regression completed; final release confirmation pending |
-| Project Manager Approval | Pending |
+| Project Manager Approval | APPROVED FOR RELEASE within documented limitations (19 December 2026, Issue #41) |
 | Final Release Commit | Pending |
 | Release Date | Pending |
 | Release Tag | Pending |
-| Release Status | Release Candidate - Pending PM Approval |
+| Release Status | PM Approved for Restricted Release - Promotion Pending |
+
+On 19 December 2026, Nurain Mohamad Faizal (Project Manager) issued the decision **APPROVED FOR RELEASE** within the defined project scope and documented limitations. The Configuration Manager is authorized to establish the final release tag, publish the release and update configuration records. Subsequent modifications must follow the established configuration change control process. Final promotion, required CI verification, tagging and publication remain to be completed. Evidence: [Final Release Approval - Issue #41](https://github.com/KaHood-SCM/KaHood-SCM/issues/41).
 
 Before releasing v1.1.0, the team must:
 
 - Review and approve the updated configuration management records.
-- Review the two pre-existing failures and obtain a documented PM release decision.
+- Retain the PM acceptance of known limitations and final release approval in Issue #41.
 - Confirm the required final QA and configuration reviews.
 - Verify the required CI checks for the final release promotion.
 - Merge the approved release candidate into `main`.
 - Create the `v1.1.0` tag on the approved release commit.
 - Record the final release commit, release date and approval evidence.
 
-The final release decision and promotion evidence shall be recorded in the final release pull request and GitHub Release.
+The PM acceptance of known limitations is recorded in Section 7.1 and the CSA Report v0.4. The final release promotion decision and evidence shall be recorded in the final release pull request and GitHub Release.
 
-This document represents the release candidate configuration submitted for final approval.
+This document records the PM-approved release candidate before final promotion.
 
 The original Product Baseline must remain preserved for historical comparison and configuration traceability.

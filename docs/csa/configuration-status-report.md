@@ -1,11 +1,17 @@
- Status Accounting Report |
-| Version | 0.3 |
+# Configuration Status Accounting (CSA) Report
+
+## KaHood Tracker System
+
+| Attribute | Details |
+|---|---|
+| Document | Configuration Status Accounting Report |
+| Version | 0.4 |
 | Prepared By | Nur Izatul Wadiah Binti Tamin |
 | Role | Configuration Manager (CM) |
 | Date | 19 December 2026 |
 | Target Release | v1.1.0 |
-| Configuration Snapshot | 42d8e9a |
-| Status | Reconciled - Pending PM Release Approval |
+| Configuration Snapshot | 13af5c0 (PR #40) |
+| Status | PM approved for restricted release - Promotion pending |
 
 ## 1. Introduction
 
@@ -22,7 +28,7 @@ This report covers all four Change Requests, including their evaluation, approva
 | Requirement Baseline | v1.0.0-req | 49a0571 | Tagged |
 | Design Baseline | v1.0.0-des | 3ff7bb3 | Tagged |
 | Product Baseline | v1.0.0-prod | 76b0739 | Tagged |
-| Updated Product Release | v1.1.0 | - | Pending Release Approval |
+| Updated Product Release | v1.1.0 | - | PM approved; promotion pending |
 
 The Requirement Baseline contains SRS v0.3, while the Design Baseline contains SDD v0.1.
 
@@ -212,7 +218,7 @@ Deferred change requests must remain in the change log and must not be deleted. 
 
 The GitHub issue records, CSA Board and this lifecycle table provide structured change tracking.
 
-Final release approval for v1.1.0 remains pending PM authorization.
+Final release approval was granted on 19 December 2026 through Issue #41; promotion remains pending.
 
 ## 5. Impact Analysis Summary
 
@@ -453,7 +459,7 @@ The developer login failure at `public/dev/login_act.php` was also present in th
 
 TC-NFR-001 passed within the sampled access-control verification scope. This does not establish full system security compliance.
 
-The cashier correction has been verified and the CR closed.The pre-existing developer login failure remains unresolved.
+The cashier correction has been verified and the CR closed. The pre-existing developer login failure remains unresolved.
 
 ### 7.8 Evidence
 
@@ -742,9 +748,9 @@ Reference: [Original Product Baseline Test Results](../qa/Test_Results_v1.0.0.md
 | Confidentiality and access control | Full verification remains outside the targeted regression scope |
 | Design document approval | Working SDD v0.4 remains draft |
 | Final integrated regression | Completed - 20 Passed, 2 Failed, 0 Blocked |
-| Outstanding defect disposition | Pending PM decision |
+| Outstanding defect disposition | Accepted with release restrictions by PM, 19 December 2026 |
 
-The two pre-existing baseline failures remain documented and require PM disposition before final release approval.
+The two pre-existing baseline failures remain unresolved. The PM accepted their associated risks for the SCM academic demonstration on 19 December 2026, subject to the restrictions recorded in Section 10.6.
 
 CR closure does not indicate that all existing system defects have been resolved.
 
@@ -767,7 +773,7 @@ The regression evidence was integrated through PR #39, with merge commit 42d8e9a
 | Blocked | 0 |
 | Pass Rate | 90.9% |
 | Failed Test Cases | TC-012 and TC-DR-005 |
-| Release Approval | Pending PM approval |
+| Release Approval | Approved within documented limitations (Issue #41) |
 
 The integrated regression confirmed the implemented scope of CR-001, CR-002 and CR-004.
 
@@ -788,6 +794,35 @@ The results represent targeted integrated regression coverage and do not establi
 - [Candidate CI Run](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50432271597)
 - [Regression PR CI Run](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50435869007)
 - [Integrated QA Evidence](../../evidence/qa/0341589f/)
+
+### 10.6 PM Decision - Acceptance of Known Limitations
+
+| Decision Record | Details |
+|---|---|
+| Authorized by | Nurain Mohamad Faizal |
+| Role | Project Manager |
+| Date | 19 December 2026 |
+| Decision | Known limitations accepted with release restrictions |
+| Scope | SCM academic demonstration of KaHood Tracker v1.1.0 |
+| TC-012 | Failed - unresolved; corrective implementation deferred |
+| TC-DR-005 | Failed - unresolved; corrective implementation deferred |
+| Future corrective release | To be determined |
+| Final release promotion | Approved through Issue #41; execution pending |
+
+The Project Manager accepts the risks associated with the two pre-existing defects for the academic demonstration only.
+
+- Original failed test results shall remain unchanged (20 Passed, 2 Failed, 0 Blocked).
+- Permanent deletion of populated stores shall be avoided during demonstrations.
+- Destructive testing shall use an isolated, disposable database.
+- The Configuration Manager shall record this decision in the CSA Report and Release Notes.
+- The QA Lead shall retain the corresponding regression evidence.
+- This decision does not classify either defect as resolved or authorize unrestricted production deployment.
+
+The PM decision is recorded here from the authorization supplied on 19 December 2026. The original GitHub comment permalink should be retained with the release approval evidence.
+
+### 10.7 PM Final Release Approval
+
+On 19 December 2026, Nurain Mohamad Faizal (Project Manager) issued the decision **APPROVED FOR RELEASE** within the defined project scope and documented limitations. The Configuration Manager is authorized to establish the final release tag, publish the release and update configuration records. Subsequent modifications must follow the established configuration change control process. Final promotion, required CI verification, tagging and publication remain to be completed. Evidence: [Final Release Approval - Issue #41](https://github.com/KaHood-SCM/KaHood-SCM/issues/41).
 
 ## 11. Pipeline Automation and Configuration Verification
 
@@ -862,14 +897,14 @@ The configuration audit identified several differences between the original desi
 | Missing class, activity and sequence assets | Recovered related design files | Integrated; render verification pending |
 | Cashier authentication design required updating | Updated through PR #34 and PR #35 | Integrated |
 | CI Register required CR reconciliation | Updated CI Register v0.9 | Reconciled |
-| CSA required updated CR statistics | Updated CSA Report v0.3 | Reconciled |
+| CSA required updated CR statistics and defect disposition | Updated CSA Report v0.4 | Reconciled; PM risk acceptance recorded |
 | RTM required updated verification evidence | Reconcile RTM with final integrated regression | Included in final CM documentation update |
 | CR-001 decision record required reconciliation | Recorded conditional approval and PM authorization | Reconciled |
 | Controlled Library protection | Verify develop branch protection settings | Pending confirmation |
 | Formal CR closure | Reconcile GitHub issues and CSA Board | Closed |
 | Final integrated regression | Completed through PR #39 | 20 Passed, 2 Failed, 0 Blocked |
-| Outstanding baseline defects | Documented TC-012 and TC-DR-005 | Pending PM disposition |
-| Final release approval | Submit reconciled configuration records for PM review | Pending |
+| Outstanding baseline defects | Documented TC-012 and TC-DR-005 | Risks accepted for academic demonstration; corrective implementation deferred |
+| Final release approval | PM authorization through Issue #41 | Approved with restrictions |
 
 The original baseline tags are preserved. Recovered design assets belong to the working configuration and must not be represented as part of the original design baseline.
 
@@ -890,7 +925,7 @@ Reference: [Configuration Audit](../scm/CR-001-configuration-audit.md).
 
 The planned release scope includes the three approved and implemented changes.
 
-The final release remains subject to verification and PM authorization.
+The final release is PM-approved within documented limitations; final promotion verification remains pending.
 
 ### 13.2 Release Readiness
 
@@ -909,23 +944,23 @@ The final release remains subject to verification and PM authorization.
 | CR-004 Performance Target | Proposed target achieved |
 | Design Reconciliation | Integrated |
 | CI Register v0.9 | Reconciled |
-| CSA Report v0.3 | Reconciled |
+| CSA Report v0.4 | Updated with PM acceptance of known limitations |
 | Requirements Traceability Update | Included in final CM documentation update |
 | CR Decision Reconciliation | Recorded |
 | Formal CR Closure | Closed |
-| Outstanding Defect Disposition | Pending PM decision |
+| Outstanding Defect Disposition | Accepted with release restrictions (19 December 2026) |
 | Final Integrated Regression | Completed - 20 Passed, 2 Failed, 0 Blocked |
 | Candidate Pipeline Verification | Passed |
 | Final Promotion Pipeline Verification | Pending |
 | Release Notes v1.1.0 | Included in final CM documentation update |
-| Final Release Approval | Pending PM approval |
+| Final Release Approval | Approved on 19 December 2026 (Issue #41) |
 | Release Tag v1.1.0 | Pending |
 
-Release v1.1.0 remains subject to PM authorization and final promotion verification.
+Release v1.1.0 is PM-approved within documented limitations; final promotion verification remains pending.
 
-The final release commit, Git tag, release date, outstanding defect disposition and approval evidence shall be recorded in the final release pull request and GitHub Release.
+The final release commit, Git tag, release date, accepted defect disposition and approval evidence shall be recorded in the final release pull request and GitHub Release.
 
-This CSA report represents the configuration status submitted for final release approval.
+This CSA report records the approved release candidate before final promotion.
 ## 14. Conclusion
 
 The original requirement, design and product baselines have been established and retained without modification.
@@ -936,11 +971,11 @@ The current configuration contains 19 configuration items, consisting of seven u
 
 Final integrated regression recorded 20 passed, 2 failed and 0 blocked across 22 targeted test cases.
 
-The two pre-existing baseline failures, TC-012 and TC-DR-005, remain documented for PM disposition.
+The two pre-existing baseline failures, TC-012 and TC-DR-005, remain failed and unresolved. Their risks have been accepted by the PM for the academic demonstration only, with corrective implementation deferred to a future release.
 
 The configuration records have been reconciled for the planned v1.1.0 release.
 
-Final release approval and promotion to the Static Library remain subject to PM authorization.
+Final release approval has been granted; promotion to the Static Library and final CI verification remain pending.
 
 ## 15. Revision History
 
@@ -949,6 +984,7 @@ Final release approval and promotion to the Static Library remain subject to PM 
 | 0.1 | 18 December 2026 | CM | Initial CSA Report covering all four CRs, CCB decisions, baseline status and CR-001 verification |
 | 0.2 | 19 December 2026 | CM | Updated all CI records, CR-002 and CR-004 implementation and QA results, CR statistics, pipeline evidence, configuration audit and release readiness |
 | 0.3 | 19 December 2026 | CM | Reconciled CI Register v0.9, CR closure records, final integrated regression results, pipeline evidence, known issues and release readiness. |
+| 0.4 | 19 December 2026 | CM | Recorded PM acceptance of known limitations, deferred corrective implementation and academic demonstration restrictions; preserved failed test results and recorded final release approval through Issue #41. |
 
 ## 16. References
 
@@ -975,3 +1011,4 @@ Final release approval and promotion to the Static Library remain subject to PM 
 - [Final Regression PR #39](https://github.com/KaHood-SCM/KaHood-SCM/pull/39)
 - [Final Integrated Regression Evidence](../../evidence/qa/0341589f/)
 - [Release Notes v1.1.0](../RELEASE_NOTES_v1.1.0.md)
+- [Final Release Approval - Issue #41](https://github.com/KaHood-SCM/KaHood-SCM/issues/41)
