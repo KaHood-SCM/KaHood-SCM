@@ -1,19 +1,11 @@
-
-# Configuration Status Accounting (CSA) Report
-
-## KaHood Tracker System
-
-| Document Information | Details |
-|---|---|
-| Project | KaHood-SCM |
-| Document | Configuration Status Accounting Report |
-| Version | 0.2 |
+ Status Accounting Report |
+| Version | 0.3 |
 | Prepared By | Nur Izatul Wadiah Binti Tamin |
 | Role | Configuration Manager (CM) |
-| Date | 18 December 2026 |
+| Date | 19 December 2026 |
 | Target Release | v1.1.0 |
-| Configuration Snapshot | a892ed0 |
-| Status | Updated - Pending Final Review and Release Approval |
+| Configuration Snapshot | 42d8e9a |
+| Status | Reconciled - Pending PM Release Approval |
 
 ## 1. Introduction
 
@@ -56,7 +48,7 @@ The difference between the product merge time and tag creation time is recorded 
 
 ## 3. Configuration Item Status
 
-The current configuration accounting snapshot contains 19 configuration items based on CI Register v0.7.
+The current configuration accounting snapshot contains 19 configuration items based on CI Register v0.9.
 
 ### 3.1 CI Status Summary
 
@@ -90,8 +82,8 @@ These counts represent the current configuration status before formal approval o
 | KH-CFG-003 | PHP Dependencies | N/A | 1.0 | CR-001 | New | 4ea19bb |
 | KH-DOC-001 | SCM Documents and Templates | 1.0 | 1.0 | None | Baselined | See CI Register Section 6 |
 | KH-TST-001 | Test Plan and Test Cases | 0.2 | Test Cases 0.3 and updated scripts | CR-001, CR-002, CR-004 | Changed | 6b57d36 |
-| KH-TST-002 | Test Results | 0.2 | Updated QA results | CR-001, CR-002, CR-004 | Changed | 24bf2c3 |
-| KH-TST-003 | Regression Log | 0.2 | Updated regression records | CR-001, CR-002, CR-004 | Changed | 24bf2c3 |
+| KH-TST-002 | Test Results | 0.2 | 0.3 - Integrated regression: 20 Passed, 2 Failed, 0 Blocked | CR-001, CR-002, CR-004 | Changed | 03f372d |
+| KH-TST-003 | Regression Log | 0.2 | 0.3 - Integrated regression records (log v0.6) | CR-001, CR-002, CR-004 | Changed | 03f372d |
 
 The original baseline versions are preserved. Versions assigned by the Configuration Manager are separate from the Git release version.
 
@@ -136,12 +128,18 @@ CR-003 has no implemented requirement, design, code or test changes because it w
 
 | CR ID | GitHub Issue | Description | CCB Decision | Current Status |
 |---|---|---|---|---|
-| CR-001 | #23 | PDF Order Report Export | Approved | Implemented and QA verified |
-| CR-002 | #24 | Cashier Authentication Fix | Approved with Conditions | Implemented; cashier fix verified |
-| CR-003 | #25 | Online Payment Gateway | Deferred | Excluded from v1.1.0 |
-| CR-004 | #26 | Order Tracking Query Optimization | Approved with Conditions | Implemented; controlled QA passed |
+| CR-001 | #23 | PDF Order Report Export | Approved with Conditions | Implemented, Verified and Closed |
+| CR-002 | #24 | Cashier Authentication Fix | Approved with Conditions | Implemented, Verified and Closed |
+| CR-003 | #25 | Online Payment Gateway | Deferred | Closed without implementation |
+| CR-004 | #26 | Order Tracking Query Optimization | Approved with Conditions | Implemented, Verified and Closed |
 
-Formal closure of the approved changes remains pending confirmation.
+All four Change Request issues have been formally closed.
+
+The three approved changes have been implemented and verified within their respective QA scopes.
+
+CR-003 remains deferred and excluded from v1.1.0 despite the closure of its GitHub issue.
+
+Change Request closure does not constitute final release approval.
 
 ### 4.1 Assignment CR Mapping
 
@@ -153,8 +151,6 @@ Formal closure of the approved changes remains pending confirmation.
 | CR-004 | #26 | Part B CR-003 - Performance Issue |
 
 The tracker CR numbering is retained throughout the configuration records to avoid confusion with GitHub issue references.
-
-
 ### 4.2 CCB Voting Summary
 
 | CCB Member | Role | CR-001 | CR-002 | CR-003 | CR-004 |
@@ -172,6 +168,7 @@ CR-002 and CR-004 decisions are recorded as conditional approvals based on membe
 
 CR-003 was formally deferred by the Project Manager following unanimous deferral votes.
 
+All four Change Request issues have been closed while retaining their original CCB decisions and change history.
 
 ### 4.3 Change Request Summary Statistics
 
@@ -185,11 +182,16 @@ CR-003 was formally deferred by the Project Manager following unanimous deferral
 | Confirmed Implemented | 3 |
 | Controlled QA Executed | 3 |
 | Approved CRs Awaiting Implementation Evidence | 0 |
-| Formal Closure Confirmed | Pending verification |
+| Approved CRs Closed | 3 |
+| Deferred CRs Closed without Implementation | 1 |
+| Total Closed CRs | 4 |
+| Open CRs | 0 |
 
 The implementation completion rate for approved CRs is 3 out of 3 (100%).
 
 The controlled QA execution rate for approved CRs is 3 out of 3 (100%).
+
+The Change Request closure rate is 4 out of 4 (100%).
 
 These figures do not represent a 100% test pass rate or formal release approval.
 
@@ -197,14 +199,20 @@ These figures do not represent a 100% test pass rate or formal release approval.
 
 | CR ID | Submitted | Evaluated | Decided | Implemented | Verified | Closed |
 |---|---|---|---|---|---|---|
-| CR-001 | Yes | Yes | Approved | Yes | 8 cases passed | Pending confirmation |
-| CR-002 | Yes | Yes | Approved with Conditions | Yes | Cashier fix verified; one pre-existing failure | Pending confirmation |
-| CR-003 | Yes | Yes | Deferred | N/A | N/A | Deferral retained |
-| CR-004 | Yes | Yes | Approved with Conditions | Yes | 4 cases passed | Pending confirmation |
+| CR-001 | Yes | Yes | Approved with Conditions | Yes | 8 cases passed | Yes |
+| CR-002 | Yes | Yes | Approved with Conditions | Yes | Cashier fix verified; one pre-existing failure | Yes |
+| CR-003 | Yes | Yes | Deferred | N/A | N/A | Yes - Deferred |
+| CR-004 | Yes | Yes | Approved with Conditions | Yes | 4 cases passed | Yes |
 
-Deferred change requests must remain in the change log and must not be deleted.
+CR-001, CR-002 and CR-004 were closed following implementation and verification.
 
-The GitHub issue records and this lifecycle table provide structured change tracking.
+CR-003 was closed without implementation following the CCB deferral decision.
+
+Deferred change requests must remain in the change log and must not be deleted. Any future reconsideration requires a new evaluation and CCB approval.
+
+The GitHub issue records, CSA Board and this lifecycle table provide structured change tracking.
+
+Final release approval for v1.1.0 remains pending PM authorization.
 
 ## 5. Impact Analysis Summary
 
@@ -256,7 +264,7 @@ The feature uses Dompdf 3.1.6 and preserves store-level access control without r
 | Item | Details |
 |---|---|
 | GitHub Issue | #23 |
-| CCB Decision | Approved |
+| CCB Decision | Approved with Conditions |
 | Decision Date | 18 December 2026 |
 | Requirement | FR-027 |
 | Design Reference | SDD Section 4.4 |
@@ -274,7 +282,7 @@ The feature uses Dompdf 3.1.6 and preserves store-level access control without r
 | Target Release | v1.1.0 |
 | Implementation Status | Completed |
 | QA Status | Passed within tested scope |
-| Closure Status | Pending PM confirmation |
+| Closure Status | Closed |
 
 ### 6.4 Approval Conditions
 
@@ -313,7 +321,7 @@ The recovered diagrams are recorded as changes to existing design configuration 
 
 The ERD and database schema remain unchanged.
 
-Final design acceptance, decision reconciliation and PM closure remain subject to confirmation.
+Design reconciliation has been integrated. Final design acceptance remains subject to review.
 
 ### 6.7 Evidence
 
@@ -385,7 +393,7 @@ The password rejection scenario was reproduced on an isolated simulation branch.
 | Target Release | v1.1.0 |
 | Implementation Status | Completed |
 | QA Status | Cashier fix verified; one pre-existing failure |
-| Closure Status | Pending formal confirmation |
+| Closure Status | Closed |
 
 ### 7.4 Approval Conditions
 
@@ -445,7 +453,7 @@ The developer login failure at `public/dev/login_act.php` was also present in th
 
 TC-NFR-001 passed within the sampled access-control verification scope. This does not establish full system security compliance.
 
-Formal QA acceptance and CR closure remain subject to confirmation.
+The cashier correction has been verified and the CR closed.The pre-existing developer login failure remains unresolved.
 
 ### 7.8 Evidence
 
@@ -506,7 +514,7 @@ These items are potentially affected only. No CI modifications were introduced f
 | CI Modification | None |
 | Release v1.1.0 | Excluded |
 | Future Release | Potentially v2.0.0, subject to approval |
-| Status | Deferred |
+| Status | Deferred - Closed without implementation |
 
 ### 8.4 Deferral Justification
 
@@ -585,7 +593,7 @@ The implementation focuses on the storeID and orderID lookup in `public/tracking
 | Implementation Status | Completed |
 | QA Status | Passed within tested scope |
 | Target Release | v1.1.0 |
-| Closure Status | Pending PM confirmation |
+| Closure Status | Closed |
 
 The final approval route must be retained in the decision record. Fast-track approval is not assumed solely because the implementation is localized.
 
@@ -661,7 +669,7 @@ Cancellation and feedback tests modified only the intended order item.
 
 Both GitHub Actions CI jobs passed. PHP syntax verification passed all 78 files within the tested scope.
 
-Formal PM acceptance and CR closure remain subject to confirmation.
+Performance verification has been completed and the CR closed.
 
 ### 9.8 Evidence
 
@@ -687,10 +695,10 @@ Formal PM acceptance and CR closure remain subject to confirmation.
 
 | CR ID | CCB Decision | Implementation | QA Verification | Closure |
 |---|---|---|---|---|
-| CR-001 | Approved | Completed | 8 Passed | Pending PM confirmation |
-| CR-002 | Approved with Conditions | Completed | 5 Passed, 1 Pre-existing Failure | Pending formal confirmation |
-| CR-003 | Deferred | Not Applicable | Not Applicable | Deferral retained |
-| CR-004 | Approved with Conditions | Completed | 4 Passed | Pending PM confirmation |
+| CR-001 | Approved with Conditions | Completed | 8 Passed | Closed |
+| CR-002 | Approved with Conditions | Completed | 5 Passed, 1 Pre-existing Failure | Closed |
+| CR-003 | Deferred | Not Applicable | Not Applicable | Closed without implementation |
+| CR-004 | Approved with Conditions | Completed | 4 Passed | Closed |
 
 ### 10.2 Controlled QA Statistics
 
@@ -728,16 +736,58 @@ Reference: [Original Product Baseline Test Results](../qa/Test_Results_v1.0.0.md
 | Issue | Current Disposition |
 |---|---|
 | Cashier authentication error | Corrected and verified within CR-002 scope |
-| Developer login error (TC-012) | Pre-existing failure remains unresolved |
-| Database deletion integrity | Previously recorded baseline failure; final verification required |
-| Browser compatibility | Full verification remains pending |
-| Confidentiality and access control | Full verification remains pending |
+| Developer login error (TC-012) | Pre-existing failure; unresolved |
+| Database deletion integrity (TC-DR-005) | Pre-existing failure; unresolved |
+| Browser compatibility | Full verification remains outside the targeted regression scope |
+| Confidentiality and access control | Full verification remains outside the targeted regression scope |
 | Design document approval | Working SDD v0.4 remains draft |
-| Final integrated regression | Pending |
+| Final integrated regression | Completed - 20 Passed, 2 Failed, 0 Blocked |
+| Outstanding defect disposition | Pending PM decision |
 
-The developer login failure must remain visible in the release documentation and must not be treated as resolved by the cashier authentication correction.
+The two pre-existing baseline failures remain documented and require PM disposition before final release approval.
 
-Existing unresolved defects require documented review and disposition before release approval.
+CR closure does not indicate that all existing system defects have been resolved.
+
+### 10.5 Final Integrated Regression Testing
+
+Final integrated regression testing was conducted on 19 December 2026 against develop revision 0341589.
+
+The regression evidence was integrated through PR #39, with merge commit 42d8e9a.
+
+| Verification Item | Details |
+|---|---|
+| Target Release | v1.1.0 |
+| Tested Revision | 0341589 |
+| QA Evidence Commit | 03f372d |
+| QA Integration PR | #39 |
+| QA Integration Merge | 42d8e9a |
+| Total Targeted Test Cases | 22 |
+| Passed | 20 |
+| Failed | 2 |
+| Blocked | 0 |
+| Pass Rate | 90.9% |
+| Failed Test Cases | TC-012 and TC-DR-005 |
+| Release Approval | Pending PM approval |
+
+The integrated regression confirmed the implemented scope of CR-001, CR-002 and CR-004.
+
+CR-003 remains deferred and was excluded from implementation and regression testing.
+
+Both failed test cases are pre-existing baseline issues.
+
+- TC-012: Developer login handler produces an uncaught error.
+- TC-DR-005: Store deletion leaves related food and order records.
+
+The results represent targeted integrated regression coverage and do not establish complete system verification.
+
+#### Regression Evidence
+
+- [Final Integrated Regression Report](../qa/Regression_v1.1.0.md)
+- [Regression Log](../qa/Regression_Log.md)
+- [Final Regression PR #39](https://github.com/KaHood-SCM/KaHood-SCM/pull/39)
+- [Candidate CI Run](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50432271597)
+- [Regression PR CI Run](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50435869007)
+- [Integrated QA Evidence](../../evidence/qa/0341589f/)
 
 ## 11. Pipeline Automation and Configuration Verification
 
@@ -764,7 +814,8 @@ The workflow was updated during CR-001 and CR-002 to support the relevant verifi
 | CR-002 Implementation | 79de951 | Both CI jobs passed | [Run 50314063395](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50314063395) |
 | CR-002 QA Integration | 9d01c35 | CI passed | [Run 50317264506](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50317264506) |
 | CR-004 Implementation | d277e08 | Both CI jobs passed | [Run 50339747561](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50339747561) |
-| Final Release Candidate | Pending | Pending | To be recorded |
+| Final Integrated Regression Candidate | 0341589 | Both CI jobs passed | [Run 50432271597](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50432271597) |
+| Final Release Promotion | Pending | Pending | To be recorded in the final release PR |
 
 The pipeline execution records provide automated verification evidence for the implemented changes.
 
@@ -806,17 +857,19 @@ The configuration audit identified several differences between the original desi
 
 | Audit Finding | Corrective Action | Current Status |
 |---|---|---|
-| Missing component and deployment diagrams | Recovered through PR #35 | Integrated; review pending |
-| Use case diagram omitted PDF export | Updated use case diagram | Integrated; review pending |
+| Missing component and deployment diagrams | Recovered through PR #35 | Integrated; final review pending |
+| Use case diagram omitted PDF export | Updated use case diagram | Integrated |
 | Missing class, activity and sequence assets | Recovered related design files | Integrated; render verification pending |
 | Cashier authentication design required updating | Updated through PR #34 and PR #35 | Integrated |
-| CI Register required CR reconciliation | Prepared CI Register v0.7 | Pending review |
-| CSA required updated CR statistics | Prepared CSA Report v0.2 | Pending review |
-| RTM required CR-002 and CR-004 evidence | Update working RTM | Pending completion |
-| CR-001 decision record required reconciliation | Record dated decision and authoritative references | Pending completion |
+| CI Register required CR reconciliation | Updated CI Register v0.9 | Reconciled |
+| CSA required updated CR statistics | Updated CSA Report v0.3 | Reconciled |
+| RTM required updated verification evidence | Reconcile RTM with final integrated regression | Included in final CM documentation update |
+| CR-001 decision record required reconciliation | Recorded conditional approval and PM authorization | Reconciled |
 | Controlled Library protection | Verify develop branch protection settings | Pending confirmation |
-| Formal CR closure | Obtain and record PM confirmation | Pending |
-| Final release approval | Complete final verification and release review | Pending |
+| Formal CR closure | Reconcile GitHub issues and CSA Board | Closed |
+| Final integrated regression | Completed through PR #39 | 20 Passed, 2 Failed, 0 Blocked |
+| Outstanding baseline defects | Documented TC-012 and TC-DR-005 | Pending PM disposition |
+| Final release approval | Submit reconciled configuration records for PM review | Pending |
 
 The original baseline tags are preserved. Recovered design assets belong to the working configuration and must not be represented as part of the original design baseline.
 
@@ -849,45 +902,45 @@ The final release remains subject to verification and PM authorization.
 | CR-001 Implementation | Completed |
 | CR-001 Controlled QA | Completed |
 | CR-002 Implementation | Completed |
-| CR-002 Controlled QA | Executed; pre-existing failure recorded |
-| CR-003 Deferral Decision | Recorded |
+| CR-002 Controlled QA | Completed; pre-existing failure recorded |
+| CR-003 Deferral Decision | Recorded; closed without implementation |
 | CR-004 Implementation | Completed |
 | CR-004 Controlled QA | Completed |
 | CR-004 Performance Target | Proposed target achieved |
-| Design Reconciliation | Integrated; review pending |
-| CI Register v0.7 | Updated; pending review |
-| CSA Report v0.2 | Updated; pending review |
-| Requirements Traceability Update | In Progress |
-| CR Decision Reconciliation | Pending |
-| Formal CR Closure | Pending confirmation |
-| Outstanding Defect Disposition | Pending |
-| Final Regression Testing | Pending |
-| Final Pipeline Verification | Pending |
-| Release Notes v1.1.0 | Pending |
-| Final Release Approval | Pending |
+| Design Reconciliation | Integrated |
+| CI Register v0.9 | Reconciled |
+| CSA Report v0.3 | Reconciled |
+| Requirements Traceability Update | Included in final CM documentation update |
+| CR Decision Reconciliation | Recorded |
+| Formal CR Closure | Closed |
+| Outstanding Defect Disposition | Pending PM decision |
+| Final Integrated Regression | Completed - 20 Passed, 2 Failed, 0 Blocked |
+| Candidate Pipeline Verification | Passed |
+| Final Promotion Pipeline Verification | Pending |
+| Release Notes v1.1.0 | Included in final CM documentation update |
+| Final Release Approval | Pending PM approval |
 | Release Tag v1.1.0 | Pending |
 
-Release v1.1.0 shall be established after the approved release scope has been implemented, verified and authorized.
+Release v1.1.0 remains subject to PM authorization and final promotion verification.
 
-The final release commit, Git tag, release date and approval records shall be added after the release is established.
+The final release commit, Git tag, release date, outstanding defect disposition and approval evidence shall be recorded in the final release pull request and GitHub Release.
 
+This CSA report represents the configuration status submitted for final release approval.
 ## 14. Conclusion
 
-The original requirement, design and product baseline tags have been established and retained.
+The original requirement, design and product baselines have been established and retained without modification.
 
-All three approved Change Requests have been implemented and integrated into the Controlled Library.
+CR-001, CR-002 and CR-004 have been implemented, verified and closed. CR-003 remains deferred and was closed without implementation.
 
-CR-001 introduced selected order PDF export and recorded eight successful QA cases.
+The current configuration contains 19 configuration items, consisting of seven unchanged baseline items, eleven changed items and one new item.
 
-CR-002 corrected cashier authentication and recorded five successful QA cases with one pre-existing developer login failure.
+Final integrated regression recorded 20 passed, 2 failed and 0 blocked across 22 targeted test cases.
 
-CR-003 was formally deferred due to its high cost, complexity, security risks and schedule constraints.
+The two pre-existing baseline failures, TC-012 and TC-DR-005, remain documented for PM disposition.
 
-CR-004 optimized order tracking and achieved a 25.5% reduction in median response time for the tested 10,000-order dataset.
+The configuration records have been reconciled for the planned v1.1.0 release.
 
-The current CI Register contains 19 configuration items, consisting of seven unchanged baseline items, eleven changed items and one new item.
-
-The Configuration Manager shall maintain the CI Register, Requirements Traceability Matrix, change records and CSA Report until final verification and release approval are completed.
+Final release approval and promotion to the Static Library remain subject to PM authorization.
 
 ## 15. Revision History
 
@@ -895,6 +948,7 @@ The Configuration Manager shall maintain the CI Register, Requirements Traceabil
 |---|---|---|---|
 | 0.1 | 18 December 2026 | CM | Initial CSA Report covering all four CRs, CCB decisions, baseline status and CR-001 verification |
 | 0.2 | 19 December 2026 | CM | Updated all CI records, CR-002 and CR-004 implementation and QA results, CR statistics, pipeline evidence, configuration audit and release readiness |
+| 0.3 | 19 December 2026 | CM | Reconciled CI Register v0.9, CR closure records, final integrated regression results, pipeline evidence, known issues and release readiness. |
 
 ## 16. References
 
@@ -917,3 +971,7 @@ The Configuration Manager shall maintain the CI Register, Requirements Traceabil
 - [GitHub Actions](https://github.com/KaHood-SCM/KaHood-SCM/actions)
 - [GitHub Repository](https://github.com/KaHood-SCM/KaHood-SCM)
 - DEQ3093 Software Configuration Management Group Assignment
+- [Final Integrated Regression Report](../qa/Regression_v1.1.0.md)
+- [Final Regression PR #39](https://github.com/KaHood-SCM/KaHood-SCM/pull/39)
+- [Final Integrated Regression Evidence](../../evidence/qa/0341589f/)
+- [Release Notes v1.1.0](../RELEASE_NOTES_v1.1.0.md)

@@ -7,13 +7,13 @@
 |---|---|
 | Project | KaHood-SCM |
 | Document | Requirements Traceability Matrix |
-| Version | 0.3 |
+| Version | 0.4 |
 | Prepared By | Nur Izatul Wadiah Binti Tamin |
 | Role | Configuration Manager (CM) |
-| Date | 18 December 2026 |
+| Date | 19 December 2026 |
 | Target Release | v1.1.0 |
-| Configuration Snapshot | a892ed0 |
-| Status | Updated - Pending Final Review |
+| Configuration Snapshot | 42d8e9a |
+| Status | Reconciled - Pending PM Release Approval |
 
 ## 1. Purpose
 
@@ -31,8 +31,8 @@ The matrix preserves original baseline verification results while recording subs
 | KH-DES-004 - SDD | 0.4 working revision (draft) |
 | KH-TST-001 - Test Cases | 0.3 and updated functional scripts |
 | KH-TST-002 - Baseline Test Results | 0.2 |
-| CI Register | 0.7 |
-| CSA Report | 0.2 |
+| CI Register | 0.9 |
+| CSA Report | 0.3 |
 | Requirement Baseline | v1.0.0-req (49a0571) |
 | Design Baseline | v1.0.0-des (3ff7bb3) |
 | Product Baseline | v1.0.0-prod (76b0739) |
@@ -40,7 +40,9 @@ The matrix preserves original baseline verification results while recording subs
 | CR-001 Tested SHA | fe66e61 |
 | CR-002 Tested SHA | 79de951 |
 | CR-004 Tested SHA | d277e08 |
-| Current Controlled Library Snapshot | a892ed0 |
+| Integrated Regression Tested SHA | 0341589 |
+| Integrated Regression Evidence Commit | 03f372d |
+| Current Controlled Library Snapshot | 42d8e9a |
 | Target Release | v1.1.0 |
 
 Baseline results are provisional observations from the tested candidate and do not constitute final QA acceptance of the tagged product.
@@ -51,39 +53,39 @@ The working SDD contains recovered design diagrams that were not included in the
 
 | Requirement ID | Requirement | Design Reference | Source CI | Test Case | Related CR | Baseline Result | Change Verification |
 |---|---|---|---|---|---|---|---|
-| FR-001 | Cashier login | SDD 4.1, 6, sequence 03d | KH-SRC-002 | TC-001 | CR-002 | Fail | Pass - CR-002 |
-| FR-002 | Cashier logout | SDD 4.1, 6 | KH-SRC-002 | TC-002 | CR-002 | Pass | Pass - CR-002 |
-| FR-003 | Customer menu | SDD 4.1 | KH-SRC-001 | TC-003 | - | Pass | - |
-| FR-004 | Order creation | SDD 4.1, 4.3 | KH-SRC-003 | TC-004 | CR-001 | Pass | Pass - CR-001 |
-| FR-005 | Order status update | SDD 4.1, 4.3 | KH-SRC-003 | TC-005 | CR-001 | Pass | Pass - CR-001 |
-| FR-006 | Customer order tracking | SDD 4.1, 4.3, 7 | KH-SRC-004 | TC-006 | CR-001, CR-004 | Pass | Pass - CR-001 and CR-004 |
-| FR-007 | Order cancellation | SDD 4.1, 4.3, 7 | KH-SRC-004 | TC-007 | CR-004 | Pass | Pass - CR-004 |
+| FR-001 | Cashier login | SDD 4.1, 6, sequence 03d | KH-SRC-002 | TC-001 | CR-002 | Fail | Pass - CR-002; Pass - Integrated regression (0341589) |
+| FR-002 | Cashier logout | SDD 4.1, 6 | KH-SRC-002 | TC-002 | CR-002 | Pass | Pass - CR-002; Pass - Integrated regression (0341589) |
+| FR-003 | Customer menu | SDD 4.1 | KH-SRC-001 | TC-003 | - | Pass | Pass - Integrated regression (0341589) |
+| FR-004 | Order creation | SDD 4.1, 4.3 | KH-SRC-003 | TC-004 | CR-001 | Pass | Pass - CR-001; Pass - Integrated regression (0341589) |
+| FR-005 | Order status update | SDD 4.1, 4.3 | KH-SRC-003 | TC-005 | CR-001 | Pass | Pass - CR-001; Pass - Integrated regression (0341589) |
+| FR-006 | Customer order tracking | SDD 4.1, 4.3, 7 | KH-SRC-004 | TC-006 | CR-001, CR-004 | Pass | Pass - CR-001 and CR-004; Pass - Integrated regression (0341589) |
+| FR-007 | Order cancellation | SDD 4.1, 4.3, 7 | KH-SRC-004 | TC-007 | CR-004 | Pass | Pass - CR-004; Pass - Integrated regression (0341589) |
 | FR-008 | Menu management | SDD 4.1 | KH-SRC-005 | TC-008 | - | Pass | - |
 | FR-009 | Category management | SDD 4.1, 5.4 | None | TC-009 (Retired) | - | Withdrawn | N/A |
 | FR-010 | Store administration | SDD 4.1 | KH-SRC-006 | TC-010 | - | Pass | - |
-| FR-011 | Invalid cashier login | SDD 4.1, 6, sequence 03d | KH-SRC-002 | TC-011 | CR-002 | Fail | Pass - CR-002 |
-| FR-012 | System administrator login | SDD 4.1, 6 | KH-SRC-006 | TC-012 | CR-002 (Regression) | Fail | Fail - Pre-existing |
+| FR-011 | Invalid cashier login | SDD 4.1, 6, sequence 03d | KH-SRC-002 | TC-011 | CR-002 | Fail | Pass - CR-002; Pass - Integrated regression (0341589) |
+| FR-012 | System administrator login | SDD 4.1, 6 | KH-SRC-006 | TC-012 | CR-002 (Regression) | Fail | Fail - Pre-existing; Fail - Pre-existing, confirmed in integrated regression (0341589) |
 | FR-013 | Add items to cart | SDD 4.1, 4.3 | KH-SRC-003 | TC-013 | - | Pass | - |
 | FR-014 | Update and remove cart items | SDD 4.1, 4.3 | KH-SRC-003 | TC-014 | - | Pass | - |
-| FR-015 | Order checkout | SDD 4.1, 4.3 | KH-SRC-003 | TC-015 | - | Pass | - |
-| FR-016 | View store-specific orders | SDD 4.1, 4.3 | KH-SRC-003 | TC-016 | CR-001 | Pass | Pass - CR-001 |
+| FR-015 | Order checkout | SDD 4.1, 4.3 | KH-SRC-003 | TC-015 | - | Pass | Pass - Integrated regression (0341589) |
+| FR-016 | View store-specific orders | SDD 4.1, 4.3 | KH-SRC-003 | TC-016 | CR-001 | Pass | Pass - CR-001; Pass - Integrated regression (0341589) |
 | FR-017 | Store profile management | SDD 4.1 | KH-SRC-005 | TC-017 | - | Pass | - |
 | FR-018 | Invalid order reference | SDD 4.1, 4.3, 7 | KH-SRC-004 | TC-018 | CR-004 (Related) | Pass | Missing-order checks passed; full TC-018 not separately reported |
-| FR-019 | System administrator logout | SDD 4.1, 6 | KH-SRC-006 | TC-019 | CR-002 (Regression) | Pass | Pass - CR-002 |
-| FR-020 | Order feedback and rating | SDD 4.1, 4.3, 7 | KH-SRC-004 | TC-020 | CR-004 | Partial | Pass - CR-004 |
+| FR-019 | System administrator logout | SDD 4.1, 6 | KH-SRC-006 | TC-019 | CR-002 (Regression) | Pass | Pass - CR-002; Pass - Integrated regression (0341589) |
+| FR-020 | Order feedback and rating | SDD 4.1, 4.3, 7 | KH-SRC-004 | TC-020 | CR-004 | Partial | Pass - CR-004; Pass - Integrated regression (0341589) |
 | FR-021 | Store search suggestions | SDD 4.1 - Store search | KH-SRC-001, KH-SRC-004| TC-021 | - | Partial | - |
-| FR-022 | Store-specific order numbering | SDD 4.1 - Order creation | KH-SRC-003 | TC-022 | - | Pass | - |
+| FR-022 | Store-specific order numbering | SDD 4.1 - Order creation | KH-SRC-003 | TC-022 | - | Pass | Pass - Integrated regression (0341589) |
 | FR-023 | Tracking totals, ETA and refresh | SDD 4.1, 7.1 | KH-SRC-004 | TC-023 | CR-004 (Related) | Partial | Output consistency checked; full TC-023 not separately reported |
 | FR-024 | Order tracking QR | SDD 3.3, 4.1 | KH-SRC-003, KH-SRC-004 | TC-024 | - | Partial | - |
 | FR-025 | Store opening hours and status | SDD 4.1 - Store profile | KH-SRC-005, KH-SRC-001 | TC-025 | - | Pass | - |
 | FR-026 | Store QR image upload | SDD 4.1, 6 | KH-SRC-005, KH-SRC-003 | TC-026 | - | Partial | - |
-| FR-027 | Selected order PDF export | SDD 2.3, 3, 4.4 (KH-DES-003, KH-DES-001, KH-DES-004) | KH-SRC-003, KH-CFG-003 | TC-027a to TC-027d | CR-001 | Not in baseline | Pass (4/4) - CR-001 |
+| FR-027 | Selected order PDF export | SDD 2.3, 3, 4.4 (KH-DES-003, KH-DES-001, KH-DES-004) | KH-SRC-003, KH-CFG-003 | TC-027a to TC-027d | CR-001 | Not in baseline | Pass (4/4) - CR-001; Pass - Integrated regression (0341589) |
 
 Related CR references include direct changes, regression testing and related impact.
 
 A CR reference does not necessarily indicate that the requirement itself has been modified.
 
-A dash (-) in the Change Verification column indicates that no additional CR-specific verification result has been recorded.
+The Change Verification column records separate CR-specific and integrated regression observations. A dash (-) indicates no additional recorded verification in these runs.
 
 Historical baseline results are retained without modification.
 
@@ -91,8 +93,8 @@ Historical baseline results are retained without modification.
 
 | Requirement ID | Requirement | Design Reference | Related CI | Test Case | Related CR | Baseline Result | Change Verification |
 |---|---|---|---|---|---|---|---|
-| NFR-001 | Security and access control | SDD 4.1, 6 | KH-SRC-002, KH-SRC-006, KH-SRC-003 | TC-NFR-001 | CR-002 | Partial | Pass - Sampled access-control scope |
-| NFR-002 | Performance | SDD 7 | KH-SRC-001, KH-SRC-004, KH-DB-001 | TC-NFR-002 | CR-004 | Pass | Pass - Tested scope; 25.5% latency reduction at 10,000 orders |
+| NFR-001 | Security and access control | SDD 4.1, 6 | KH-SRC-002, KH-SRC-006, KH-SRC-003 | TC-NFR-001 | CR-002 | Partial | Pass - Sampled access-control scope; Pass - Integrated regression, tested scope (0341589) |
+| NFR-002 | Performance | SDD 7 | KH-SRC-001, KH-SRC-004, KH-DB-001 | TC-NFR-002 | CR-004 | Pass | Pass - Tested scope; 25.5% latency reduction at 10,000 orders; Pass - Integrated regression, tested scope (0341589) |
 | NFR-003 | Usability and feedback | SDD 2.1, 4.1 (Related) | KH-SRC-001 to KH-SRC-006 | TC-NFR-003 | - | Partial | - |
 | NFR-004 | Browser compatibility | SDD 3.3, 3.4 (Related) | KH-SRC-001 to KH-SRC-006 | TC-NFR-004 | - | Pending | - |
 | NFR-005 | Maintainability | SDD 3, 4, 5 | KH-DES-001, KH-DB-001, KH-CFG-001 | TC-NFR-005 | - | Partial | - |
@@ -104,7 +106,7 @@ Historical baseline results are retained without modification.
 
 NFR-009 and NFR-010 remain deferred.
 
-The parameterized cashier credential lookup introduced by CR-002 does not establish full implementation of NFR-010 across the system.
+The cashier authentication correction under CR-002 does not establish full implementation of NFR-010 across the system.
 
 The sampled security verification under CR-002 does not establish full system security or confidentiality compliance.
 
@@ -116,9 +118,9 @@ The CR-004 benchmark represents local tested conditions and does not establish c
 |---|---|---|---|---|---|---|---|
 | DR-001 | Administrator and store records | SDD 5.2, 5.3 | KH-DB-001, KH-SRC-002, KH-SRC-006 | TC-DR-001 | - | Pass | - |
 | DR-002 | Menu item records | SDD 5.2, 5.3 | KH-DB-001, KH-SRC-005 | TC-DR-002 | - | Pass | - |
-| DR-003 | Orders and order items | SDD 5.2, 5.4 | KH-DB-001, KH-SRC-003 | TC-DR-003 | CR-004 (Related) | Pass | Selected-item behavior verified; full TC-DR-003 not separately reported |
+| DR-003 | Orders and order items | SDD 5.2, 5.4 | KH-DB-001, KH-SRC-003 | TC-DR-003 | CR-004 (Related) | Pass | Selected-item behavior verified; full TC-DR-003 not separately reported; Pass - Integrated regression (0341589) |
 | DR-004 | Store profile records | SDD 5.2 | KH-DB-001, KH-SRC-005 | TC-DR-004 | - | Pass | - |
-| DR-005 | Data consistency | SDD 5.3, 6.3 | KH-DB-001, KH-SRC-006 | TC-DR-005 | CR-004 (Potential impact reviewed) | Fail | Pre-existing orphan-record defect remains unresolved |
+| DR-005 | Data consistency | SDD 5.3, 6.3 | KH-DB-001, KH-SRC-006 | TC-DR-005 | CR-004 (Potential impact reviewed) | Fail | Pre-existing orphan-record defect remains unresolved; Fail - Pre-existing, confirmed in integrated regression (0341589) |
 | DR-006 | Authorized test data | SDD 6 (Related) | KH-DB-001, KH-TST-002 | TC-DR-006 | - | Partial | Final seed data clearance remains pending |
 
 CR-004 did not introduce database schema changes, additional indexes or database migrations.
@@ -146,10 +148,10 @@ The existing DR-005 orphan-record defect is outside the implemented CR-004 scope
 | KH-CFG-003 | PHP Dependencies | composer.json, composer.lock |
 | KH-DOC-001 | SCM Documents and Templates | docs/policies/change-control-policy.md, .github/ISSUE_TEMPLATE/change_request.yml, .github/pull_request_template.md |
 | KH-TST-001 | Test Plan and Test Cases | tests/Test_Cases.md, tests/functional/ |
-| KH-TST-002 | Test Results | docs/qa/Test_Results_v1.0.0.md, docs/qa/CR-001-controlled-qa.md, docs/qa/CR-002-controlled-qa.md, docs/qa/CR-004-controlled-qa.md, related developer checks, evidence/qa/ |
+| KH-TST-002 | Test Results | docs/qa/Test_Results_v1.0.0.md, docs/qa/CR-001-controlled-qa.md, docs/qa/CR-002-controlled-qa.md, docs/qa/CR-004-controlled-qa.md, docs/qa/Regression_v1.1.0.md, related developer checks, evidence/qa/ |
 | KH-TST-003 | Regression Log | docs/qa/Regression_Log.md |
 
-Source mappings are based on the SRS, SDD and CI Register v0.7.
+Source mappings are based on the SRS, SDD and CI Register v0.9.
 
 Related file groupings remain subject to CM and developer review.
 
@@ -159,7 +161,7 @@ Related file groupings remain subject to CM and developer review.
 
 | CR ID | Issue | Related Requirements | Decision | Implementation Reference | Verification Status |
 |---|---|---|---|---|---|
-| CR-001 | #23 | FR-027; regression FR-004, FR-005, FR-006, FR-016 | Approved | PR #29, commit 4ea19bb, merge fe66e61 | 8 Passed |
+| CR-001 | #23 | FR-027; regression FR-004, FR-005, FR-006, FR-016 | Approved with Conditions | PR #29, commit 4ea19bb, merge fe66e61 | 8 Passed |
 | CR-002 | #24 | FR-001, FR-011; regression FR-002, FR-012, FR-019, NFR-001 | Approved with Conditions | PR #32, commit 65faac9, merge 79de951 | 5 Passed, 1 Pre-existing Failure |
 | CR-003 | #25 | Proposed payment gateway enhancement | Deferred | Not Applicable | Not Applicable |
 | CR-004 | #26 | FR-006, FR-007, FR-020, NFR-002; related tracking and data integrity requirements | Approved with Conditions | PR #36, commit 273097d, merge d277e08 | 4 Passed; 25.5% latency reduction at 10,000 orders |
@@ -199,7 +201,7 @@ No new requirement ID or implementation reference is assigned for the deferred p
 | QA Integration Merge | f7ea074 |
 | Design Reconciliation PR | #35 |
 | QA Result | 8 Passed, 0 Failed, 0 Blocked |
-| Formal Closure | Pending confirmation |
+| Formal Closure | Closed |
 
 Evidence:
 
@@ -242,7 +244,7 @@ Evidence:
 | Authentication Design Commit | 6e44503 |
 | Functional Test Script | tests/functional/cashier_login.py |
 | QA Result | 5 Passed, 1 Pre-existing Failure, 0 Blocked |
-| Formal Closure | Pending confirmation |
+| Formal Closure | Closed |
 
 #### Verification Observations
 
@@ -283,6 +285,7 @@ Evidence:
 | Implementation Commit | Not Applicable |
 | QA Verification | Not Applicable |
 | Release v1.1.0 | Excluded |
+| Formal Closure | Closed without implementation |
 
 The proposed payment gateway enhancement remains in the change history.
 
@@ -328,7 +331,7 @@ Evidence:
 | Functional Test Script | tests/functional/tracking.py |
 | Database Schema Change | None |
 | QA Result | 4 Passed, 0 Failed, 0 Blocked |
-| Formal Closure | Pending confirmation |
+| Formal Closure | Closed |
 
 #### Performance Traceability
 
@@ -491,7 +494,7 @@ The 43 active test case identifiers cover 40 active functional, non-functional a
 
 Additional authentication and tracking scripts provide supporting automated verification evidence.
 
-Final integrated release verification remains pending.
+Targeted integrated regression is complete; full catalogue verification and final release approval remain outstanding.
 
 ### 9.7 Pipeline Verification
 
@@ -500,9 +503,34 @@ Final integrated release verification remains pending.
 | CR-001 | fe66e61 | Both CI jobs passed | [GitHub Actions](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50277216570) |
 | CR-002 | 79de951 | Both CI jobs passed | [GitHub Actions](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50314063395) |
 | CR-004 | d277e08 | Both CI jobs passed | [GitHub Actions](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50339747561) |
-| Final Release Candidate | Pending | Pending | To be recorded |
+| Integrated Regression Candidate | 0341589 | Both CI jobs passed | [GitHub Actions](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50432271597) |
+| Final Release Promotion | Pending | Pending | To be recorded |
 
 Passing automated pipeline checks does not replace complete functional verification or final release approval.
+
+### 9.8 Final Integrated Regression
+
+| Item | Reference / Result |
+|---|---|
+| Date | 19 December 2026 |
+| Tested develop revision | 0341589 |
+| QA evidence commit | 03f372d |
+| QA integration PR | #39 |
+| QA integration merge | 42d8e9a |
+| Passed | 20 |
+| Failed | 2 |
+| Blocked | 0 |
+| Total targeted cases | 22 |
+| Pass rate | 90.9% |
+| PM disposition and release approval | Pending |
+
+The targeted integrated regression passed TC-001, TC-002, TC-003, TC-004, TC-005, TC-006, TC-007, TC-011, TC-015, TC-016, TC-019, TC-020, TC-022, TC-027a through TC-027d, TC-NFR-001 (sampled scope), TC-NFR-002 (tested scope) and TC-DR-003.
+
+TC-012 and TC-DR-005 failed due to pre-existing baseline defects. Developer login produces an uncaught handler error; populated store deletion leaves related food and order records. Both require PM disposition before release.
+
+The 22 targeted cases are distinct from the 18 recorded outcomes of separate CR verification runs. Untested cases are not marked as passed. CR-003 remains deferred and closed without implementation.
+
+Evidence: [Integrated Regression Report](../qa/Regression_v1.1.0.md), [PR #39](https://github.com/KaHood-SCM/KaHood-SCM/pull/39), [QA evidence](../../evidence/qa/0341589f/), [PR CI](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50435869007).
 
 ## 10. Known Issues and Outstanding Verification
 
@@ -510,18 +538,18 @@ Passing automated pipeline checks does not replace complete functional verificat
 |---|---|---|
 | TC-001 | Cashier login handler error after redirect | Corrected; CR-002 verification passed |
 | TC-011 | Invalid cashier login handler error | Corrected; CR-002 verification passed |
-| TC-012 | System administrator login handler error | Open - Pre-existing failure |
-| TC-DR-005 | Orphan food and order records after populated store deletion | Open - Previously recorded baseline failure |
+| TC-012 | System administrator login handler error | Open - Pre-existing failure confirmed in integrated regression; PM disposition pending |
+| TC-DR-005 | Orphan food and order records after populated store deletion | Open - Pre-existing failure confirmed in integrated regression; PM disposition pending |
 | TC-NFR-004 | Browser compatibility verification | Pending |
 | TC-NFR-008 | Confidentiality verification | Pending |
 | TC-DR-006 | Final seed data clearance | Partial |
 | TC-018 | Complete invalid order reference verification | Related checks passed; full retest not separately reported |
 | TC-023 | Tracking totals, ETA and refresh | Related output checks passed; full retest not separately reported |
 | TC-NFR-006 | Complete data integrity verification | Selected-item checks passed; full retest not separately reported |
-| CR-001 | PDF export configuration audit | Design reconciliation integrated; final review and closure pending |
+| CR-001 | PDF export configuration audit | Design reconciliation integrated; CR closed; final design review pending |
 | CR-002 | Authentication simulation and correction | Implemented and verified within tested scope |
 | CR-004 | Performance profiling and optimization | Implemented; proposed benchmark target achieved |
-| v1.1.0 | Final integrated release verification | Pending |
+| v1.1.0 | Targeted integrated regression | Completed: 20 Passed, 2 Failed, 0 Blocked; PM approval pending |
 
 The original cashier login handler errors do not establish that valid credentials were rejected in the frozen Product Baseline.
 
@@ -581,6 +609,10 @@ The Configuration Manager shall:
 - [GitHub Repository](https://github.com/KaHood-SCM/KaHood-SCM)
 - DEQ3093 Software Configuration Management Group Assignment
 
+- [Final Integrated Regression Report](../qa/Regression_v1.1.0.md)
+- [Final Regression PR #39](https://github.com/KaHood-SCM/KaHood-SCM/pull/39)
+- [Integrated Regression Evidence](../../evidence/qa/0341589f/)
+
 ## 13. Revision History
 
 | Version | Date | Author | Description |
@@ -588,3 +620,4 @@ The Configuration Manager shall:
 | 0.1 | 18 December 2026 | CM | Initial consolidated traceability matrix covering 43 requirement IDs, baseline test results, CR decisions and CR-001 verification |
 | 0.2 | 18 December 2026 | Lead Developer / Architect | Proposed design references for the recovered views and SDD 0.4. Test status remains the CM snapshot from PR #31; see subsequent CR-002 evidence for reconciliation. |
 | 0.3 | 19 December 2026 | CM | Reconciled CR-002 and CR-004 implementation and verification evidence, updated design and CI references, recorded performance results, preserved historical baseline results and documented outstanding verification. |
+| 0.4 | 19 December 2026 | CM | Reconciled CI Register v0.9, CSA v0.3, CR closure and targeted integrated regression evidence; retained baseline results and pending PM disposition. |
