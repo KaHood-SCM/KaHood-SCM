@@ -71,7 +71,7 @@ The working SDD contains recovered design diagrams that were not included in the
 | FR-018 | Invalid order reference | SDD 4.1, 4.3, 7 | KH-SRC-004 | TC-018 | CR-004 (Related) | Pass | Missing-order checks passed; full TC-018 not separately reported |
 | FR-019 | System administrator logout | SDD 4.1, 6 | KH-SRC-006 | TC-019 | CR-002 (Regression) | Pass | Pass - CR-002 |
 | FR-020 | Order feedback and rating | SDD 4.1, 4.3, 7 | KH-SRC-004 | TC-020 | CR-004 | Partial | Pass - CR-004 |
-| FR-021 | Store search suggestions | SDD 4.1 - Store search | KH-SRC-001 | TC-021 | - | Partial | - |
+| FR-021 | Store search suggestions | SDD 4.1 - Store search | KH-SRC-001, KH-SRC-004| TC-021 | - | Partial | - |
 | FR-022 | Store-specific order numbering | SDD 4.1 - Order creation | KH-SRC-003 | TC-022 | - | Pass | - |
 | FR-023 | Tracking totals, ETA and refresh | SDD 4.1, 7.1 | KH-SRC-004 | TC-023 | CR-004 (Related) | Partial | Output consistency checked; full TC-023 not separately reported |
 | FR-024 | Order tracking QR | SDD 3.3, 4.1 | KH-SRC-003, KH-SRC-004 | TC-024 | - | Partial | - |
@@ -152,6 +152,8 @@ The existing DR-005 orphan-record defect is outside the implemented CR-004 scope
 Source mappings are based on the SRS, SDD and CI Register v0.7.
 
 Related file groupings remain subject to CM and developer review.
+
+**Shared endpoint traceability (FR-021):** Both `public/index.php` (KH-SRC-001) and `public/insert.php` (KH-SRC-004) call `public/insert_autofill.php` (KH-SRC-004). Therefore, FR-021 is mapped to both KH-SRC-001 and KH-SRC-004.
 
 ## 7. Change Request Traceability
 

@@ -90,7 +90,7 @@ The deliberately faulty revision must remain isolated. Only independently review
 
 | Test scenario | Expected result | Actual result |
 |---|---|---|
-| Frozen baseline, valid cashier credentials | Correct store dashboard accessible | Pass - Both accounts reached their dashboards despite post-redirect errors |
+| Frozen baseline, valid cashier credentials | Correct store dashboard accessible | Observed: both dashboards reached; login handler threw after redirect. |
 | Isolated simulated fault, same credentials | Dashboard inaccessible | Simulated failure reproduced on 2329f77 |
 | Corrected revision, valid credentials | Correct store dashboard accessible | Pass |
 | Invalid credentials | No authorized access | Pass |

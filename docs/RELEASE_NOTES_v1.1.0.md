@@ -85,7 +85,9 @@ The proposed performance target of at least 20% improvement for the large datase
 
 These measurements represent controlled local testing conditions and are not a guarantee of production performance.
 
-Detailed results are available in the [CR-004 Benchmark Report](scm/CR-004-benchmark.md).
+The performance figures in the table above are based on the [CR-004 Controlled QA Report](qa/CR-004-controlled-qa.md).
+
+The [CR-004 Developer Benchmark Report](scm/CR-004-benchmark.md) documents a separate comparison run, which recorded improvements of 21.6% and 25.1% for the 1,000-order and 10,000-order datasets respectively.
 
 ## 5. Configuration Item Status
 
