@@ -1,11 +1,10 @@
-﻿
-# KaHood Tracker v1.1.0 — Controlled Change Release
+﻿# KaHood Tracker v1.1.0 — Controlled Change Release
 
 **Proposed Tag:** `v1.1.0`
 **Previous Baseline:** `v1.0.0-prod` (`76b0739`)
 **Prepared Date:** 19 December 2026
 **Release Type:** Feature Enhancement, Defect Correction and Performance Improvement
-**Status:** Release Candidate — Pending Final Review and Approval
+**Status:** Release Candidate — Pending PM Release Approval
 **Prepared by:** Configuration Manager
 
 ## 1. Release Overview
@@ -14,18 +13,24 @@ KaHood Tracker v1.1.0 introduces approved changes following the establishment of
 
 This release includes a new PDF order report export feature, cashier authentication improvements and order tracking optimization.
 
-All implemented changes were managed through the Configuration Change Control Process, including impact analysis, CCB review, implementation, QA verification and configuration documentation updates.
+All implemented changes were managed through the Configuration Change Control Process, including impact analysis, CCB review, implementation, QA verification, configuration documentation updates and CR closure.
+
+Final integrated regression testing has been completed. Final release approval remains subject to Project Manager authorization.
 
 ## 2. Change Request Summary
 
 | CR ID | Change Description | Change Type | Decision | Release Status |
 |---|---|---|---|---|
-| CR-001 | PDF Order Report Export | New Feature | Approved with Conditions | Implemented and QA Verified |
-| CR-002 | Cashier Authentication Correction | Critical Defect | Approved with Conditions | Implemented and QA Verified within tested scope |
-| CR-003 | Online Payment Gateway | Major Enhancement | Deferred | Excluded from v1.1.0 |
-| CR-004 | Order Tracking Optimization | Performance Improvement | Approved with Conditions | Implemented and QA Verified |
+| CR-001 | PDF Order Report Export | New Feature | Approved with Conditions | Implemented, Verified and Closed |
+| CR-002 | Cashier Authentication Correction | Critical Defect | Approved with Conditions | Implemented, Verified and Closed |
+| CR-003 | Online Payment Gateway | Major Enhancement | Deferred | Closed without implementation; excluded from v1.1.0 |
+| CR-004 | Order Tracking Optimization | Performance Improvement | Approved with Conditions | Implemented, Verified and Closed |
 
-Formal closure of the implemented Change Requests remains subject to Project Manager confirmation.
+All four Change Request issues have been closed.
+
+CR-003 retains its deferred decision despite the closure of its GitHub issue.
+
+Change Request closure does not constitute final release approval.
 
 ## 3. New Features and Improvements
 
@@ -40,6 +45,7 @@ Formal closure of the implemented Change Requests remains subject to Project Man
 **Affected Requirement:** FR-027
 **Implementation PR:** #29
 **Controlled QA PR:** #30
+**CR Status:** Closed
 
 ### 3.2 CR-002 — Cashier Authentication Correction
 
@@ -56,6 +62,7 @@ The valid credential rejection scenario was reproduced in an isolated simulated 
 **Implementation PR:** #32
 **Controlled QA PR:** #33
 **Design Update PR:** #34
+**CR Status:** Closed
 
 ### 3.3 CR-004 — Order Tracking Optimization
 
@@ -68,6 +75,7 @@ The valid credential rejection scenario was reproduced in an isolated simulated 
 **Affected Requirements:** FR-006, FR-007, FR-020 and NFR-002
 **Implementation PR:** #36
 **Controlled QA PR:** #37
+**CR Status:** Closed
 
 ## 4. Performance Improvements
 
@@ -89,6 +97,8 @@ The performance figures in the table above are based on the [CR-004 Controlled Q
 
 The [CR-004 Developer Benchmark Report](scm/CR-004-benchmark.md) documents a separate comparison run, which recorded improvements of 21.6% and 25.1% for the 1,000-order and 10,000-order datasets respectively.
 
+The final integrated regression also verified tracking performance within its tested scope. Its measurements are separate from the original CR-004 comparative benchmark.
+
 ## 5. Configuration Item Status
 
 | CI Status | Total |
@@ -98,7 +108,7 @@ The [CR-004 Developer Benchmark Report](scm/CR-004-benchmark.md) documents a sep
 | New | 1 |
 | Total Configuration Items | 19 |
 
-The updated CI Register records configuration changes, version references, affected requirements and implementation evidence.
+CI Register v0.9 records configuration changes, version references, affected requirements and implementation evidence.
 
 The new configuration item introduced in this release is KH-CFG-003, covering the controlled PHP dependencies.
 
@@ -123,32 +133,85 @@ The results represent separate controlled QA executions for the approved Change 
 
 They include repeated test cases and do not represent a complete integrated release regression test.
 
-### 6.2 Continuous Integration
+### 6.2 Final Integrated Regression
 
-Required PHP lint and database script checks passed on the tested implementation merge revisions.
+Final integrated regression testing was conducted on 19 December 2026 against the Controlled Library revision `0341589`.
 
-Final CI verification must be performed against the approved release candidate before establishing the v1.1.0 tag.
+The regression evidence was integrated through PR #39.
 
-### 6.3 QA Evidence
+| Verification Item | Details |
+|---|---|
+| Target Release | v1.1.0 |
+| Tested Revision | 0341589 |
+| QA Evidence Commit | 03f372d |
+| Regression PR | #39 |
+| QA Integration Merge | 42d8e9a |
+| Total Targeted Test Cases | 22 |
+| Passed | 20 |
+| Failed | 2 |
+| Blocked | 0 |
+| Pass Rate | 90.9% |
+
+The implemented scope of CR-001, CR-002 and CR-004 passed the relevant integrated regression checks.
+
+The two failed test cases are pre-existing baseline issues.
+
+| Test Case | Description | Result |
+|---|---|---|
+| TC-012 | Developer authentication handler error | Fail - Pre-existing |
+| TC-DR-005 | Orphan food and order records after populated store deletion | Fail - Pre-existing |
+
+CR-003 remains excluded from the release implementation scope.
+
+These results represent targeted integrated regression coverage and do not establish complete system verification.
+
+The outstanding failures require documented PM disposition before final release approval.
+
+### 6.3 Continuous Integration
+
+PHP lint and database script checks passed on the tested implementation merge revisions and integrated regression candidate.
+
+| Verification Activity | Tested Revision | Result |
+|---|---|---|
+| CR-001 Implementation | fe66e61 | Passed |
+| CR-002 Implementation | 79de951 | Passed |
+| CR-004 Implementation | d277e08 | Passed |
+| Final Integrated Regression Candidate | 0341589 | Passed |
+| Final Release Promotion | Pending | Pending |
+
+Final promotion CI verification must be completed before establishing the `v1.1.0` tag.
+
+Passing automated pipeline checks does not replace functional QA verification or final release approval.
+
+### 6.4 QA Evidence
 
 - [CR-001 Controlled QA Report](qa/CR-001-controlled-qa.md)
 - [CR-002 Controlled QA Report](qa/CR-002-controlled-qa.md)
 - [CR-004 Controlled QA Report](qa/CR-004-controlled-qa.md)
+- [Final Integrated Regression Report](qa/Regression_v1.1.0.md)
 - [Regression Log](qa/Regression_Log.md)
 - [Test Cases](../tests/Test_Cases.md)
+- [Final Regression PR #39](https://github.com/KaHood-SCM/KaHood-SCM/pull/39)
+- [Candidate CI Run](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50432271597)
+- [Regression PR CI Run](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50435869007)
+- [Integrated Regression Evidence](../evidence/qa/0341589f/)
 
 ## 7. Known Issues and Limitations
 
 The following issues and limitations remain outstanding:
 
-1. The pre-existing developer login handler error remains unresolved.
-2. The previously reported store deletion and data integrity issue has not been verified as resolved.
-3. Complete browser compatibility verification remains outstanding.
+1. TC-012: The pre-existing developer login handler error remains unresolved.
+2. TC-DR-005: Deleting a populated store leaves related food and order records. This pre-existing data integrity failure remains unresolved.
+3. Complete browser compatibility verification remains outside the targeted regression scope.
 4. Full confidentiality and security compliance verification remains outstanding.
 5. Testing environments differ from the reference technology stack specified in the SRS.
-6. Final integrated release regression verification remains pending.
+6. The working SDD v0.4 remains a draft pending final design acceptance.
 
 Avoid permanent deletion of populated stores during demonstrations. Use a disposable database for destructive testing.
+
+The two failed test cases remain documented in the CSA Report, RTM and final regression report.
+
+Their final disposition remains pending PM review. They must not be treated as resolved solely because the approved Change Requests have been closed.
 
 ## 8. Deferred Changes
 
@@ -166,7 +229,15 @@ The enhancement requires further consideration of:
 
 CR-003 is excluded from v1.1.0.
 
+GitHub Issue #25 has been closed without implementation while retaining its deferred CCB decision.
+
+No requirement, source code, database or test case modifications were introduced for this change.
+
 Any future implementation requires renewed impact analysis and formal approval.
+
+**CCB Decision:** Deferred
+**CR Lifecycle Status:** Closed without implementation
+**Future Release:** To be determined, subject to approval
 
 ## 9. Installation and Dependency Notes
 
@@ -192,14 +263,17 @@ No database schema migration is required specifically for the three implemented 
 
 The following documents support configuration control and release traceability:
 
-- [CI Register](ci-register.md)
-- [Configuration Status Accounting Report](csa/configuration-status-report.md)
-- [Requirements Traceability Matrix](requirements/traceability-matrix.md)
+- [CI Register v0.9](ci-register.md)
+- [Configuration Status Accounting Report v0.3](csa/configuration-status-report.md)
+- [Requirements Traceability Matrix v0.4](requirements/traceability-matrix.md)
 - [Software Requirements Specification](requirements/srs.md)
 - [Software Design Description](design/SDD.md)
 - [CR-001 Configuration Audit](scm/CR-001-configuration-audit.md)
+- [Final Integrated Regression Report](qa/Regression_v1.1.0.md)
 
 All approved changes are linked to their respective GitHub issues, implementation pull requests and QA evidence.
+
+The configuration records preserve historical baseline results while documenting the current release candidate status.
 
 ## 11. Release Decision and Approval
 
@@ -207,28 +281,35 @@ All approved changes are linked to their respective GitHub issues, implementatio
 |---|---|
 | Release Version | v1.1.0 |
 | Previous Product Baseline | v1.0.0-prod |
-| Reviewed Development Snapshot | a892ed0 |
+| Configuration Snapshot | 42d8e9a |
+| Integrated Regression Tested Revision | 0341589 |
 | Approved Changes | CR-001, CR-002 and CR-004 |
 | Deferred Changes | CR-003 |
-| Final Integrated Regression | Pending |
-| Final CI Verification | Pending |
-| Configuration Manager Review | Pending final confirmation |
-| QA Lead Review | Pending final release confirmation |
+| Change Request Closure | All four CR issues closed |
+| Final Integrated Regression | Completed - 20 Passed, 2 Failed, 0 Blocked |
+| Candidate CI Verification | Passed |
+| Final Promotion CI Verification | Pending |
+| Outstanding Defect Disposition | Pending PM decision |
+| Configuration Manager Review | Documentation reconciled; pending final PR review |
+| QA Lead Review | Integrated regression completed; final release confirmation pending |
 | Project Manager Approval | Pending |
 | Final Release Commit | Pending |
 | Release Date | Pending |
 | Release Tag | Pending |
-| Release Status | Release Candidate |
+| Release Status | Release Candidate - Pending PM Approval |
 
 Before releasing v1.1.0, the team must:
 
 - Review and approve the updated configuration management records.
-- Complete final integrated regression verification.
-- Review outstanding issues and obtain a documented release decision.
-- Confirm formal closure of the implemented Change Requests.
-- Verify that the final release candidate passes the required CI checks.
+- Review the two pre-existing failures and obtain a documented PM release decision.
+- Confirm the required final QA and configuration reviews.
+- Verify the required CI checks for the final release promotion.
 - Merge the approved release candidate into `main`.
 - Create the `v1.1.0` tag on the approved release commit.
-- Record the final release commit and approval evidence.
+- Record the final release commit, release date and approval evidence.
+
+The final release decision and promotion evidence shall be recorded in the final release pull request and GitHub Release.
+
+This document represents the release candidate configuration submitted for final approval.
 
 The original Product Baseline must remain preserved for historical comparison and configuration traceability.

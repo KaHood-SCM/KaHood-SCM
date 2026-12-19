@@ -13,7 +13,7 @@
 | Priority | Medium |
 | Overall risk | Medium |
 | Approval authority | Configuration Control Board (CCB) |
-| Document status | Approved — Implemented and QA Verified; Pending Formal Closure |
+| Document status | Approved with Conditions — Implemented, Verified and Closed |
 | Related GitHub issue | https://github.com/KaHood-SCM/KaHood-SCM/issues/23 |
 
 ## 2. Description and Justification
@@ -88,11 +88,11 @@ The original recommendation is retained for historical traceability. The actual 
 
 | Field | Record |
 |---|---|
-| Actual decision | APPROVED |
+| Actual decision | APPROVED WITH CONDITIONS |
 | Decision date | 18 December 2026 |
 | Approval authority | Configuration Control Board (CCB) |
 | Configuration Manager | Approve with conditions |
-|| Lead Developer / Architect | Approve with Conditions |
+| Lead Developer / Architect | Approve with Conditions |
 | QA Lead | Approve with Conditions |
 | Project Manager | Authorized implementation |
 | Approval conditions | Dependency compatibility, report accuracy, server-side authorization, store isolation, CI Register updates and successful QA verification |
@@ -108,7 +108,7 @@ The original recommendation is retained for historical traceability. The actual 
 | Implementation status | Completed |
 | Verification status | 8 Passed, 0 Failed, 0 Blocked |
 | Target release | v1.1.0 |
-| Formal closure | Pending PM confirmation |
+| Formal closure | Closed |
 
 ### 8.1 Decision Evidence
 
@@ -179,7 +179,7 @@ PR #35 recovered the relevant design diagrams and reconciled the PDF export desi
 
 The recovered assets are recorded in the working configuration without modifying the original baseline tags.
 
-Final design review and formal CR closure remain subject to confirmation.
+CR-001 is closed. Final design acceptance remains subject to confirmation.
 
 ### 9.5 Supporting Configuration Records
 
@@ -196,4 +196,8 @@ Final design review and formal CR closure remain subject to confirmation.
 
 CR-001 has been approved, implemented and verified within the tested scope.
 
-Formal closure shall be recorded after the Project Manager confirms acceptance and the required configuration reconciliation is reviewed.
+GitHub Issue #23 has been closed following implementation and verification, as confirmed by the Configuration Manager.
+
+The final integrated regression tested revision `0341589` and was integrated through PR #39 (merge `42d8e9a`). The targeted release regression recorded 20 Passed, 2 Failed and 0 Blocked. The two pre-existing failures (TC-012 and TC-DR-005) remain pending PM disposition. CR closure does not constitute final release approval.
+
+Evidence: [Issue #23](https://github.com/KaHood-SCM/KaHood-SCM/issues/23), [Final Integrated Regression Report](../../qa/Regression_v1.1.0.md), [PR #39](https://github.com/KaHood-SCM/KaHood-SCM/pull/39).

@@ -7,11 +7,11 @@
 |---|---|
 | Project | KaHood-SCM |
 | Document | Configuration Item Register |
-| Version | 0.8 |
+| Version | 0.9 |
 | Prepared By | Nur Izatul Wadiah Binti Tamin |
 | Role | Configuration Manager (CM) |
 | Last Updated | 19 December 2026 |
-| Status | Updated - Pending Review |
+| Status | Reconciled - Pending PM Release Approval |
 
 ## 1. Purpose
 
@@ -71,7 +71,7 @@ CI versions assigned by the CM are separate from the Git release tags and existi
 
 The original baseline tags and their contents are retained without modification.
 
-The CI reconciliation covers `develop` through `0341589`, the revision tested in the final integrated regression after PR #38.
+The CI reconciliation covers develop through 42d8e9a, including the final integrated regression evidence merged through PR #39. The tested application revision was 0341589.
 
 ## 5. Configuration Item Register
 
@@ -112,10 +112,10 @@ The status summary represents the current configuration accounting snapshot. Fin
 
 | CR ID | GitHub Issue | Description | Main Affected CIs | Status |
 |---|---|---|---|---|
-| CR-001 | #23 | Selected Order PDF Export | KH-REQ-001, KH-DES-001, KH-DES-003, KH-DES-004, KH-SRC-003, KH-CFG-002, KH-CFG-003, KH-TST-001, KH-TST-002, KH-TST-003 | Implemented; QA evidence recorded; formal closure pending confirmation |
-| CR-002 | #24 | Cashier Login Defect | KH-SRC-002, KH-DES-001, KH-DES-004, KH-CFG-002, KH-TST-001, KH-TST-002, KH-TST-003 | Implemented; cashier fix verified; formal closure pending confirmation |
-| CR-003 | #25 | Online Payment Gateway | No implemented CI changes | Deferred |
-| CR-004 | #26 | Order Tracking Query Optimization | KH-SRC-004, KH-DES-004, KH-TST-001, KH-TST-002, KH-TST-003 | Implemented; tested scope passed; formal closure pending confirmation |
+| CR-001 | #23 | Selected Order PDF Export | KH-REQ-001, KH-DES-001, KH-DES-003, KH-DES-004, KH-SRC-003, KH-CFG-002, KH-CFG-003, KH-TST-001, KH-TST-002, KH-TST-003 | Implemented, Verified and Closed |
+| CR-002 | #24 | Cashier Login Defect | KH-SRC-002, KH-DES-001, KH-DES-004, KH-CFG-002, KH-TST-001, KH-TST-002, KH-TST-003 | Implemented, Verified and Closed |
+| CR-003 | #25 | Online Payment Gateway | No implemented CI changes | Deferred - Closed without implementation |
+| CR-004 | #26 | Order Tracking Query Optimization | KH-SRC-004, KH-DES-004, KH-TST-001, KH-TST-002, KH-TST-003 | Implemented, Verified and Closed |
 
 The design changes associated with CR-001 and CR-002 include recovery of previously missing design assets. These assets were not present in the original Design Baseline.
 
@@ -235,7 +235,7 @@ PR #35 recovered the relevant architecture, use case, class, activity and sequen
 - Controlled QA recorded eight passed cases.
 - Dompdf 3.1.6 is registered under KH-CFG-003.
 - No database schema change was required.
-- Configuration audit and formal closure records must be reconciled.
+- Configuration reconciliation completed and the CR formally closed by the PM.
 
 ### 9.4 CR-002 - Cashier Login Defect
 
@@ -249,7 +249,7 @@ PR #35 recovered the relevant architecture, use case, class, activity and sequen
 - TC-012 remains a pre-existing developer login failure and is not resolved by CR-002.
 - TC-NFR-001 passed within the sampled verification scope.
 - No database schema change was required.
-- Formal QA acceptance and CR closure must be confirmed.
+- Cashier login verification completed and the CR formally closed by the PM.
 
 ### 9.5 CR-003 - Online Payment Gateway
 
@@ -257,6 +257,7 @@ PR #35 recovered the relevant architecture, use case, class, activity and sequen
 - No implementation or CI version changes were introduced.
 - The CR remains in the change history for future reconsideration.
 - Online payment is excluded from the planned v1.1.0 release scope.
+- Issue #25 was closed following the CCB deferral decision, without implementation.
 
 ### 9.6 CR-004 - Order Tracking Query Optimization
 
@@ -271,15 +272,19 @@ PR #35 recovered the relevant architecture, use case, class, activity and sequen
 - Database reads for the optimized lookup were reduced from three to two.
 - No database schema or ERD change was required.
 - The benchmark represents local tested conditions and does not establish full production performance or complete NFR-002 compliance.
-- Formal PM acceptance and CR closure must be confirmed.
+- Performance verification completed and the CR formally closed by the PM.
 
 ### 9.7 Release Status
 
-- Three approved CRs have implementation and controlled QA evidence.
-- One CR remains deferred.
-- Existing unresolved defects must remain documented.
-- The final v1.1.0 release is pending configuration review, release verification and PM approval.
-- Formal closure status must be synchronized with the GitHub issue records and CSA report.
+- CR-001, CR-002 and CR-004 have been implemented, verified and formally closed.
+- CR-003 remains deferred and was closed without implementation.
+- Final integrated regression was completed on revision 0341589.
+- Integrated regression recorded 20 passed, 2 failed and 0 blocked across 22 targeted test cases.
+- Both failures are pre-existing baseline issues: TC-012 and TC-DR-005.
+- Final regression evidence was merged through PR #39.
+- CR closure records are synchronized with the CSA Board.
+- Disposition of the two baseline failures remains subject to PM approval.
+- Release v1.1.0 is pending final PM release approval and promotion to main.
 
 ## 10. Revision History
 
@@ -293,6 +298,7 @@ PR #35 recovered the relevant architecture, use case, class, activity and sequen
 | 0.6 | 18 December 2026 | Lead Developer / Architect | Proposed KH-DES-001/003/004 updates for CM review. SDD 0.4 combines the recovered diagrams with the cashier sequence from 0.3 (6e44503). Recovered views were not in the original tag. The ERD is unchanged. |
 | 0.7 | 19 December 2026 | CM | Reconciled design configuration audit, CR-002 and CR-004 implementation, CI revisions, commit hashes, QA evidence and release status. |
 | 0.8 | 19 December 2026 | QA Lead | Recorded integrated regression evidence for KH-TST-002 and KH-TST-003 pending CM review. |
+| 0.9 | 19 December 2026 | CM | Reconciled final integrated regression evidence, formal CR closure records and release readiness status. |
 
 ## 11. References
 

@@ -16,7 +16,7 @@
 | Priority | Critical |
 | Overall technical / security risk | High |
 | Approval authority | Expedited formal CCB review |
-| Assessment status | Approved — Implemented and QA Verified; Pending Formal Closure |
+| Assessment status | Approved with Conditions — Implemented, Verified and Closed |
 | GitHub issue | https://github.com/KaHood-SCM/KaHood-SCM/issues/24|
 
 **Traceability note:** The repository tracker uses CR-002 for this authentication scenario; the assignment labels this category CR-001. [Tracker issue #23](https://github.com/KaHood-SCM/KaHood-SCM/issues/23) uses tracker CR-001 for the PDF export requirement. Keep these two numbering conventions explicit in the CSA report.
@@ -152,7 +152,7 @@ Following CCB review and PM authorization, CR-002 was approved with conditions a
 | Implementation status | Completed |
 | QA verification | 5 Passed, 1 Pre-existing Failure, 0 Blocked |
 | Target release | v1.1.0 |
-| Formal closure | Pending PM confirmation |
+| Formal closure | Closed — GitHub Issue #24 |
 
 ### 8.2 CCB Decision Evidence
 
@@ -189,7 +189,7 @@ The original Product Baseline remains unchanged.
 | KH-TST-002 | Test Results | CR-001 QA records | CR-002 QA records added | Changed |
 | KH-TST-003 | Regression Log | CR-001 regression records | CR-002 regression records added | Changed |
 
-The current CI versions and proposed version assignments are maintained in CI Register v0.7.
+The current CI versions and proposed version assignments are maintained in CI Register v0.9.
 
 KH-REQ-001 was reviewed against the existing authentication requirements. No new functional requirement was introduced by CR-002.
 
@@ -274,4 +274,17 @@ CR-002 has been approved, implemented and verified within the tested cashier aut
 
 The existing developer login failure remains documented as an outstanding issue outside the implemented correction.
 
-Formal CR closure remains pending Project Manager confirmation and review of the updated configuration records.
+GitHub Issue #24 has been closed, as confirmed by the CM. The approved cashier authentication scope is implemented and verified. Closure does not imply resolution of TC-012 or final release approval.
+
+### 10.8 Final Integrated Regression and Release Status
+
+Final targeted integrated regression on 19 December 2026 tested revision `0341589`. Evidence commit `03f372d` was integrated through PR #39 (merge `42d8e9a`). The overall result was 20 Passed, 2 Failed and 0 Blocked across 22 targeted cases.
+
+The cashier authentication scope passed the relevant integrated checks. TC-012 (developer login) and TC-DR-005 (store deletion data integrity) remain pre-existing failures. The latter is outside CR-002 scope. The historical CR-002 result of 5 Passed, 1 Failed and 0 Blocked remains unchanged.
+
+Candidate CI passed. Final promotion CI, PM disposition of outstanding failures and final release approval remain pending.
+
+- [Final Integrated Regression Report](../../qa/Regression_v1.1.0.md)
+- [Final Regression PR #39](https://github.com/KaHood-SCM/KaHood-SCM/pull/39)
+- [Candidate CI Evidence](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50432271597)
+- [CR-002 Closure Record](https://github.com/KaHood-SCM/KaHood-SCM/issues/24)

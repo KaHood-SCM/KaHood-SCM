@@ -14,7 +14,7 @@
 | Affected baseline | `v1.0.0-prod` (76b0739) |
 | Proposed target release | `v1.1.0` |
 | Priority | Medium |
-| Assessment status | Approved — Implemented and QA Verified; Pending Formal Closure |
+| Assessment status | Approved with Conditions — Implemented, Verified and Closed |
 | GitHub issue | https://github.com/KaHood-SCM/KaHood-SCM/issues/26 |
 
 ## 2. Description and Justification
@@ -25,7 +25,7 @@
 
 **Scope:** Review relevant query execution plans, filtering, joins and indexes. Implement only the changes shown to improve performance without compromising correctness or data integrity. The change does not introduce new user-facing functions. Cancellation, feedback and other functions sharing the tracking module or database require regression testing.
 
-No actual performance bottleneck or measured improvement has been established at submission; both must be supported by benchmark evidence.
+At submission, no measured improvement had been established. Subsequent controlled QA benchmark evidence is recorded in Section 6.
 
 
 ## 3. Affected Configuration Items
@@ -43,7 +43,7 @@ The optimization was implemented in `public/tracking.php`.
 
 No database schema changes, additional indexes or migrations were required.
 
-Refer to the [CI Register](../../ci-register.md) for the current configuration versions and revision references.
+Refer to the [CI Register v0.9](../../ci-register.md) for the current configuration versions and revision references. The table preserves the CR-specific configuration history.
 
 
 ## 4. Impact Analysis
@@ -137,7 +137,7 @@ If approved, use a dedicated branch such as `feature/cr-004-order-tracking-optim
 | Implementation status | Completed |
 | QA verification | 4 Passed, 0 Failed, 0 Blocked |
 | Performance improvement | 25.5% at 10,000 orders |
-| Formal closure | Pending PM confirmation |
+| Formal closure | Closed — Issue #26 |
 | Target release | v1.1.0 |
 
 ### Supporting Evidence
@@ -155,6 +155,34 @@ If approved, use a dedicated branch such as `feature/cr-004-order-tracking-optim
 
 The original impact ratings and effort estimates are retained as historical planning assessments.
 
-CR-004 has been implemented and verified within the tested scope. Formal closure remains pending PM confirmation.
+CR-004 has been implemented and verified within the tested scope. GitHub Issue #26 has been closed, as confirmed by the CM. Closure does not constitute final release approval.
 
 The original Product Baseline remains unchanged.
+
+## 9. Final Integrated Regression and Release Status
+
+Final targeted integrated regression was completed on 19 December 2026 against revision `0341589`. QA evidence commit `03f372d` was integrated through PR #39, merge `42d8e9a`.
+
+| Verification item | Result |
+|---|---|
+| TC-006 — Tracking | Pass |
+| TC-007 — Cancellation | Pass |
+| TC-020 — Feedback | Pass |
+| TC-NFR-002 — Performance | Pass within tested scope |
+| Overall integrated regression | 20 Passed, 2 Failed, 0 Blocked (22 targeted cases) |
+| Candidate CI | Both jobs passed |
+| CR-004 lifecycle | Closed |
+| Final release approval | Pending PM decision |
+
+The integrated regression results are separate from the CR-004 controlled QA results (4 Passed, 0 Failed, 0 Blocked). The historical comparative benchmark of 25.5% improvement at 10,000 orders remains unchanged.
+
+TC-012 (developer login handler error) and TC-DR-005 (orphan records after populated store deletion) remain pre-existing failures outside the implemented CR-004 scope. Their release disposition remains pending PM review. Final promotion CI and release tagging remain pending.
+
+### Final Evidence
+
+- [Final Integrated Regression Report](../../qa/Regression_v1.1.0.md)
+- [Regression Log](../../qa/Regression_Log.md)
+- [Final Regression PR #39](https://github.com/KaHood-SCM/KaHood-SCM/pull/39)
+- [Candidate CI](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50432271597)
+- [Regression PR CI](https://github.com/KaHood-SCM/KaHood-SCM/actions/runs/50435869007)
+- [Release Notes v1.1.0](../../RELEASE_NOTES_v1.1.0.md)
