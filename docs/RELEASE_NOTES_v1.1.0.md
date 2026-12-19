@@ -1,10 +1,12 @@
 ﻿# KaHood Tracker v1.1.0 — Controlled Change Release
 
-**Proposed Tag:** `v1.1.0`
+**Release Tag:** `v1.1.0`
 **Previous Baseline:** `v1.0.0-prod` (`76b0739`)
 **Prepared Date:** 19 December 2026
+**Publication Date:** 20 December 2026 (MYT)
+**Post-release Update:** 20 December 2026
 **Release Type:** Feature Enhancement, Defect Correction and Performance Improvement
-**Status:** PM Approved for Restricted Release — Promotion Pending
+**Status:** Released — Academic Demonstration Only
 **Prepared by:** Configuration Manager
 
 ## 1. Release Overview
@@ -15,7 +17,7 @@ This release includes a new PDF order report export feature, cashier authenticat
 
 All implemented changes were managed through the Configuration Change Control Process, including impact analysis, CCB review, implementation, QA verification, configuration documentation updates and CR closure.
 
-Final integrated regression testing has been completed. On 19 December 2026, the Project Manager accepted the two pre-existing defects with restrictions for the SCM academic demonstration. Final release approval was granted through Issue #41 on 19 December 2026; promotion remains pending.
+Final integrated regression testing has been completed. On 19 December 2026, the Project Manager accepted the two pre-existing defects with restrictions for the SCM academic demonstration. Final release approval was granted through Issue #41 on 19 December 2026; promotion and publication have been completed.
 
 ## 2. Change Request Summary
 
@@ -177,9 +179,9 @@ PHP lint and database script checks passed on the tested implementation merge re
 | CR-002 Implementation | 79de951 | Passed |
 | CR-004 Implementation | d277e08 | Passed |
 | Final Integrated Regression Candidate | 0341589 | Passed |
-| Final Release Promotion | Pending | Pending |
+| Final Release Promotion (PR #43) | Pre-merge checks | All four checks passed |
 
-Final promotion CI verification must be completed before establishing the `v1.1.0` tag.
+PR #43 recorded four successful checks (php-lint and db-scripts). The final main commit `6e6f75a` has identical tracked content to promoted develop revision `673dc1e`, as verified by an empty `git diff 673dc1e 6e6f75a --stat`. The workflow triggers on pull requests targeting develop or main and pushes to develop only; no separate post-merge main CI run is claimed.
 
 Passing automated pipeline checks does not replace functional QA verification or final release approval.
 
@@ -278,7 +280,7 @@ No database schema migration is required specifically for the three implemented 
 The following documents support configuration control and release traceability:
 
 - [CI Register v0.9](ci-register.md)
-- [Configuration Status Accounting Report v0.4](csa/configuration-status-report.md)
+- [Configuration Status Accounting Report v0.5 (post-release record)](csa/configuration-status-report.md)
 - [Requirements Traceability Matrix v0.4](requirements/traceability-matrix.md)
 - [Software Requirements Specification](requirements/srs.md)
 - [Software Design Description](design/SDD.md)
@@ -287,7 +289,7 @@ The following documents support configuration control and release traceability:
 
 All approved changes are linked to their respective GitHub issues, implementation pull requests and QA evidence.
 
-The configuration records preserve historical baseline results while documenting the current release candidate status.
+The configuration records preserve historical baseline results while documenting the published release status.
 
 ## 11. Release Decision and Approval
 
@@ -296,37 +298,36 @@ The configuration records preserve historical baseline results while documenting
 | Release Version | v1.1.0 |
 | Previous Product Baseline | v1.0.0-prod |
 | Configuration Snapshot (PR #40) | 13af5c0 |
+| PM Decision Documentation PR | #42 (673dc1e) |
 | Integrated Regression Tested Revision | 0341589 |
 | Approved Changes | CR-001, CR-002 and CR-004 |
 | Deferred Changes | CR-003 |
 | Change Request Closure | All four CR issues closed |
 | Final Integrated Regression | Completed - 20 Passed, 2 Failed, 0 Blocked |
 | Candidate CI Verification | Passed |
-| Final Promotion CI Verification | Pending |
+| Final Promotion CI Verification | Four pre-merge PR #43 checks passed |
 | Outstanding Defect Disposition | Accepted with release restrictions on 19 December 2026; corrections deferred |
 | Release Restrictions | Academic demonstration only; avoid permanent deletion of populated stores; isolated disposable database for destructive testing |
-| Configuration Manager Review | Prior reconciliation merged in PR #40; PM decision update pending review |
-| QA Lead Review | Integrated regression completed; final release confirmation pending |
+| Configuration Manager Review | Reconciliation and PM decision documentation merged through PR #40 and PR #42 |
+| QA Lead Review | Integrated regression completed; separate final QA sign-off not independently confirmed |
 | Project Manager Approval | APPROVED FOR RELEASE within documented limitations (19 December 2026, Issue #41) |
-| Final Release Commit | Pending |
-| Release Date | Pending |
-| Release Tag | Pending |
-| Release Status | PM Approved for Restricted Release - Promotion Pending |
+| Final Release PR | #43 |
+| Final Release Commit | 6e6f75aa1a0b94a83ec6f727eb774799ee7d65e1 |
+| Release Date | 20 December 2026 (MYT) |
+| Release Tag | v1.1.0 (annotated; pushed and verified) |
+| Release Status | Released - Academic Demonstration Only |
+| Final Release Approval Issue | #41 - Closed |
 
-On 19 December 2026, Nurain Mohamad Faizal (Project Manager) issued the decision **APPROVED FOR RELEASE** within the defined project scope and documented limitations. The Configuration Manager is authorized to establish the final release tag, publish the release and update configuration records. Subsequent modifications must follow the established configuration change control process. Final promotion, required CI verification, tagging and publication remain to be completed. Evidence: [Final Release Approval - Issue #41](https://github.com/KaHood-SCM/KaHood-SCM/issues/41).
+On 19 December 2026, Nurain Mohamad Faizal (Project Manager) issued the decision **APPROVED FOR RELEASE** within the defined project scope and documented limitations. The Configuration Manager subsequently established the final release tag and published the GitHub Release. Subsequent modifications must follow the established configuration change control process.
 
-Before releasing v1.1.0, the team must:
+### 11.1 Release Closure Evidence
 
-- Review and approve the updated configuration management records.
-- Retain the PM acceptance of known limitations and final release approval in Issue #41.
-- Confirm the required final QA and configuration reviews.
-- Verify the required CI checks for the final release promotion.
-- Merge the approved release candidate into `main`.
-- Create the `v1.1.0` tag on the approved release commit.
-- Record the final release commit, release date and approval evidence.
+- [Final Release Approval - Issue #41](https://github.com/KaHood-SCM/KaHood-SCM/issues/41)
+- [PM Decision Documentation PR #42](https://github.com/KaHood-SCM/KaHood-SCM/pull/42)
+- [Final Release PR #43](https://github.com/KaHood-SCM/KaHood-SCM/pull/43)
+- [Final Release PR Checks](https://github.com/KaHood-SCM/KaHood-SCM/pull/43/checks)
+- [Published GitHub Release v1.1.0](https://github.com/KaHood-SCM/KaHood-SCM/releases/tag/v1.1.0)
 
-The PM acceptance of known limitations is recorded in Section 7.1 and the CSA Report v0.4. The final release promotion decision and evidence shall be recorded in the final release pull request and GitHub Release.
+The PM acceptance of known limitations is recorded in Section 7.1. Both failed test results remain unchanged. CR-003 remains deferred and excluded from the published release.
 
-This document records the PM-approved release candidate before final promotion.
-
-The original Product Baseline must remain preserved for historical comparison and configuration traceability.
+This document is a post-release configuration record. The original tagged release retains the pre-publication documentation, including CSA Report v0.4. This update does not modify the release tag or its contents. The original Product Baseline remains preserved for historical comparison and configuration traceability.
