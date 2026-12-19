@@ -71,7 +71,7 @@ CI versions assigned by the CM are separate from the Git release tags and existi
 
 The original baseline tags and their contents are retained without modification.
 
-The current CI reconciliation is based on the develop revision `a892ed0`.
+The CI reconciliation covers `develop` through `0341589`, the revision tested in the final integrated regression after PR #38.
 
 ## 5. Configuration Item Register
 
@@ -94,8 +94,8 @@ The current CI reconciliation is based on the develop revision `a892ed0`.
 | KH-CFG-003 | PHP Dependencies | composer.json, composer.lock | Naufal | FR-027 | PROD | N/A | 1.0 (CR-001 #23, Dompdf 3.1.6) | New | 4ea19bb |
 | KH-DOC-001 | SCM Documents and Templates | docs/policies/change-control-policy.md, .github/ISSUE_TEMPLATE/change_request.yml, .github/pull_request_template.md | Izatul | SCM Change Control | REQ | 1.0 | - | Baselined | See Section 6 |
 | KH-TST-001 | Test Plan and Test Cases | tests/Test_Cases.md, tests/functional/performance.py, tests/functional/order_report.py, tests/functional/cashier_login.py, tests/functional/tracking.py | Aliff | Active FR, NFR and DR | PROD | 0.2 | Test Cases 0.3 and updated test scripts (CR-001, CR-002, CR-004) | Changed | 6b57d36 |
-| KH-TST-002 | Test Results | docs/qa/Test_Results_v1.0.0.md, docs/qa/CR-001-controlled-qa.md, docs/qa/CR-001-developer-checks.md, docs/qa/CR-002-controlled-qa.md, docs/qa/CR-002-developer-checks.md, docs/qa/CR-004-controlled-qa.md, docs/qa/Regression_v1.1.0.md, evidence/qa/ | Aliff | All applicable test cases | PROD | 0.3 | Integrated regression on 0341589: 20 passed, 2 baseline failures | Changed | 03f372d |
-| KH-TST-003 | Regression Log | docs/qa/Regression_Log.md | Aliff | Changed and dependent cases | PROD | 0.3 | Added v1.1.0 integrated run (log v0.6) | Changed | 03f372d |
+| KH-TST-002 | Test Results | docs/qa/Test_Results_v1.0.0.md, docs/qa/CR-001-controlled-qa.md, docs/qa/CR-001-developer-checks.md, docs/qa/CR-002-controlled-qa.md, docs/qa/CR-002-developer-checks.md, docs/qa/CR-004-controlled-qa.md, docs/qa/Regression_v1.1.0.md, evidence/qa/ | Aliff | All applicable test cases | PROD | 0.2 | 0.3 — Integrated regression on 0341589: 20 passed, 2 baseline failures | Changed | 03f372d |
+| KH-TST-003 | Regression Log | docs/qa/Regression_Log.md | Aliff | Changed and dependent cases | PROD | 0.2 | 0.3 — Added v1.1.0 integrated run (log v0.6) | Changed | 03f372d |
 
 ### 5.1 CI Status Summary
 
